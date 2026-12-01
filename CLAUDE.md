@@ -16,6 +16,8 @@ affiliate tags.
 - Astro 7 (static output), TypeScript, pnpm. No backend, no runtime AI calls.
 - TypeScript is pinned to **6.x** because `astro check` does not support TS 7.
 - Commands: `pnpm dev` (http://localhost:4321), `pnpm build`, `pnpm check`. See the `dev-server` skill.
+- **Hosting:** Cloudflare Workers with static assets (`wrangler.jsonc`, serves `dist/`, unknown URLs get `404.html`). Deployed by GitHub Actions (`.github/workflows/deploy.yml`) on every push to `main`; PRs only check and build. Needs repo secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and variable `SITE_URL`.
+- pnpm only runs install scripts for packages in `allowBuilds` (`pnpm-workspace.yaml`): currently `esbuild`, `workerd`.
 
 ## Layout
 

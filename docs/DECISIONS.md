@@ -44,3 +44,7 @@ Format: date · decision · why · alternatives considered. Add new entries at t
 ## 2026-12-01 · Countries also as YAML (data/countries.yaml)
 **Why:** same principle as products: data separate from code, sources kept as YAML comments next to each value. Only the list of country codes stays in code (`src/lib/country.ts`) so TypeScript can check product offers; `getCountries()` fails the build if the two differ.
 
+## 2026-12-01 · Hosting: Cloudflare Workers static assets via GitHub Actions
+**Why:** the site is static HTML, so a CDN is free, fast worldwide (good for SEO), and needs no upkeep. Cloudflare recommends Workers static assets for new projects (Pages still works). Deploying from GitHub Actions pins Node 24 and pnpm from `packageManager`; Cloudflare's own build image documents older default Node/pnpm versions (secondary sources, 2026-12-01).
+**Alternatives:** Helm chart + Docker on the homelab, rejected for the public site (uptime depends on home internet and power, exposes the home network, maintenance). May still be added later as a staging copy or for a future backend.
+

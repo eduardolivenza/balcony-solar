@@ -13,7 +13,7 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 | Country rules verified | ✅ Verified 2026-12-01 (`docs/RESEARCH.md`), open questions for AT and ES |
 | Affiliate programs | 🟡 Researched (`docs/AFFILIATE-PROGRAMS.md`), not applied yet |
 | SEO guide pages | ❌ None yet |
-| Hosting and domain | ❌ Not set up (`site` in `astro.config.mjs` is `https://example.com`) |
+| Hosting and domain | 🟡 Cloudflare Workers config + GitHub Actions deploy ready; needs Cloudflare account secrets and a domain (`SITE_URL`) |
 | Analytics and click tracking | ❌ Not set up |
 | Git repository | ✅ https://github.com/eduardolivenza/balcony-solar (public, `main`) |
 
@@ -23,11 +23,19 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 2. Fill product gaps for brands **with** affiliate programs (Anker, Zendure, EcoFlow, Yuma, Solakon) and add Austria; re-check Kleines Kraftwerk prices after 2026-12-07 (`docs/RESEARCH.md`).
 3. Resolve open country questions (AT exactly-800-W, ES registration) and verify the Amazon.es disclosure wording.
 4. Write the first guide pages, e.g. "balcony solar rules in Germany", "best balcony solar with battery" (`write-guide-page` skill).
-5. Deploy to free static hosting (Cloudflare Pages or Vercel), buy a domain, set `site` in `astro.config.mjs`.
+5. Add Cloudflare secrets to GitHub, buy the domain, set `SITE_URL`, attach the domain to the Worker in Cloudflare.
 6. Add privacy-friendly analytics and affiliate click tracking.
 7. Later: email list for price-drop alerts; installer lead generation (€50–150/lead, unverified).
 
 ## Sessions
+
+### 2026-12-01 (6): deployment setup
+
+- Fixed a split Spanish con the cache had hidden; `pnpm build` now runs `astro build --force` (no content cache).
+- Chose Cloudflare Workers static assets (Cloudflare's current recommendation over Pages) + GitHub Actions deploy; rejected Helm/Docker on the homelab for the public site (cost, uptime, upkeep).
+- Added `wrangler.jsonc`, `src/pages/404.astro`, `.github/workflows/deploy.yml`, `SITE_URL` env in `astro.config.mjs`, wrangler devDependency (approved `esbuild`, `workerd` build scripts).
+- Verified locally: build OK, `wrangler deploy --dry-run` OK, `wrangler dev` serves pages (200) and unknown URLs (404 page).
+- Domain candidates checked (likely free): solarbalcon.com (recommended), solarbalkon.eu, plugandsun.eu, solarkompass.eu.
 
 ### 2026-12-01 (5): real products
 
