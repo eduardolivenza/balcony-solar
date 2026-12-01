@@ -13,7 +13,7 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 | SEO guide pages | ❌ None yet |
 | Hosting and domain | ❌ Not set up (`site` in `astro.config.mjs` is `https://example.com`) |
 | Analytics and click tracking | ❌ Not set up |
-| Git repository | ❌ Not initialised |
+| Git repository | ✅ https://github.com/eduardolivenza/balcony-solar (public, `main`) |
 
 ## Next steps (ordered)
 
