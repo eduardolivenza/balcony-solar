@@ -1,9 +1,9 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  // Public URL, used for hreflang/canonical links. Set SITE_URL in the deploy
-  // workflow (GitHub repository variable) once the domain is known.
-  site: process.env.SITE_URL || "https://example.com",
+  // Public URL, used for hreflang/canonical links. SITE_URL (env) overrides it,
+  // e.g. for a preview deployment.
+  site: process.env.SITE_URL || "https://solarbalcon.com",
   i18n: {
     // Keep in sync with src/i18n/locales.ts
     locales: ["de", "en", "es"],

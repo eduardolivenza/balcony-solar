@@ -13,7 +13,7 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 | Country rules verified | ✅ Verified 2026-12-01 (`docs/RESEARCH.md`), open questions for AT and ES |
 | Affiliate programs | 🟡 Researched (`docs/AFFILIATE-PROGRAMS.md`), not applied yet |
 | SEO guide pages | ❌ None yet |
-| Hosting and domain | 🟡 Cloudflare Workers config + GitHub Actions deploy ready; needs Cloudflare account secrets and a domain (`SITE_URL`) |
+| Hosting and domain | 🟡 Domain **solarbalcon.com** bought (2026-12-01); Cloudflare Workers config + GitHub Actions deploy ready; needs Cloudflare secrets in GitHub and the domain attached to the Worker |
 | Analytics and click tracking | ❌ Not set up |
 | Git repository | ✅ https://github.com/eduardolivenza/balcony-solar (public, `main`) |
 

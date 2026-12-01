@@ -3,7 +3,7 @@
 # One-time setup in GitHub → Settings → Secrets and variables → Actions:
 #   Secrets:   CLOUDFLARE_API_TOKEN  (token with "Edit Cloudflare Workers" permissions)
 #              CLOUDFLARE_ACCOUNT_ID
-#   Variables: SITE_URL              (e.g. https://solarbalcon.com; optional until the domain exists)
+#   Variables: SITE_URL              (optional; defaults to https://solarbalcon.com in astro.config.mjs)
 name: Build and deploy
 
 on:
