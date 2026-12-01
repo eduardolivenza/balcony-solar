@@ -1,0 +1,61 @@
+# Country rules and defaults used by the quiz and estimates.
+# Values verified 2026-12-01 unless marked otherwise. Full sources, conflicts and
+# open questions: docs/RESEARCH.md. Re-check at least once a year.
+#
+# To add a country: add its code to `countryCodes` in src/lib/country.ts and an
+# entry here. Country names are translated automatically (Intl.DisplayNames).
+# The order of `countryCodes` in src/lib/country.ts = order in the quiz's country list.
+#
+# Fields:
+#   currency            EUR | CHF
+#   maxInverterW        max inverter output for the simplified plug-in regime (W)
+#   maxModulesWp        optional: max total module power (Wp)
+#   defaultPricePerKwh  typical household electricity price, local currency per kWh
+#   yieldPerKwp         annual kWh per kWp, optimal tilt, south (PVGIS v5.3)
+#   notes               short rule summary shown in the quiz, every language required
+
+DE:
+  currency: EUR
+  maxInverterW: 800 # EEG; Verbraucherzentrale, Stand 21.10.2026
+  maxModulesWp: 2000 # EEG; Verbraucherzentrale, Stand 21.10.2026
+  defaultPricePerKwh: 0.37 # BDEW 2026 average 37.3 ct (28.10.2026); Eurostat H1 2026: 0.3618
+  yieldPerKwp: 1050 # PVGIS: Hamburg 990, Kassel 1014, Munich 1141
+  notes:
+    en: Register in the Marktstammdatenregister within one month of commissioning. A standard Schuko plug is allowed up to 960 Wp of modules.
+    de: Innerhalb eines Monats nach Inbetriebnahme im Marktstammdatenregister anmelden. Ein Schuko-Stecker ist bis 960 Wp Modulleistung zulässig.
+    es: Regístrala en el Marktstammdatenregister en el plazo de un mes desde la puesta en marcha. Se permite un enchufe Schuko hasta 960 Wp de módulos.
+
+AT:
+  currency: EUR
+  # §7(1) Z 32a ElWOG: Engpassleistung *below* 0.8 kW (E-Control FAQ). Open question
+  # whether exactly-800-W kits qualify; see docs/RESEARCH.md.
+  maxInverterW: 800
+  defaultPricePerKwh: 0.33 # Eurostat H1 2026: 0.3260
+  yieldPerKwp: 1150 # PVGIS: Vienna 1177 (Alpine sites higher)
+  notes:
+    en: Notify your grid operator at least two weeks before commissioning (usually via its online portal). No permit is needed.
+    de: Mindestens zwei Wochen vor Inbetriebnahme beim Netzbetreiber melden (meist über dessen Online-Portal). Eine Genehmigung ist nicht nötig.
+    es: Notifícalo a tu distribuidora al menos dos semanas antes de la puesta en marcha (normalmente en su portal online). No hace falta permiso.
+
+CH:
+  currency: CHF
+  maxInverterW: 600 # Swissolar and EnergieSchweiz (undated pages)
+  defaultPricePerKwh: 0.277 # ElCom median H4 2026 (2027: 0.265, admin.ch 8.9.2026)
+  yieldPerKwp: 1150 # PVGIS: Zurich 1151, Lugano 1327
+  notes:
+    en: Inform your grid operator in writing before commissioning. A type B residual-current device and landlord consent are required.
+    de: Den Netzbetreiber vor der Inbetriebnahme schriftlich informieren. Ein FI-Schutzschalter Typ B und die Zustimmung der Vermietung sind nötig.
+    es: Informa por escrito a tu distribuidora antes de la puesta en marcha. Se necesita un diferencial tipo B y el consentimiento del arrendador.
+
+ES:
+  currency: EUR
+  # Spain has no dedicated plug-in regime. 800 VA is the threshold up to which a kit
+  # without surplus export may use an existing circuit without an installer
+  # (IDAE FAQ v2, 31.03.2023). Above it, or with export: installer + CIE.
+  maxInverterW: 800
+  defaultPricePerKwh: 0.25 # Eurostat H1 2026: 0.2509
+  yieldPerKwp: 1550 # PVGIS: Bilbao 1171, Madrid 1620, Seville 1672
+  notes:
+    en: Up to 800 VA without feeding surplus into the grid, a kit can use an existing circuit, but needs an anti-export device. Exporting surplus or above 800 VA requires a licensed installer and certificate (CIE).
+    de: Bis 800 VA ohne Einspeisung ins Netz darf ein Set an einem bestehenden Stromkreis betrieben werden, braucht aber einen Einspeiseschutz. Mit Einspeisung oder über 800 VA sind ein Elektroinstallateur und ein Zertifikat (CIE) nötig.
+    es: Hasta 800 VA y sin verter excedentes a la red, el kit puede usar un circuito existente, pero necesita un sistema antivertido. Con vertido de excedentes o por encima de 800 VA se requiere instalador autorizado y certificado (CIE).

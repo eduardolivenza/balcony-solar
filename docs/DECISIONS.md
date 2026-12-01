@@ -20,5 +20,27 @@ Format: date · decision · why · alternatives considered. Add new entries at t
 ## 2026-12-01 · TypeScript pinned to 6.x
 **Why:** `astro check` (0.9.12) prints "does not currently support TypeScript 7.0" and exits. Revisit when Astro supports TS 7.
 
+## 2026-12-01 · Specialist shops first, Amazon secondary
+**Why:** Amazon.de pays 2.5–5% depending on the category Amazon picks (solar isn't listed), tracks for only 24 h, and its policies (verified 2026-12-01) forbid showing prices, ratings or images without API access and forbid price alerts without consent. Specialist shops pay 5–10% with 30-day cookies (secondary sources). See `docs/AFFILIATE-PROGRAMS.md`.
+**Alternatives:** Amazon only (simpler, one account), rejected for low pay and display limits.
+
 ## 2026-12-01 · Markets: DE, AT, CH first
 **Why:** large German-speaking balcony-solar market. Inverter limits in code (DE 800 W, AT 800 W, CH 600 W) are **unverified, from training**.
+
+## 2026-12-01 · Language in the URL, country chosen in the quiz
+**Why:** language and country are different things (e.g. an English speaker in Spain, a German speaker in Switzerland). URL prefixes (`/de/`, `/en/`, `/es/`) give each language its own indexable pages with `hreflang`. The quiz preselects a country per language. German is the default (`/` redirects by browser language, fallback `/de/`).
+**Alternatives:** one URL per country (`/de-ch/`…), rejected as too many pages for now; domains per country, maybe later via Astro `i18n.domains`.
+
+## 2026-12-01 · Spain added (ES, Spanish)
+**Why:** user request. Spain has high solar yield, which makes the payback attractive. Values (800 W limit, €0.18/kWh, 1,400 kWh/kWp, registration note) are **unverified, from training**. Amazon.es disclosure wording is from training and needs checking against Amazon Afiliados terms.
+
+## 2026-12-01 · Offers per country; Amazon offers carry no price
+**Why:** availability, shop and price differ by country. Amazon policy forbids showing prices without its API, so the `Offer` type makes a price impossible for `shop: "amazon"`, and payback is shown as "depends on current price".
+
+## 2026-12-01 · Products as YAML files in data/products/ (no database)
+**Why:** keep data separate from code; one readable file per product is easy to edit and review, and git keeps the history. Astro content collections validate each file at build time (`src/lib/product.ts`), so an Amazon offer with a price or a missing translation fails the build. Still free and static, with no database to host.
+**Alternatives:** TypeScript file (mixes data and code); headless CMS or database (Supabase / Cloudflare D1), to revisit if non-developers edit data or prices must update automatically.
+
+## 2026-12-01 · Countries also as YAML (data/countries.yaml)
+**Why:** same principle as products: data separate from code, sources kept as YAML comments next to each value. Only the list of country codes stays in code (`src/lib/country.ts`) so TypeScript can check product offers; `getCountries()` fails the build if the two differ.
+

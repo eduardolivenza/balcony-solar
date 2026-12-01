@@ -1,0 +1,217 @@
+import type { Locale } from "./locales";
+
+// English is the reference: every other language must define the same keys.
+const en = {
+  "site.name": "Balcony Solar Guide",
+  "nav.quiz": "Quiz",
+  "nav.disclosure": "Disclosure",
+  "nav.language": "Language",
+
+  "footer.affiliate": "We earn a commission from some links, at no extra cost to you.",
+  "footer.amazon": "As an Amazon Associate I earn from qualifying purchases.",
+  "footer.learnMore": "Learn more",
+  "footer.estimates": "Estimates are approximate and not financial advice.",
+
+  "home.title": "Which balcony solar kit fits you? | Free quiz & payback calculator",
+  "home.description":
+    "Answer 6 quick questions and get balcony solar kit recommendations with estimated yield and payback time.",
+  "home.h1": "Find the right balcony solar kit",
+  "home.lead":
+    "Answer 6 questions. We'll suggest kits that fit your balcony, your country's rules and your budget, with an estimated payback time.",
+
+  "quiz.country": "Country",
+  "quiz.orientation": "Which way does your balcony face?",
+  "orientation.south": "South (incl. south-east / south-west)",
+  "orientation.east-west": "East or west",
+  "orientation.north": "North",
+  "quiz.mounting": "Where would you mount the panels?",
+  "mounting.railing": "Balcony railing",
+  "mounting.wall": "House wall",
+  "mounting.ground": "Garden / ground stand",
+  "mounting.flat-roof": "Flat roof / terrace",
+  "quiz.consumption": "Annual electricity use (kWh)",
+  "quiz.budget": "Budget",
+  "quiz.battery": "I want a battery to use solar power in the evening",
+  "quiz.submit": "Show my recommendations",
+
+  "results.none": "No kit matches all your answers. Try a higher budget or a different mounting option.",
+  "results.heading": "Your top matches",
+  "results.countryRule": "{country}: inverter limit {watts} W.",
+
+  "card.modules": "{wp} Wp modules",
+  "card.inverter": "{w} W inverter",
+  "card.battery": "{kwh} kWh battery",
+  "card.price": "Price",
+  "card.priceApprox": "~{amount}",
+  "card.priceAtShop": "Current price at {shop}",
+  "card.priceNote": "Approximate price, checked {date}. Prices change.",
+  "card.yield": "Est. yield",
+  "card.yieldValue": "{kwh} kWh/year",
+  "card.savings": "Est. savings",
+  "card.savingsValue": "{amount}/year",
+  "card.payback": "Payback",
+  "card.paybackValue": "~{years} years",
+  "card.paybackUnknown": "Depends on current price",
+  "card.pros": "Pros",
+  "card.cons": "Cons",
+  "card.cta": "Check price at {shop}",
+
+  "disclosure.title": "Affiliate disclosure",
+  "disclosure.description": "How this site earns money and how recommendations are made.",
+  "disclosure.p1":
+    "Some links on this site are affiliate links. If you buy through them, we may earn a commission at no extra cost to you. This does not change which products the quiz recommends.",
+  "disclosure.howHeading": "How recommendations work",
+  "disclosure.how1":
+    "We have not physically tested these products. Recommendations come from a calculation based on published specifications, your answers, and general assumptions about solar yield. Product summaries may be written with AI assistance and are reviewed by a human before publishing.",
+  "disclosure.how2":
+    "Yield and payback figures are estimates only. Check local rules with your grid operator before installing.",
+  "disclosure.amazonHeading": "Amazon",
+  "disclosure.amazon":
+    "As an Amazon Associate I earn from qualifying purchases. Prices on Amazon change frequently, so we link to the current price instead of showing it here.",
+};
+
+export type UiKey = keyof typeof en;
+
+const de: Record<UiKey, string> = {
+  "site.name": "Balkonkraftwerk-Ratgeber",
+  "nav.quiz": "Quiz",
+  "nav.disclosure": "Transparenz",
+  "nav.language": "Sprache",
+
+  "footer.affiliate": "Für einige Links erhalten wir eine Provision – für dich ohne Mehrkosten.",
+  "footer.amazon": "Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.",
+  "footer.learnMore": "Mehr erfahren",
+  "footer.estimates": "Alle Werte sind Schätzungen und keine Finanzberatung.",
+
+  "home.title": "Welches Balkonkraftwerk passt zu dir? | Gratis-Quiz & Amortisationsrechner",
+  "home.description":
+    "Beantworte 6 kurze Fragen und erhalte passende Balkonkraftwerke mit geschätztem Ertrag und Amortisationszeit.",
+  "home.h1": "Finde das passende Balkonkraftwerk",
+  "home.lead":
+    "Beantworte 6 Fragen. Wir schlagen dir Sets vor, die zu deinem Balkon, den Regeln in deinem Land und deinem Budget passen – mit geschätzter Amortisationszeit.",
+
+  "quiz.country": "Land",
+  "quiz.orientation": "In welche Richtung zeigt dein Balkon?",
+  "orientation.south": "Süden (inkl. Südost / Südwest)",
+  "orientation.east-west": "Osten oder Westen",
+  "orientation.north": "Norden",
+  "quiz.mounting": "Wo würdest du die Module montieren?",
+  "mounting.railing": "Balkongeländer",
+  "mounting.wall": "Hauswand",
+  "mounting.ground": "Garten / Bodenaufständerung",
+  "mounting.flat-roof": "Flachdach / Terrasse",
+  "quiz.consumption": "Jährlicher Stromverbrauch (kWh)",
+  "quiz.budget": "Budget",
+  "quiz.battery": "Ich möchte einen Speicher, um Solarstrom abends zu nutzen",
+  "quiz.submit": "Empfehlungen anzeigen",
+
+  "results.none":
+    "Kein Set passt zu allen Antworten. Versuche ein höheres Budget oder eine andere Montageart.",
+  "results.heading": "Deine besten Treffer",
+  "results.countryRule": "{country}: Wechselrichter-Grenze {watts} W.",
+
+  "card.modules": "{wp} Wp Module",
+  "card.inverter": "{w} W Wechselrichter",
+  "card.battery": "{kwh} kWh Speicher",
+  "card.price": "Preis",
+  "card.priceApprox": "ca. {amount}",
+  "card.priceAtShop": "Aktueller Preis bei {shop}",
+  "card.priceNote": "Ungefährer Preis, Stand {date}. Preise können sich ändern.",
+  "card.yield": "Gesch. Ertrag",
+  "card.yieldValue": "{kwh} kWh/Jahr",
+  "card.savings": "Gesch. Ersparnis",
+  "card.savingsValue": "{amount}/Jahr",
+  "card.payback": "Amortisation",
+  "card.paybackValue": "ca. {years} Jahre",
+  "card.paybackUnknown": "Abhängig vom aktuellen Preis",
+  "card.pros": "Vorteile",
+  "card.cons": "Nachteile",
+  "card.cta": "Preis bei {shop} prüfen",
+
+  "disclosure.title": "Transparenzhinweis",
+  "disclosure.description": "Wie diese Seite Geld verdient und wie Empfehlungen entstehen.",
+  "disclosure.p1":
+    "Einige Links auf dieser Seite sind Affiliate-Links. Wenn du darüber kaufst, erhalten wir eventuell eine Provision – für dich ohne Mehrkosten. Das beeinflusst nicht, welche Produkte das Quiz empfiehlt.",
+  "disclosure.howHeading": "Wie die Empfehlungen entstehen",
+  "disclosure.how1":
+    "Wir haben diese Produkte nicht selbst getestet. Die Empfehlungen beruhen auf einer Berechnung aus veröffentlichten technischen Daten, deinen Antworten und allgemeinen Annahmen zum Solarertrag. Produkttexte können mit KI-Unterstützung erstellt und werden vor der Veröffentlichung von einem Menschen geprüft.",
+  "disclosure.how2":
+    "Ertrags- und Amortisationswerte sind nur Schätzungen. Kläre die Regeln vor der Installation mit deinem Netzbetreiber.",
+  "disclosure.amazonHeading": "Amazon",
+  "disclosure.amazon":
+    "Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. Amazon-Preise ändern sich häufig, deshalb verlinken wir auf den aktuellen Preis, statt ihn hier anzuzeigen.",
+};
+
+const es: Record<UiKey, string> = {
+  "site.name": "Guía Solar de Balcón",
+  "nav.quiz": "Test",
+  "nav.disclosure": "Transparencia",
+  "nav.language": "Idioma",
+
+  "footer.affiliate": "Recibimos una comisión por algunos enlaces, sin coste adicional para ti.",
+  // Amazon.es wording — unverified, from training; confirm in Amazon Afiliados terms.
+  "footer.amazon":
+    "En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.",
+  "footer.learnMore": "Más información",
+  "footer.estimates": "Las cifras son estimaciones y no constituyen asesoramiento financiero.",
+
+  "home.title": "¿Qué kit solar de balcón te conviene? | Test gratis y calculadora de amortización",
+  "home.description":
+    "Responde 6 preguntas rápidas y recibe recomendaciones de kits solares de balcón con producción estimada y tiempo de amortización.",
+  "home.h1": "Encuentra el kit solar de balcón adecuado",
+  "home.lead":
+    "Responde 6 preguntas. Te sugerimos kits que se adaptan a tu balcón, a las normas de tu país y a tu presupuesto, con un tiempo de amortización estimado.",
+
+  "quiz.country": "País",
+  "quiz.orientation": "¿Hacia dónde está orientado tu balcón?",
+  "orientation.south": "Sur (incl. sureste / suroeste)",
+  "orientation.east-west": "Este u oeste",
+  "orientation.north": "Norte",
+  "quiz.mounting": "¿Dónde montarías los paneles?",
+  "mounting.railing": "Barandilla del balcón",
+  "mounting.wall": "Fachada",
+  "mounting.ground": "Jardín / soporte en el suelo",
+  "mounting.flat-roof": "Tejado plano / terraza",
+  "quiz.consumption": "Consumo eléctrico anual (kWh)",
+  "quiz.budget": "Presupuesto",
+  "quiz.battery": "Quiero una batería para usar la energía solar por la noche",
+  "quiz.submit": "Ver mis recomendaciones",
+
+  "results.none":
+    "Ningún kit cumple todas tus respuestas. Prueba con un presupuesto mayor o con otro tipo de montaje.",
+  "results.heading": "Tus mejores opciones",
+  "results.countryRule": "{country}: límite del inversor {watts} W.",
+
+  "card.modules": "Módulos de {wp} Wp",
+  "card.inverter": "Inversor de {w} W",
+  "card.battery": "Batería de {kwh} kWh",
+  "card.price": "Precio",
+  "card.priceApprox": "aprox. {amount}",
+  "card.priceAtShop": "Precio actual en {shop}",
+  "card.priceNote": "Precio aproximado, consultado el {date}. Los precios pueden cambiar.",
+  "card.yield": "Producción est.",
+  "card.yieldValue": "{kwh} kWh/año",
+  "card.savings": "Ahorro est.",
+  "card.savingsValue": "{amount}/año",
+  "card.payback": "Amortización",
+  "card.paybackValue": "aprox. {years} años",
+  "card.paybackUnknown": "Depende del precio actual",
+  "card.pros": "Ventajas",
+  "card.cons": "Inconvenientes",
+  "card.cta": "Ver precio en {shop}",
+
+  "disclosure.title": "Aviso de afiliación",
+  "disclosure.description": "Cómo gana dinero este sitio y cómo se elaboran las recomendaciones.",
+  "disclosure.p1":
+    "Algunos enlaces de este sitio son enlaces de afiliado. Si compras a través de ellos, podemos recibir una comisión sin coste adicional para ti. Esto no influye en qué productos recomienda el test.",
+  "disclosure.howHeading": "Cómo funcionan las recomendaciones",
+  "disclosure.how1":
+    "No hemos probado estos productos físicamente. Las recomendaciones se basan en un cálculo a partir de las especificaciones publicadas, tus respuestas y supuestos generales sobre la producción solar. Los textos de producto pueden redactarse con ayuda de IA y una persona los revisa antes de publicarlos.",
+  "disclosure.how2":
+    "Las cifras de producción y amortización son solo estimaciones. Consulta la normativa con tu distribuidora antes de instalar.",
+  "disclosure.amazonHeading": "Amazon",
+  "disclosure.amazon":
+    "En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables. Los precios de Amazon cambian con frecuencia, por eso enlazamos al precio actual en lugar de mostrarlo aquí.",
+};
+
+export const ui: Record<Locale, Record<UiKey, string>> = { en, de, es };

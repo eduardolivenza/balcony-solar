@@ -9,6 +9,7 @@ affiliate tags.
 - `docs/PROGRESS.md`: what has been done, what's next. Update it at the end of every session (use the `session-log` skill).
 - `docs/DECISIONS.md`: why things are the way they are. Don't reverse a decision without discussing it.
 - `docs/BUSINESS.md`: niche choice, monetization model, legal constraints.
+- `docs/AFFILIATE-PROGRAMS.md`: Amazon rules (mandatory disclosure, no hard-coded prices, ratings or price alerts) and specialist shop programs. Read before adding any affiliate link.
 
 ## Stack
 
@@ -20,20 +21,36 @@ affiliate tags.
 
 | Path | Purpose |
 |---|---|
-| `src/data/countries.ts` | Per-country rules: inverter limit, electricity price, yield per kWp |
-| `src/data/products.ts` | Product catalogue (currently **placeholders**) |
-| `src/lib/estimate.ts` | Yield, savings and payback maths, plus the filter and ranking for the quiz |
-| `src/layouts/Base.astro` | Shared layout, header and footer (with affiliate notice), CSS tokens incl. dark mode |
-| `src/pages/index.astro` | Quiz page; client-side script calls `recommend()` |
-| `src/pages/disclosure.astro` | Affiliate and AI disclosure (legally required, keep it accurate) |
+| `src/i18n/locales.ts` | Supported languages (`de`, `en`, `es`), default language, number-format tag and default quiz country per language |
+| `src/i18n/ui.ts` | All UI text. `en` is the reference; other languages must define every key (enforced by the type) |
+| `src/i18n/utils.ts` | `useTranslations()`, money, number and date formatting, translated country names (`Intl`) |
+| `data/countries.yaml` | **Data, not code.** Per-country rules (DE, AT, CH, ES): currency, inverter/module limits, electricity price, yield per kWp, translated notes. Sources as YAML comments + `docs/RESEARCH.md` |
+| `src/lib/country.ts` | Country codes list (order = quiz order) and schema for `countries.yaml` |
+| `src/lib/data.ts` | `getCountries()` / `getProducts()` for page frontmatter; fails the build if YAML and `countryCodes` differ |
+| `data/products/*.yaml` | **Data, not code.** One YAML file per product (file name = product id). Currently **placeholders**. One `offer` per country: `amazon` (no price!) or `specialist` (price + check date) |
+| `src/lib/product.ts` | Schema for the product YAML files; the build fails with a clear message if a file is invalid |
+| `src/content.config.ts` | Registers `data/products/` and `data/countries.yaml` as Astro content collections |
+| `src/lib/estimate.ts` | Yield, savings and payback maths, plus the filter and ranking for the quiz. Payback is `null` for Amazon offers |
+| `src/layouts/Base.astro` | Shared layout: header with language switcher, `hreflang` links, footer with affiliate + Amazon notice, dark mode |
+| `src/pages/index.astro` | `/` redirects to the browser language (fallback `/de/`) |
+| `src/pages/[lang]/index.astro` | Quiz page per language. Loads products and countries at build time and embeds them as JSON; the client-side script calls `recommend(products, country, answers)` |
+| `src/pages/[lang]/disclosure.astro` | Affiliate, AI and Amazon disclosure (legally required, keep it accurate) |
+
+## Languages and countries
+
+- **Language** comes from the URL (`/de/`, `/en/`, `/es/`). **Country** is chosen in the quiz and preselected per language. They're independent (e.g. English speaker in Spain).
+- Add a language: `src/i18n/locales.ts` + `astro.config.mjs` (`i18n.locales`) + a dictionary in `ui.ts` + language name in `Base.astro` + `pros`/`cons`/`notes` in data files (the type checker lists every missing spot).
+- Add a country: code in `countryCodes` (`src/lib/country.ts`) + entry in `data/countries.yaml`, then `offers` for it in products. Country names are translated automatically.
+- Never hard-code user-facing text in pages or scripts; add a key to `ui.ts`.
 
 ## Hard rules (honesty and legal)
 
 1. **Never invent product specs, prices or test results.** Use only data from the manufacturer or shop, and note the source. See the `add-product` skill.
 2. **Never write content that claims hands-on testing.** We haven't tested anything, so fake or AI "reviews" break FTC and EU consumer rules. Say "based on specifications" or "AI-assisted summary".
 3. **Every affiliate link** uses `rel="sponsored nofollow noopener"`, and the disclosure stays visible.
-4. **Country rules and yield assumptions are unverified** (marked in code). Verify them against an official source before changing or publishing, and record the source in `docs/DECISIONS.md`.
+4. **Country rules** were verified on 2026-12-01 (`docs/RESEARCH.md`; open questions listed there). Any change needs an official source, noted as a YAML comment and in `docs/RESEARCH.md`. The mounting and self-consumption factors in `src/lib/estimate.ts` are still unverified assumptions.
 5. Estimates are labelled as approximate, not financial advice.
+6. **Amazon offers never show a price, rating or Amazon image** (Amazon policy, see `docs/AFFILIATE-PROGRAMS.md`). The `Offer` type enforces "no price" for `shop: "amazon"`.
 
 ## Skills in this repo
 

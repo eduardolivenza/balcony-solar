@@ -1,5 +1,5 @@
-import { countries, type CountryCode } from "../data/countries";
-import { products, type Product } from "../data/products";
+import type { Country, CountryCode } from "./country";
+import type { Offer, Product } from "./product";
 
 export type Orientation = "south" | "east-west" | "north";
 export type Mounting = Product["mounting"][number];
@@ -31,13 +31,14 @@ const SELF_CONSUMPTION_WITH_BATTERY = 0.85;
 
 export interface Estimate {
   product: Product;
+  offer: Offer;
   annualYieldKwh: number;
   annualSavings: number;
-  paybackYears: number;
+  /** null when the price is not known (e.g. Amazon offers). */
+  paybackYears: number | null;
 }
 
-export function estimate(product: Product, a: QuizAnswers): Estimate {
-  const c = countries[a.country];
+export function estimate(product: Product, offer: Offer, c: Country, a: QuizAnswers): Estimate {
   const effectiveKwp = Math.min(product.modulesWp, product.inverterW * 1.25) / 1000;
   const rawYield =
     effectiveKwp * c.yieldPerKwp * ORIENTATION_FACTOR[a.orientation] * MOUNTING_FACTOR[a.mounting];
@@ -45,23 +46,39 @@ export function estimate(product: Product, a: QuizAnswers): Estimate {
     product.batteryKwh > 0 ? SELF_CONSUMPTION_WITH_BATTERY : SELF_CONSUMPTION_NO_BATTERY;
   const usedKwh = Math.min(rawYield * selfShare, a.annualConsumptionKwh);
   const annualSavings = usedKwh * (a.pricePerKwh ?? c.defaultPricePerKwh);
+  const paybackYears =
+    offer.shop === "specialist" && annualSavings > 0
+      ? Math.round((offer.price / annualSavings) * 10) / 10
+      : null;
   return {
     product,
+    offer,
     annualYieldKwh: Math.round(rawYield),
     annualSavings: Math.round(annualSavings),
-    paybackYears: annualSavings > 0 ? Math.round((product.price / annualSavings) * 10) / 10 : Infinity,
+    paybackYears,
   };
 }
 
-export function recommend(a: QuizAnswers, limit = 3): Estimate[] {
-  const c = countries[a.country];
+/** `c` must be the country selected in `a.country`. */
+export function recommend(products: Product[], c: Country, a: QuizAnswers, limit = 3): Estimate[] {
   return products
-    .filter((p) => p.shipsTo.includes(a.country))
     .filter((p) => p.inverterW <= c.maxInverterW)
+    .filter((p) => c.maxModulesWp === undefined || p.modulesWp <= c.maxModulesWp)
     .filter((p) => p.mounting.includes(a.mounting))
-    .filter((p) => p.price <= a.budget)
     .filter((p) => (a.wantsBattery ? p.batteryKwh > 0 : true))
-    .map((p) => estimate(p, a))
-    .sort((x, y) => x.paybackYears - y.paybackYears)
+    .flatMap((p) => {
+      const offer = p.offers[a.country];
+      if (!offer) return [];
+      // Amazon offers have no known price, so they can't be excluded by budget.
+      if (offer.shop === "specialist" && offer.price > a.budget) return [];
+      return [estimate(p, offer, c, a)];
+    })
+    // Known payback first (shortest first), then unknown-price offers by savings.
+    .sort((x, y) => {
+      if (x.paybackYears !== null && y.paybackYears !== null) return x.paybackYears - y.paybackYears;
+      if (x.paybackYears !== null) return -1;
+      if (y.paybackYears !== null) return 1;
+      return y.annualSavings - x.annualSavings;
+    })
     .slice(0, limit);
 }

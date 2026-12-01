@@ -5,9 +5,9 @@ training**. Confirm each affiliate program's terms before relying on them.
 
 ## Revenue streams (in order of priority)
 
-1. **Affiliate commissions on kits.** Solar shops and brand programs (often 5–10%) plus Amazon (low commission, about 1–4%, 24 h cookie, 3 sales within 180 days required to keep the account). On a €500–1,500 kit that's about €25–150 per sale.
+1. **Affiliate commissions on kits.** Specialist solar shops (often 5–10%, 30-day cookies) are the main source; Amazon is secondary (2.5–5%, 24 h tracking, restrictions on showing prices). Details and sources in `docs/AFFILIATE-PROGRAMS.md`. On a €500–1,500 kit that's about €15–150 per sale.
 2. **Installer leads** for full rooftop solar or batteries: about €50–150 per qualified lead.
-3. **Email list** for price-drop and new-kit alerts. We own this channel and can reuse it for later launches.
+3. **Email list** for price-drop and new-kit alerts (price alerts for Amazon products need Amazon's consent, so cover specialist shops only). We own this channel and can reuse it for later launches.
 4. **Display ads** only once traffic is high (needs tens of thousands of sessions per month).
 5. **Later:** sponsored listings (clearly labelled), selling the site (sites typically sell for 30–40× monthly profit).
 

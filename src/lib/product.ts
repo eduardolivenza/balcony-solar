@@ -1,0 +1,51 @@
+// Schema for product files in data/products/*.yaml.
+// The build fails with a clear message if a file doesn't match.
+import { z } from "astro/zod";
+import { countryCodes, type CountryCode } from "./country";
+import { locales } from "../i18n/locales";
+
+const localeKey = z.enum(locales);
+const countryKey = z.enum(countryCodes);
+
+/** YAML turns 2026-12-01 into a Date; normalise to "YYYY-MM-DD". */
+const isoDate = z
+  .union([z.string().regex(/^\d{4}-\d{2}-\d{2}$/), z.date()])
+  .transform((d) => (d instanceof Date ? d.toISOString().slice(0, 10) : d));
+
+// strictObject: an Amazon offer with a `price` is rejected. Amazon policy only
+// allows showing prices via its API (docs/AFFILIATE-PROGRAMS.md).
+const amazonOffer = z.strictObject({
+  shop: z.literal("amazon"),
+  url: z.string(),
+});
+
+const specialistOffer = z.strictObject({
+  shop: z.literal("specialist"),
+  shopName: z.string().min(1),
+  url: z.string(),
+  /** Approximate price in the country's currency. */
+  price: z.number().positive(),
+  /** Date the price was last checked. */
+  priceCheckedAt: isoDate,
+});
+
+export const productSchema = z.strictObject({
+  name: z.string().min(1),
+  /** Total module power in watt-peak. */
+  modulesWp: z.number().positive(),
+  /** Inverter output in watts. */
+  inverterW: z.number().positive(),
+  /** Battery capacity in kWh, 0 if none included. */
+  batteryKwh: z.number().min(0),
+  mounting: z.array(z.enum(["railing", "wall", "ground", "flat-roof"])).min(1),
+  /** One offer per country where the product is sold. No entry = not shown there. */
+  offers: z.partialRecord(countryKey, z.discriminatedUnion("shop", [amazonOffer, specialistOffer])),
+  /** Every language is required. */
+  pros: z.record(localeKey, z.array(z.string()).min(1)),
+  cons: z.record(localeKey, z.array(z.string()).min(1)),
+});
+
+export type ProductData = z.infer<typeof productSchema>;
+export type Offer = NonNullable<ProductData["offers"][CountryCode]>;
+/** A product as used by the app: file name (without .yaml) becomes the id. */
+export type Product = ProductData & { id: string };

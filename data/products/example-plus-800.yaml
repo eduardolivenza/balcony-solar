@@ -1,0 +1,34 @@
+# PLACEHOLDER product — replace with a real kit (see the add-product skill).
+# Source: none (example data)
+name: Example Plus Kit 800
+modulesWp: 1000
+inverterW: 800
+batteryKwh: 0
+mounting: [railing, wall, ground, flat-roof]
+offers:
+  DE:
+    shop: specialist
+    shopName: Example Shop DE
+    url: "#" # TODO: affiliate link
+    price: 500
+    priceCheckedAt: 2026-12-01
+  AT:
+    shop: specialist
+    shopName: Example Shop AT
+    url: "#" # TODO: affiliate link
+    price: 520
+    priceCheckedAt: 2026-12-01
+  ES:
+    shop: specialist
+    shopName: Example Shop ES
+    url: "#" # TODO: affiliate link
+    price: 480
+    priceCheckedAt: 2026-12-01
+pros:
+  en: [Uses the full 800 W limit, Flexible mounting]
+  de: [Nutzt die 800-W-Grenze voll aus, Flexible Montage]
+  es: [Aprovecha todo el límite de 800 W, Montaje flexible]
+cons:
+  en: [Needs more space]
+  de: [Braucht mehr Platz]
+  es: [Necesita más espacio]

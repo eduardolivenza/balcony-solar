@@ -7,9 +7,11 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 | Area | State |
 |---|---|
 | Site skeleton (quiz, estimate, disclosure) | ✅ Done |
+| Languages (de, en, es) and countries (DE, AT, CH, ES) | ✅ Done (Spanish texts and Amazon.es wording need a native/terms check) |
+| Amazon-compliant price display | ✅ Amazon offers show no price; mandatory notice in footer and disclosure |
 | Real product data | ❌ Placeholders only |
-| Country rules verified | ❌ Unverified, from training |
-| Affiliate programs | ❌ Not applied yet |
+| Country rules verified | ✅ Verified 2026-12-01 (`docs/RESEARCH.md`), open questions for AT and ES |
+| Affiliate programs | 🟡 Researched (`docs/AFFILIATE-PROGRAMS.md`), not applied yet |
 | SEO guide pages | ❌ None yet |
 | Hosting and domain | ❌ Not set up (`site` in `astro.config.mjs` is `https://example.com`) |
 | Analytics and click tracking | ❌ Not set up |
@@ -17,15 +19,37 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 
 ## Next steps (ordered)
 
-1. Research and apply to affiliate programs: Amazon plus solar shops and brand programs (which usually pay more than Amazon's ~1–4%, unverified).
+1. Apply to affiliate networks ADCELL and Awin, then Amazon.de and Amazon.es (see `docs/AFFILIATE-PROGRAMS.md`). Research Spanish specialist shops.
 2. Replace the 3 placeholder products with 10–20 real kits (`add-product` skill).
-3. Verify the country rules in `src/data/countries.ts` (inverter limits DE/AT/CH, prices, yields) and record the sources.
+3. Resolve open country questions (AT exactly-800-W, ES registration) and verify the Amazon.es disclosure wording.
 4. Write the first guide pages, e.g. "balcony solar rules in Germany", "best balcony solar with battery" (`write-guide-page` skill).
 5. Deploy to free static hosting (Cloudflare Pages or Vercel), buy a domain, set `site` in `astro.config.mjs`.
 6. Add privacy-friendly analytics and affiliate click tracking.
 7. Later: email list for price-drop alerts; installer lead generation (€50–150/lead, unverified).
 
 ## Sessions
+
+### 2026-12-01 (4): country rules verified, countries moved to YAML
+
+- Verified country rules with official sources and PVGIS (`docs/RESEARCH.md`). Big corrections: ES price €0.18 → €0.25, ES has no 800 W plug-in regime; DE 2,000 Wp module limit added (new filter in `recommend()`); yields raised for all countries.
+- Countries moved from `src/data/countries.ts` to `data/countries.yaml` (content collection, schema in `src/lib/country.ts`); `src/data/` removed. Build fails if YAML and `countryCodes` differ (tested).
+- `recommend()` and `estimate()` now take the country as an argument; the quiz embeds `{ products, countries }` as JSON.
+- Real DE/AT kit research done (9 kits); ES/CH pending. Not yet in `data/products/`.
+
+### 2026-12-01 (3): products moved to YAML
+
+- Products moved from `src/data/products.ts` to `data/products/*.yaml` (one file per product, outside `src/`), loaded as an Astro content collection with a schema in `src/lib/product.ts`.
+- Verified: an Amazon offer with `price` or a missing `es` translation fails the build with a clear message.
+- Quiz now gets products embedded as JSON at build time; results identical to before for DE/AT/CH/ES.
+- Research on real kits and country rules started (results pending).
+
+### 2026-12-01 (2): multi-language, multi-country, Amazon compliance
+
+- Products now have one `offer` per country: `amazon` (no price, per Amazon policy) or `specialist` (price + date checked). Payback shows "depends on current price" for Amazon.
+- Added i18n: `/de/` (default), `/en/`, `/es/` via Astro i18n routing; `/` redirects by browser language. All texts in `src/i18n/ui.ts`; money, numbers, dates and country names via `Intl`.
+- Added Spain (ES) as a country (values unverified, from training) and Spanish translations.
+- Mandatory Amazon notice in footer and disclosure in all languages.
+- `pnpm check` gives 0 errors; `pnpm build` produces 7 pages; quiz logic run for DE/AT/CH/ES returns expected results.
 
 ### 2026-12-01: idea, niche choice, skeleton
 
@@ -37,3 +61,5 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 - Pinned TypeScript to 6.x (`astro check` refuses TS 7).
 - `pnpm check` gives 0 errors; `pnpm build` produces 2 pages; dev server verified (HTTP 200).
 - Added `CLAUDE.md`, `docs/`, and project skills in `.claude/skills/`.
+- `git init`, pushed to https://github.com/eduardolivenza/balcony-solar (commit email set to the personal address, repo-local).
+- Researched affiliate programs, focused on Amazon.de (official terms read): see `docs/AFFILIATE-PROGRAMS.md`. Decided specialist shops first, Amazon secondary.

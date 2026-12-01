@@ -13,11 +13,12 @@ pnpm build    # static output in dist/
 
 ## Structure
 
-- `src/data/countries.ts`: country rules (inverter limit, electricity price, yield). **Unverified, so check before publishing.**
-- `src/data/products.ts`: product catalogue. **Placeholder data, so replace with real kits and affiliate links.**
+- `data/countries.yaml`: country rules (inverter limit, electricity price, yield), verified 2026-12-01 with sources in `docs/RESEARCH.md`.
+- `data/products/*.yaml`: product catalogue, one file per product (data kept separate from code). **Placeholder data, so replace with real kits and affiliate links.** Validated by `src/lib/product.ts` at build time.
 - `src/lib/estimate.ts`: yield, savings and payback calculation, plus the filter and ranking logic.
-- `src/pages/index.astro`: quiz page.
-- `src/pages/disclosure.astro`: affiliate and AI disclosure.
+- `src/i18n/`: languages (de, en, es) and all UI text.
+- `src/pages/[lang]/index.astro`: quiz page per language (`/` redirects by browser language).
+- `src/pages/[lang]/disclosure.astro`: affiliate and AI disclosure.
 
 ## Next steps
 

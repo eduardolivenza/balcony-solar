@@ -1,0 +1,23 @@
+# PLACEHOLDER product — replace with a real kit (see the add-product skill).
+# Source: none (example data)
+name: Example Storage Kit 800 + 2 kWh
+modulesWp: 1000
+inverterW: 800
+batteryKwh: 2
+mounting: [railing, wall, ground, flat-roof]
+offers:
+  DE:
+    shop: specialist
+    shopName: Example Shop DE
+    url: "#" # TODO: affiliate link
+    price: 1400
+    priceCheckedAt: 2026-12-01
+  AT: { shop: amazon, url: "#" } # TODO: affiliate link
+pros:
+  en: [Uses solar power in the evening, Higher self-consumption]
+  de: [Solarstrom auch abends nutzen, Höherer Eigenverbrauch]
+  es: [Energía solar también por la noche, Mayor autoconsumo]
+cons:
+  en: [Longer payback period]
+  de: [Längere Amortisationszeit]
+  es: [Amortización más larga]

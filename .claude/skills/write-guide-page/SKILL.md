@@ -15,7 +15,7 @@ description: Create an SEO guide, comparison or rules page for the Balcony Solar
 
 - File: `src/pages/<slug>.astro` (or `src/pages/guides/<slug>.astro` once there are several), wrapped in `Base` from `src/layouts/Base.astro` with a specific `title` (≤ 60 chars) and `description` (≤ 155 chars).
 - Structure: the direct answer in the first paragraph, then details with `h2` sections, then a link to the quiz (`/`) as the call to action.
-- Product mentions must use data from `src/data/products.ts`, not new numbers in the text.
+- Product mentions must use data from `data/products/*.yaml`, not new numbers in the text.
 - Affiliate links: `rel="sponsored nofollow noopener"`.
 - End with a "Sources" list linking what you used, plus a "last updated" date.
 

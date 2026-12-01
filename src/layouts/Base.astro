@@ -1,32 +1,58 @@
 ---
+import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from "astro:i18n";
+import { locales, type Locale } from "../i18n/locales";
+import { useTranslations } from "../i18n/utils";
+
 interface Props {
+  locale: Locale;
+  /** Path of this page without the locale prefix, e.g. "" or "disclosure". */
+  path: string;
   title: string;
   description: string;
 }
-const { title, description } = Astro.props;
+const { locale, path, title, description } = Astro.props;
+const t = useTranslations(locale);
+const languageNames: Record<Locale, string> = { de: "Deutsch", en: "English", es: "Español" };
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {locales.map((l) => <link rel="alternate" hreflang={l} href={getAbsoluteLocaleUrl(l, path)} />)}
   </head>
   <body>
     <header>
-      <a href="/" class="brand">☀️ Balcony Solar Guide</a>
-      <nav><a href="/">Quiz</a> <a href="/disclosure">Disclosure</a></nav>
+      <a href={getRelativeLocaleUrl(locale)} class="brand">☀️ {t("site.name")}</a>
+      <nav>
+        <a href={getRelativeLocaleUrl(locale)}>{t("nav.quiz")}</a>
+        <a href={getRelativeLocaleUrl(locale, "disclosure")}>{t("nav.disclosure")}</a>
+        <span class="langs" aria-label={t("nav.language")}>
+          {
+            locales.map((l) =>
+              l === locale ? (
+                <strong>{l.toUpperCase()}</strong>
+              ) : (
+                <a href={getRelativeLocaleUrl(l, path)} hreflang={l} lang={l} title={languageNames[l]}>
+                  {l.toUpperCase()}
+                </a>
+              ),
+            )
+          }
+        </span>
+      </nav>
     </header>
     <main>
       <slot />
     </main>
     <footer>
       <p>
-        We earn a commission from some links, at no extra cost to you.
-        <a href="/disclosure">Learn more</a>. Estimates are approximate and not
-        financial advice.
+        {`${t("footer.affiliate")} ${t("footer.amazon")} `}
+        <a href={getRelativeLocaleUrl(locale, "disclosure")}>{t("footer.learnMore")}</a>
+        {`. ${t("footer.estimates")}`}
       </p>
     </footer>
   </body>
@@ -67,6 +93,8 @@ const { title, description } = Astro.props;
   }
   header {
     display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
     justify-content: space-between;
     align-items: center;
   }
@@ -78,6 +106,17 @@ const { title, description } = Astro.props;
   .brand {
     font-weight: 700;
     margin-left: 0;
+  }
+  .langs {
+    margin-left: 12px;
+    font-size: 0.85rem;
+  }
+  .langs a {
+    margin-left: 6px;
+    color: var(--muted);
+  }
+  .langs strong {
+    margin-left: 6px;
   }
   footer {
     color: var(--muted);
