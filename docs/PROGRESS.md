@@ -13,7 +13,7 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 | Country rules verified | ✅ Verified 2026-12-01 (`docs/RESEARCH.md`), open questions for AT and ES |
 | Affiliate programs | 🟡 Researched (`docs/AFFILIATE-PROGRAMS.md`), not applied yet |
 | SEO guide pages | ❌ None yet |
-| Hosting and domain | 🟡 Domain **solarbalcon.com** bought (2026-12-01); Cloudflare Workers config + GitHub Actions deploy ready; needs Cloudflare secrets in GitHub and the domain attached to the Worker |
+| Hosting and domain | ✅ **Live at https://solarbalcon.com** (Cloudflare Registrar + Worker custom domain in `wrangler.jsonc`), auto-deploy on push to `main`. `www` not attached yet |
 | Analytics and click tracking | ❌ Not set up |
 | Git repository | ✅ https://github.com/eduardolivenza/balcony-solar (public, `main`) |
 
@@ -23,11 +23,17 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 2. Fill product gaps for brands **with** affiliate programs (Anker, Zendure, EcoFlow, Yuma, Solakon) and add Austria; re-check Kleines Kraftwerk prices after 2026-12-07 (`docs/RESEARCH.md`).
 3. Resolve open country questions (AT exactly-800-W, ES registration) and verify the Amazon.es disclosure wording.
 4. Write the first guide pages, e.g. "balcony solar rules in Germany", "best balcony solar with battery" (`write-guide-page` skill).
-5. Add Cloudflare secrets to GitHub, buy the domain, set `SITE_URL`, attach the domain to the Worker in Cloudflare.
+5. Add a `www.solarbalcon.com` → `solarbalcon.com` redirect (Cloudflare redirect rule).
 6. Add privacy-friendly analytics and affiliate click tracking.
 7. Later: email list for price-drop alerts; installer lead generation (€50–150/lead, unverified).
 
 ## Sessions
+
+### 2026-12-01 (7): live
+
+- Domain solarbalcon.com bought on Cloudflare Registrar; GitHub secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` added.
+- First deploy via GitHub Actions succeeded; custom domain attached from `wrangler.jsonc` (the "Edit Cloudflare Workers" token was sufficient).
+- Verified live over HTTPS: all pages 200, unknown URL 404, 12 products in the quiz.
 
 ### 2026-12-01 (6): deployment setup
 
