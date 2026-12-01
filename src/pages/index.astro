@@ -1,0 +1,183 @@
+---
+import Base from "../layouts/Base.astro";
+import { countries } from "../data/countries";
+---
+
+<Base
+  title="Which balcony solar kit fits you? | Free quiz & payback calculator"
+  description="Answer 6 quick questions and get balcony solar kit recommendations with estimated yield and payback time."
+>
+  <h1>Find the right balcony solar kit</h1>
+  <p class="lead">
+    Answer 6 questions. We'll suggest kits that fit your balcony, your country's
+    rules and your budget, with an estimated payback time.
+  </p>
+
+  <form id="quiz">
+    <label>
+      Country
+      <select name="country">
+        {Object.values(countries).map((c) => <option value={c.code}>{c.name}</option>)}
+      </select>
+    </label>
+
+    <label>
+      Which way does your balcony face?
+      <select name="orientation">
+        <option value="south">South (incl. south-east / south-west)</option>
+        <option value="east-west">East or west</option>
+        <option value="north">North</option>
+      </select>
+    </label>
+
+    <label>
+      Where would you mount the panels?
+      <select name="mounting">
+        <option value="railing">Balcony railing</option>
+        <option value="wall">House wall</option>
+        <option value="ground">Garden / ground stand</option>
+        <option value="flat-roof">Flat roof / terrace</option>
+      </select>
+    </label>
+
+    <label>
+      Annual electricity use (kWh)
+      <input name="consumption" type="number" min="500" max="20000" step="100" value="2500" />
+    </label>
+
+    <label>
+      Budget
+      <input name="budget" type="number" min="100" max="5000" step="50" value="800" />
+    </label>
+
+    <label class="check">
+      <input name="battery" type="checkbox" />
+      I want a battery to use solar power in the evening
+    </label>
+
+    <button type="submit">Show my recommendations</button>
+  </form>
+
+  <section id="results" aria-live="polite"></section>
+</Base>
+
+<script>
+  import { recommend, type QuizAnswers } from "../lib/estimate";
+  import { countries, type CountryCode } from "../data/countries";
+
+  const form = document.querySelector<HTMLFormElement>("#quiz")!;
+  const results = document.querySelector<HTMLElement>("#results")!;
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const answers: QuizAnswers = {
+      country: d.get("country") as CountryCode,
+      orientation: d.get("orientation") as QuizAnswers["orientation"],
+      mounting: d.get("mounting") as QuizAnswers["mounting"],
+      annualConsumptionKwh: Number(d.get("consumption")),
+      budget: Number(d.get("budget")),
+      wantsBattery: d.get("battery") === "on",
+    };
+    const country = countries[answers.country];
+    const recs = recommend(answers);
+
+    if (recs.length === 0) {
+      results.innerHTML = `<p>No kit matches all your answers. Try a higher budget or a different mounting option.</p>`;
+      return;
+    }
+
+    results.innerHTML =
+      `<h2>Your top matches</h2>
+       <p class="muted">${country.name}: inverter limit ${country.maxInverterW} W. ${country.notes}</p>` +
+      recs
+        .map(
+          (r) => `
+        <article class="card">
+          <h3>${r.product.name}</h3>
+          <p>${r.product.modulesWp} Wp modules · ${r.product.inverterW} W inverter${
+            r.product.batteryKwh ? ` · ${r.product.batteryKwh} kWh battery` : ""
+          }</p>
+          <dl>
+            <div><dt>Price</dt><dd>~${r.product.price} ${country.currency}</dd></div>
+            <div><dt>Est. yield</dt><dd>${r.annualYieldKwh} kWh/year</dd></div>
+            <div><dt>Est. savings</dt><dd>${r.annualSavings} ${country.currency}/year</dd></div>
+            <div><dt>Payback</dt><dd>~${r.paybackYears} years</dd></div>
+          </dl>
+          <p><strong>Pros:</strong> ${r.product.pros.join(", ")}<br/><strong>Cons:</strong> ${r.product.cons.join(", ")}</p>
+          <a class="cta" href="${r.product.affiliateUrl}" rel="sponsored nofollow noopener" target="_blank">Check price</a>
+        </article>`,
+        )
+        .join("");
+  });
+</script>
+
+<style>
+  .lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+  }
+  form {
+    display: grid;
+    gap: 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  label {
+    display: grid;
+    gap: 4px;
+    font-weight: 600;
+  }
+  label.check {
+    display: flex;
+    gap: 8px;
+    font-weight: 400;
+  }
+  select,
+  input[type="number"] {
+    font: inherit;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--fg);
+  }
+  button,
+  :global(.cta) {
+    font: inherit;
+    font-weight: 700;
+    background: var(--accent);
+    color: #1d1d1b;
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 16px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+  :global(.card) {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 16px;
+  }
+  :global(.card dl) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 8px;
+  }
+  :global(.card dt) {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  :global(.card dd) {
+    margin: 0;
+    font-weight: 700;
+  }
+  :global(.muted) {
+    color: var(--muted);
+  }
+</style>
