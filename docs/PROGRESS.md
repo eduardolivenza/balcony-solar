@@ -29,6 +29,12 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 
 ## Sessions
 
+### 2026-12-01 (8): "How it works" page
+
+- New page `/[lang]/how-it-works/` (de/en/es): inline SVG diagram (`src/components/KitDiagram.astro`, light/dark), parts explained, self-consumption and orientation text using the constants from `src/lib/estimate.ts`, rules table generated from `data/countries.yaml`. Text in `src/i18n/guide.ts`.
+- Linked from the menu and the quiz intro; menu no longer wraps mid-item on phones.
+- Checked with headless Chrome screenshots (phone width DE/ES, desktop dark mode).
+
 ### 2026-12-01 (7): live
 
 - Domain solarbalcon.com bought on Cloudflare Registrar; GitHub secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` added.

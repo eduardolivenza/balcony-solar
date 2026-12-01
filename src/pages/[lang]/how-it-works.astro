@@ -1,0 +1,172 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import Base from "../../layouts/Base.astro";
+import KitDiagram from "../../components/KitDiagram.astro";
+import { locales, type Locale } from "../../i18n/locales";
+import { useGuide } from "../../i18n/guide";
+import { countryName, formatDate, formatNumber } from "../../i18n/utils";
+import { getCountries } from "../../lib/data";
+import {
+  MOUNTING_FACTOR,
+  ORIENTATION_FACTOR,
+  SELF_CONSUMPTION_NO_BATTERY,
+  SELF_CONSUMPTION_WITH_BATTERY,
+} from "../../lib/estimate";
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const g = useGuide(locale);
+const countries = Object.values(await getCountries());
+const pct = (f: number) => Math.round(f * 100);
+
+// Date the country rules were last verified (docs/RESEARCH.md). Update together.
+const RULES_CHECKED = "2026-12-01";
+
+const steps = [1, 2, 3, 4, 5, 6] as const;
+---
+
+<Base locale={locale} path="how-it-works" title={g("title")} description={g("description")}>
+  <h1>{g("h1")}</h1>
+  <p class="lead">{g("intro")}</p>
+
+  <KitDiagram
+    caption={g("diagramCaption")}
+    labels={{
+      sun: g("d.sun"),
+      modules: g("d.modules"),
+      inverter: g("d.inverter"),
+      plug: g("d.plug"),
+      home: g("d.home"),
+      grid: g("d.grid"),
+      battery: g("d.battery"),
+      optional: g("d.optional"),
+      dc: g("d.dc"),
+      ac: g("d.ac"),
+      surplus: g("d.surplus"),
+    }}
+  />
+
+  <h2>{g("partsHeading")}</h2>
+  <ol class="steps">
+    {
+      steps.map((n) => (
+        <li>
+          <strong>{g(`s${n}Title`)}</strong>
+          <p>{g(`s${n}Text`)}</p>
+        </li>
+      ))
+    }
+  </ol>
+
+  <h2>{g("selfHeading")}</h2>
+  <p>
+    {
+      g("selfText", {
+        noBattery: pct(SELF_CONSUMPTION_NO_BATTERY),
+        withBattery: pct(SELF_CONSUMPTION_WITH_BATTERY),
+      })
+    }
+  </p>
+
+  <h2>{g("orientHeading")}</h2>
+  <p>
+    {
+      g("orientText", {
+        eastWest: pct(ORIENTATION_FACTOR["east-west"]),
+        north: pct(ORIENTATION_FACTOR.north),
+        vertical: pct(MOUNTING_FACTOR.railing),
+      })
+    }
+  </p>
+
+  <h2>{g("rulesHeading")}</h2>
+  <p class="muted">{g("rulesIntro", { date: formatDate(locale, RULES_CHECKED) })}</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>{g("rules.country")}</th>
+          <th>{g("rules.inverter")}</th>
+          <th>{g("rules.modules")}</th>
+          <th>{g("rules.notes")}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          countries.map((c) => (
+            <tr>
+              <td>{countryName(locale, c.code)}</td>
+              <td class="num">{formatNumber(locale, c.maxInverterW)} W</td>
+              <td class="num">
+                {c.maxModulesWp ? `${formatNumber(locale, c.maxModulesWp)} Wp` : g("rules.notSpecified")}
+              </td>
+              <td>{c.notes[locale]}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <p class="cta-wrap">
+    <a class="cta" href={getRelativeLocaleUrl(locale)}>{g("cta")}</a>
+  </p>
+</Base>
+
+<style>
+  .lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+  }
+  .steps {
+    padding-left: 1.4rem;
+  }
+  .steps li {
+    margin-bottom: 12px;
+  }
+  .steps p {
+    margin: 2px 0 0;
+  }
+  .muted {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+  th,
+  td {
+    text-align: left;
+    vertical-align: top;
+    padding: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .num {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .cta-wrap {
+    margin: 32px 0;
+  }
+  .cta {
+    font-weight: 700;
+    background: var(--accent);
+    color: #1d1d1b;
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-decoration: none;
+    display: inline-block;
+  }
+</style>

@@ -15,19 +15,19 @@ export interface QuizAnswers {
 }
 
 // Rough planning assumptions — unverified, from training. Tune with real data.
-const ORIENTATION_FACTOR: Record<Orientation, number> = {
+export const ORIENTATION_FACTOR: Record<Orientation, number> = {
   south: 1,
   "east-west": 0.8,
   north: 0.5,
 };
-const MOUNTING_FACTOR: Record<Mounting, number> = {
+export const MOUNTING_FACTOR: Record<Mounting, number> = {
   railing: 0.75, // near-vertical modules
   wall: 0.75,
   ground: 0.95,
   "flat-roof": 0.95,
 };
-const SELF_CONSUMPTION_NO_BATTERY = 0.6;
-const SELF_CONSUMPTION_WITH_BATTERY = 0.85;
+export const SELF_CONSUMPTION_NO_BATTERY = 0.6;
+export const SELF_CONSUMPTION_WITH_BATTERY = 0.85;
 
 export interface Estimate {
   product: Product;

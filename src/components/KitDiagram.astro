@@ -1,0 +1,161 @@
+---
+// Vertical flow diagram of a balcony solar kit. Colors come from the CSS
+// tokens in Base.astro, so it follows light/dark mode. Labels are passed in
+// translated; numbers match the explanation list on the page.
+interface Props {
+  labels: {
+    sun: string;
+    modules: string;
+    inverter: string;
+    plug: string;
+    home: string;
+    grid: string;
+    battery: string;
+    optional: string;
+    dc: string;
+    ac: string;
+    surplus: string;
+  };
+  caption: string;
+}
+const { labels: l, caption } = Astro.props;
+
+// Main column: boxes at x=20..274, arrows on x=140. Battery at x=294..410.
+const boxes = [
+  { n: 1, y: 20, text: l.modules, accent: true },
+  { n: 2, y: 124, text: l.inverter },
+  { n: 3, y: 228, text: l.plug },
+  { n: 4, y: 332, text: l.home },
+  { n: 5, y: 456, text: l.grid },
+];
+const H = 56;
+---
+
+<figure class="kit-diagram">
+  <svg viewBox="0 0 420 532" role="img" aria-labelledby="kit-diagram-title">
+    <title id="kit-diagram-title">{caption}</title>
+    <defs>
+      <marker id="kd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" class="kd-arrowhead"></path>
+      </marker>
+    </defs>
+
+    <!-- Sun -->
+    <g class="kd-sun">
+      <circle cx="350" cy="48" r="20"></circle>
+      {
+        [0, 45, 90, 135, 180, 225, 270, 315].map((a) => {
+          const r = (a * Math.PI) / 180;
+          return (
+            <line
+              x1={350 + Math.cos(r) * 26}
+              y1={48 + Math.sin(r) * 26}
+              x2={350 + Math.cos(r) * 34}
+              y2={48 + Math.sin(r) * 34}
+            />
+          );
+        })
+      }
+    </g>
+    <text x="350" y="104" text-anchor="middle" class="kd-small">{l.sun}</text>
+    <line x1="308" y1="48" x2="280" y2="48" class="kd-flow" marker-end="url(#kd-arrow)"></line>
+
+    <!-- Main boxes -->
+    {
+      boxes.map((b) => (
+        <g>
+          <rect x="20" y={b.y} width="254" height={H} rx="10" class={b.accent ? "kd-box kd-box-accent" : "kd-box"} />
+          <circle cx="46" cy={b.y + H / 2} r="13" class="kd-badge" />
+          <text x="46" y={b.y + H / 2 + 5} text-anchor="middle" class="kd-badge-text">
+            {b.n}
+          </text>
+          <text x="70" y={b.y + H / 2 + 6} class="kd-label">
+            {b.text}
+          </text>
+        </g>
+      ))
+    }
+
+    <!-- Flow between boxes -->
+    <line x1="140" y1="78" x2="140" y2="120" class="kd-flow" marker-end="url(#kd-arrow)"></line>
+    <text x="152" y="104" class="kd-small">{l.dc}</text>
+    <line x1="140" y1="182" x2="140" y2="224" class="kd-flow" marker-end="url(#kd-arrow)"></line>
+    <text x="152" y="208" class="kd-small">{l.ac}</text>
+    <line x1="140" y1="286" x2="140" y2="328" class="kd-flow" marker-end="url(#kd-arrow)"></line>
+    <line x1="140" y1="390" x2="140" y2="452" class="kd-flow" marker-end="url(#kd-arrow)"></line>
+    <text x="152" y="426" class="kd-small">{l.surplus}</text>
+
+    <!-- Optional battery -->
+    <rect x="294" y="228" width="116" height="70" rx="10" class="kd-box kd-dashed"></rect>
+    <circle cx="314" cy="250" r="13" class="kd-badge"></circle>
+    <text x="314" y="255" text-anchor="middle" class="kd-badge-text">6</text>
+    <text x="352" y="278" text-anchor="middle" class="kd-label">{l.battery}</text>
+    <text x="352" y="293" text-anchor="middle" class="kd-small">{l.optional}</text>
+    <path d="M276 152 H352 V224" class="kd-flow kd-dashed-line" marker-end="url(#kd-arrow)"></path>
+    <path d="M352 302 V360 H278" class="kd-flow kd-dashed-line" marker-end="url(#kd-arrow)"></path>
+  </svg>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .kit-diagram {
+    margin: 24px 0;
+    text-align: center;
+  }
+  svg {
+    width: 100%;
+    max-width: 460px;
+    height: auto;
+  }
+  figcaption {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 8px;
+  }
+  .kd-box {
+    fill: var(--card);
+    stroke: var(--border);
+    stroke-width: 1.5;
+  }
+  .kd-box-accent {
+    stroke: var(--accent);
+    stroke-width: 2;
+  }
+  .kd-dashed {
+    stroke-dasharray: 6 4;
+  }
+  .kd-badge {
+    fill: var(--accent);
+  }
+  .kd-badge-text {
+    fill: #1d1d1b;
+    font: 700 14px system-ui, sans-serif;
+  }
+  .kd-label {
+    fill: var(--fg);
+    font: 600 15px system-ui, sans-serif;
+  }
+  .kd-small {
+    fill: var(--muted);
+    font: 13px system-ui, sans-serif;
+  }
+  .kd-flow {
+    stroke: var(--muted);
+    stroke-width: 2;
+    fill: none;
+  }
+  .kd-dashed-line {
+    stroke-dasharray: 6 4;
+  }
+  .kd-arrowhead {
+    fill: var(--muted);
+  }
+  .kd-sun circle {
+    fill: var(--accent);
+  }
+  .kd-sun line {
+    stroke: var(--accent);
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+</style>

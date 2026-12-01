@@ -1,0 +1,179 @@
+// Text for the "How it works" page (src/pages/[lang]/how-it-works.astro).
+// English is the reference; every language must define the same keys.
+// Rules: no claims of testing; country-specific facts come from
+// data/countries.yaml, percentages from src/lib/estimate.ts.
+import type { Locale } from "./locales";
+
+const en = {
+  title: "How does a balcony solar kit work? | Diagram and explanation",
+  description:
+    "What a balcony solar kit consists of, how the power gets into your home, why self-consumption matters and which rules apply in Germany, Austria, Switzerland and Spain.",
+  h1: "How a balcony solar kit works",
+  intro:
+    "A balcony solar kit (also called plug-in solar) is a small solar system you can set up yourself: one to four solar modules, a microinverter and a cable to your home's electrical circuit. It doesn't power your home on its own. It lowers how much electricity you buy from the grid.",
+  diagramCaption: "From sunlight to your appliances: the main parts of a balcony solar kit.",
+  "d.sun": "Sun",
+  "d.modules": "Solar modules",
+  "d.inverter": "Microinverter",
+  "d.plug": "Plug and socket",
+  "d.home": "Your appliances",
+  "d.grid": "Meter and grid",
+  "d.battery": "Battery",
+  "d.optional": "optional",
+  "d.dc": "DC",
+  "d.ac": "AC",
+  "d.surplus": "surplus",
+  partsHeading: "The parts, step by step",
+  s1Title: "Solar modules",
+  s1Text:
+    "Turn sunlight into direct current (DC). Their power is given in watt-peak (Wp): the output under standard test conditions, which real sunlight rarely reaches.",
+  s2Title: "Microinverter",
+  s2Text:
+    "Converts direct current into the alternating current (AC) your home uses. Its maximum output is what national rules limit, for example 800 W in Germany.",
+  s3Title: "Plug and socket",
+  s3Text:
+    "The inverter feeds the power into your home's circuit. Which plug is allowed, and whether an electrician is needed, depends on the country (see the table below).",
+  s4Title: "Your appliances",
+  s4Text:
+    "Devices running at that moment, such as the fridge, router, devices on standby or the oven, use the solar power first. Every kilowatt-hour used this way is one you don't buy.",
+  s5Title: "Meter and grid",
+  s5Text:
+    "When the kit produces more than your home uses at that moment, the surplus flows into the grid. In Spain, a kit installed without an electrician needs an anti-export device that prevents this.",
+  s6Title: "Battery (optional)",
+  s6Text:
+    "Stores the surplus during the day and releases it in the evening, so more of your solar power is used at home. It adds cost, so the payback time is usually longer.",
+  selfHeading: "Why self-consumption matters",
+  selfText:
+    "Your savings come from the electricity you use yourself. Our calculator assumes that about {noBattery}% of the production is used at home without a battery and about {withBattery}% with one. These are simplified planning assumptions, not measurements.",
+  orientHeading: "Direction and mounting",
+  orientText:
+    "Production depends on the direction and angle of the modules. Compared with an ideally tilted, south-facing module, our calculator assumes {eastWest}% for east or west, {north}% for north, and {vertical}% for modules hanging almost vertically on a railing or wall. Real values vary with location and shade.",
+  rulesHeading: "Rules by country",
+  rulesIntro:
+    "Summary checked on {date}. Rules change, so always confirm with your grid operator before installing.",
+  "rules.country": "Country",
+  "rules.inverter": "Inverter limit",
+  "rules.modules": "Module limit",
+  "rules.notes": "What to know",
+  "rules.notSpecified": "not specified",
+  cta: "Find the right kit for your balcony",
+};
+
+export type GuideKey = keyof typeof en;
+
+const de: Record<GuideKey, string> = {
+  title: "Wie funktioniert ein Balkonkraftwerk? | Grafik und Erklärung",
+  description:
+    "Woraus ein Balkonkraftwerk besteht, wie der Strom ins Haus kommt, warum Eigenverbrauch zählt und welche Regeln in Deutschland, Österreich, der Schweiz und Spanien gelten.",
+  h1: "So funktioniert ein Balkonkraftwerk",
+  intro:
+    "Ein Balkonkraftwerk (auch Steckersolargerät) ist eine kleine Solaranlage, die du selbst aufstellen kannst: ein bis vier Solarmodule, ein Mikrowechselrichter und ein Kabel zum Stromkreis deiner Wohnung. Es versorgt deine Wohnung nicht allein, sondern senkt den Strom, den du aus dem Netz kaufst.",
+  diagramCaption: "Vom Sonnenlicht zu deinen Geräten: die wichtigsten Teile eines Balkonkraftwerks.",
+  "d.sun": "Sonne",
+  "d.modules": "Solarmodule",
+  "d.inverter": "Mikrowechselrichter",
+  "d.plug": "Stecker und Steckdose",
+  "d.home": "Deine Geräte",
+  "d.grid": "Zähler und Netz",
+  "d.battery": "Speicher",
+  "d.optional": "optional",
+  "d.dc": "Gleichstrom",
+  "d.ac": "Wechselstrom",
+  "d.surplus": "Überschuss",
+  partsHeading: "Die Teile Schritt für Schritt",
+  s1Title: "Solarmodule",
+  s1Text:
+    "Wandeln Sonnenlicht in Gleichstrom um. Ihre Leistung wird in Watt-Peak (Wp) angegeben: die Leistung unter Standard-Testbedingungen, die echtes Sonnenlicht selten erreicht.",
+  s2Title: "Mikrowechselrichter",
+  s2Text:
+    "Wandelt Gleichstrom in den Wechselstrom deiner Wohnung um. Seine maximale Leistung ist das, was die nationalen Regeln begrenzen, in Deutschland zum Beispiel 800 W.",
+  s3Title: "Stecker und Steckdose",
+  s3Text:
+    "Der Wechselrichter speist den Strom in den Stromkreis deiner Wohnung ein. Welcher Stecker erlaubt ist und ob eine Elektrofachkraft nötig ist, hängt vom Land ab (siehe Tabelle unten).",
+  s4Title: "Deine Geräte",
+  s4Text:
+    "Geräte, die gerade laufen, etwa Kühlschrank, Router, Geräte im Standby oder der Herd, nutzen den Solarstrom zuerst. Jede so genutzte Kilowattstunde musst du nicht kaufen.",
+  s5Title: "Zähler und Netz",
+  s5Text:
+    "Erzeugt das Set mehr, als deine Wohnung gerade braucht, fließt der Überschuss ins Netz. In Spanien braucht ein Set ohne Elektroinstallateur einen Einspeiseschutz, der das verhindert.",
+  s6Title: "Speicher (optional)",
+  s6Text:
+    "Speichert den Überschuss tagsüber und gibt ihn abends ab, damit mehr Solarstrom in der Wohnung genutzt wird. Er kostet extra, deshalb dauert die Amortisation meist länger.",
+  selfHeading: "Warum Eigenverbrauch zählt",
+  selfText:
+    "Du sparst durch den Strom, den du selbst verbrauchst. Unser Rechner nimmt an, dass ohne Speicher etwa {noBattery} % der Erzeugung in der Wohnung genutzt werden und mit Speicher etwa {withBattery} %. Das sind vereinfachte Planungsannahmen, keine Messwerte.",
+  orientHeading: "Ausrichtung und Montage",
+  orientText:
+    "Der Ertrag hängt von Richtung und Neigung der Module ab. Verglichen mit einem ideal geneigten Südmodul rechnet unser Rechner mit {eastWest} % für Ost oder West, {north} % für Nord und {vertical} % für fast senkrecht am Geländer oder an der Wand hängende Module. Echte Werte hängen von Standort und Verschattung ab.",
+  rulesHeading: "Regeln nach Land",
+  rulesIntro:
+    "Zusammenfassung, Stand {date}. Regeln ändern sich, kläre die Installation deshalb immer vorher mit deinem Netzbetreiber.",
+  "rules.country": "Land",
+  "rules.inverter": "Wechselrichter-Grenze",
+  "rules.modules": "Modul-Grenze",
+  "rules.notes": "Gut zu wissen",
+  "rules.notSpecified": "nicht festgelegt",
+  cta: "Finde das passende Set für deinen Balkon",
+};
+
+const es: Record<GuideKey, string> = {
+  title: "¿Cómo funciona un kit solar de balcón? | Esquema y explicación",
+  description:
+    "De qué se compone un kit solar de balcón, cómo llega la energía a tu casa, por qué importa el autoconsumo y qué normas se aplican en Alemania, Austria, Suiza y España.",
+  h1: "Cómo funciona un kit solar de balcón",
+  intro:
+    "Un kit solar de balcón (también llamado kit solar enchufable) es una pequeña instalación solar que puedes montar tú mismo: de uno a cuatro módulos solares, un microinversor y un cable al circuito eléctrico de tu vivienda. No abastece tu casa por sí solo: reduce la electricidad que compras a la red.",
+  diagramCaption: "De la luz del sol a tus electrodomésticos: las partes principales de un kit solar de balcón.",
+  "d.sun": "Sol",
+  "d.modules": "Módulos solares",
+  "d.inverter": "Microinversor",
+  "d.plug": "Enchufe y toma",
+  "d.home": "Tus aparatos",
+  "d.grid": "Contador y red",
+  "d.battery": "Batería",
+  "d.optional": "opcional",
+  "d.dc": "CC",
+  "d.ac": "CA",
+  "d.surplus": "excedente",
+  partsHeading: "Las partes, paso a paso",
+  s1Title: "Módulos solares",
+  s1Text:
+    "Convierten la luz del sol en corriente continua (CC). Su potencia se indica en vatios pico (Wp): la potencia en condiciones de prueba estándar, que la luz real rara vez alcanza.",
+  s2Title: "Microinversor",
+  s2Text:
+    "Convierte la corriente continua en la corriente alterna (CA) de tu casa. Su potencia máxima es lo que limitan las normas de cada país, por ejemplo 800 W en Alemania.",
+  s3Title: "Enchufe y toma",
+  s3Text:
+    "El inversor inyecta la energía en el circuito de tu vivienda. Qué enchufe se permite y si hace falta un instalador depende del país (ver la tabla más abajo).",
+  s4Title: "Tus aparatos",
+  s4Text:
+    "Los aparatos que están funcionando en ese momento, como la nevera, el router, los aparatos en espera o el horno, usan primero la energía solar. Cada kilovatio hora que usas así es uno que no compras.",
+  s5Title: "Contador y red",
+  s5Text:
+    "Cuando el kit produce más de lo que tu casa consume en ese momento, el excedente va a la red. En España, un kit instalado sin instalador necesita un sistema antivertido que lo impide.",
+  s6Title: "Batería (opcional)",
+  s6Text:
+    "Almacena el excedente durante el día y lo entrega por la noche, para aprovechar más energía solar en casa. Cuesta más, así que la amortización suele ser más larga.",
+  selfHeading: "Por qué importa el autoconsumo",
+  selfText:
+    "Ahorras con la electricidad que consumes tú mismo. Nuestra calculadora supone que, sin batería, se aprovecha en casa alrededor del {noBattery} % de la producción y, con batería, alrededor del {withBattery} %. Son supuestos simplificados de planificación, no mediciones.",
+  orientHeading: "Orientación y montaje",
+  orientText:
+    "La producción depende de la orientación y la inclinación de los módulos. En comparación con un módulo orientado al sur con la inclinación ideal, nuestra calculadora supone un {eastWest} % para este u oeste, un {north} % para norte y un {vertical} % para módulos casi verticales en una barandilla o pared. Los valores reales dependen de la ubicación y las sombras.",
+  rulesHeading: "Normas por país",
+  rulesIntro:
+    "Resumen revisado el {date}. Las normas cambian: confirma siempre con tu distribuidora antes de instalar.",
+  "rules.country": "País",
+  "rules.inverter": "Límite del inversor",
+  "rules.modules": "Límite de módulos",
+  "rules.notes": "A tener en cuenta",
+  "rules.notSpecified": "no especificado",
+  cta: "Encuentra el kit adecuado para tu balcón",
+};
+
+export const guide: Record<Locale, Record<GuideKey, string>> = { en, de, es };
+
+export function useGuide(locale: Locale) {
+  return (key: GuideKey, vars: Record<string, string | number> = {}) =>
+    guide[locale][key].replace(/\{(\w+)\}/g, (_, name: string) => String(vars[name] ?? `{${name}}`));
+}

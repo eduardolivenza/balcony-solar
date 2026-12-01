@@ -4,6 +4,7 @@ import type { Locale } from "./locales";
 const en = {
   "site.name": "Balcony Solar Guide",
   "nav.quiz": "Quiz",
+  "nav.guide": "How it works",
   "nav.disclosure": "Disclosure",
   "nav.language": "Language",
 
@@ -16,6 +17,7 @@ const en = {
   "home.description":
     "Answer 6 quick questions and get balcony solar kit recommendations with estimated yield and payback time.",
   "home.h1": "Find the right balcony solar kit",
+  "home.newHere": "New to balcony solar? See how a kit works.",
   "home.lead":
     "Answer 6 questions. We'll suggest kits that fit your balcony, your country's rules and your budget, with an estimated payback time.",
 
@@ -75,6 +77,7 @@ export type UiKey = keyof typeof en;
 const de: Record<UiKey, string> = {
   "site.name": "Balkonkraftwerk-Ratgeber",
   "nav.quiz": "Quiz",
+  "nav.guide": "So funktioniert's",
   "nav.disclosure": "Transparenz",
   "nav.language": "Sprache",
 
@@ -87,6 +90,7 @@ const de: Record<UiKey, string> = {
   "home.description":
     "Beantworte 6 kurze Fragen und erhalte passende Balkonkraftwerke mit geschätztem Ertrag und Amortisationszeit.",
   "home.h1": "Finde das passende Balkonkraftwerk",
+  "home.newHere": "Neu beim Thema? So funktioniert ein Balkonkraftwerk.",
   "home.lead":
     "Beantworte 6 Fragen. Wir schlagen dir Sets vor, die zu deinem Balkon, den Regeln in deinem Land und deinem Budget passen – mit geschätzter Amortisationszeit.",
 
@@ -145,6 +149,7 @@ const de: Record<UiKey, string> = {
 const es: Record<UiKey, string> = {
   "site.name": "Guía Solar de Balcón",
   "nav.quiz": "Test",
+  "nav.guide": "Cómo funciona",
   "nav.disclosure": "Transparencia",
   "nav.language": "Idioma",
 
@@ -159,6 +164,7 @@ const es: Record<UiKey, string> = {
   "home.description":
     "Responde 6 preguntas rápidas y recibe recomendaciones de kits solares de balcón con producción estimada y tiempo de amortización.",
   "home.h1": "Encuentra el kit solar de balcón adecuado",
+  "home.newHere": "¿Nuevo en esto? Descubre cómo funciona un kit solar de balcón.",
   "home.lead":
     "Responde 6 preguntas. Te sugerimos kits que se adaptan a tu balcón, a las normas de tu país y a tu presupuesto, con un tiempo de amortización estimado.",
 
