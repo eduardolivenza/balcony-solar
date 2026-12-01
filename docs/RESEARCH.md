@@ -71,4 +71,49 @@ The value in code is a representative pick from the city range. Railing and wall
 
 ## Products
 
-Pending: research on real kits for DE/AT and ES/CH is running. Results will be added here and in `data/products/`.
+Research 2026-12-01: specs and prices read on the shop or manufacturer page (not search snippets).
+Many sites blocked automated reading (HTTP 403/429), which explains most gaps.
+
+**Inclusion rule:** a kit goes into `data/products/` only if modules Wp, inverter W, battery kWh and price were read on the shop page. Mounting may be empty (= no hardware included; shown as a con). Everything else is listed under "Not included" for manual follow-up.
+
+### Included (12 kits)
+
+| Country | File | Price | Notes |
+|---|---|---|---|
+| DE | `kleines-kraftwerk-single-xl-500` | €159 | Black Friday price until 2026-12-07 |
+| DE | `kleines-kraftwerk-duo-abc-1000` | €319 | Black Friday price until 2026-12-07; mount +99 € |
+| DE | `kleines-kraftwerk-quattro-xl-solarbank-3-pro` | €1,199 | Black Friday price until 2026-12-07; 2.7 kWh Anker battery |
+| ES | `autosolar-balcon-450-hoymiles` | €199.03 | no mount included |
+| ES | `autosolar-balcon-1020-aps-800` | €542.63 | title says 1020 W, components 2 × 500 W (used) |
+| ES | `autosolar-balcon-1020-ecoflow-stream` | €629.80 | as above; smart meter |
+| ES | `teknosolar-balcon-flexible-800` | €960 | mount type and inverter model not stated |
+| ES | `todoensolar-balcon-800-bateria` | €1,899 | battery kWh calculated: 51.2 V × 142 Ah ≈ 7.27 |
+| CH | `tip-top24-ja-solar-460-nep-600` | CHF 239 | mount optional |
+| CH | `voltaikshop-600-trina-balkon` | CHF 638 | page shows 638–738, range not explained |
+| CH | `voltaikshop-890-nep-marstek-2-24` | CHF 1,064 | page shows 1,064–1,164; mount not specified |
+| CH | `tip-top24-ja-solar-920-growatt-noah` | CHF 1,350.96 | sale price (was 1,870.96) |
+
+Source URLs are in each YAML file.
+
+### Not included (gaps; fill by hand)
+
+| Kit | Shop / price seen | Missing or conflicting |
+|---|---|---|
+| Solakon onBasic 1000 W | solakon.de €249.99 + €59.99 shipping, DE + AT; amazon.de/dp/B0CSSF9FX8 | inverter model / output not on readable page |
+| Solakon onBasic + Halterung Balkon 0–30° | + bracket €65 (snippet) | as above; bracket price unverified |
+| Solakon onBasic + Solakon ONE (2.11 kWh) | €849.99, DE + AT; amazon.de/dp/B0FCYLKWTW | 800 W only from the Amazon title |
+| Anker SOLIX Solarbank 3 E2700 Pro | ankersolix.com €999 **without panels**, DE + AT; amazon.de/dp/B0F66YQJGW | panel bundle prices not shown |
+| Zendure SolarFlow 800 Pro 2 + 2 × 450 W | zendure.com €899, AT + DE; amazon.de/dp/B0H7J5F7TC | Wp label conflict (900 vs "1 170 Wp"), mounting not stated |
+| Yuma × EcoFlow 2000 W + STREAM 5000 | yuma.de €1,499, DE + AT | modules and inverter unverified |
+| priwatt priBalcony | — | pages blocked; search says 455 Wp, FoxEss 800 W, 70° railing |
+| Engel PS0800F 800 W (ES) | MediaMarkt marketplace €689 | inverter not stated; third-party seller |
+| Sunology PLAY/PLAYMax, Robinsun Performance 800 (ES) | — | pages blocked |
+| Technaxx TX-355 600 W (CH) | Post shop CHF 799 | no component details |
+| Digitec/Galaxus listings (CH) | — | blocked |
+
+### Market observations
+
+- No current 600 W kits in DE: the market is 800 W inverters with 1,000–2,000 Wp modules.
+- 2,000 W inverter kits are on sale (e.g. Solarway Envertech EVT 2000); legal status not checked, excluded.
+- **Austria has no product yet**: none of the verified shops confirmed delivery to AT. Solakon, Anker, Zendure and Yuma deliver to AT but have gaps (see above). Priority for the next pass.
+- Deal prices: Kleines Kraftwerk prices end 2026-12-07. **Re-check prices after that date.**

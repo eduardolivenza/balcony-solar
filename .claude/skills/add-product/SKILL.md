@@ -24,14 +24,23 @@ offers:
     price: 499
     priceCheckedAt: 2026-12-05
   ES: { shop: amazon, url: "https://…" }   # no price for Amazon!
-pros:
-  en: [Short fact, Short fact]
-  de: [Kurzer Fakt, Kurzer Fakt]
-  es: [Dato breve, Dato breve]
+pros:                              # always quoted block lists (see rule 10)
+  en:
+    - "Short fact"
+    - "Short fact"
+  de:
+    - "Kurzer Fakt mit 2,5 kWh"
+    - "Kurzer Fakt"
+  es:
+    - "Dato breve"
+    - "Dato breve"
 cons:
-  en: [Short fact]
-  de: [Kurzer Fakt]
-  es: [Dato breve]
+  en:
+    - "Short fact"
+  de:
+    - "Kurzer Fakt"
+  es:
+    - "Dato breve"
 ```
 
 ## Rules
@@ -44,7 +53,9 @@ cons:
 6. **Inverter limits:** a kit whose `inverterW` is above a country's `maxInverterW` is filtered out for that country automatically. Don't change limits to make a product appear.
 7. **Affiliate link:** use the exact tracking link from the affiliate dashboard. If the user hasn't joined the program yet, leave `"#"` with `# TODO: affiliate link`.
 8. **Pros and cons in every language** (`en`, `de`, `es`, …; the schema requires all). Short, factual, based on specs (e.g. "No battery"). No claims of testing.
-9. Remove any `example-*` placeholder once real products cover the same use case.
+9. **Mounting:** list only types supported by included hardware or a listed official accessory. If none is included, use `mounting: []` and add a con like "No mounting hardware included".
+10. **Quote every pros/cons item** and use block lists (`- "…"`). In `[a, b]` lists, a decimal comma ("2,24 kWh") silently splits one item into two. The schema fails if languages have different item counts.
+11. Kits with missing or conflicting data go into the "Not included" table in `docs/RESEARCH.md`, not into `data/products/`.
 
 ## After editing
 

@@ -1,0 +1,34 @@
+# Source: https://tip-top24.ch/shop/solaranlagen/sunpower-balkonkraftwerk-450-wp-nep-600/ (checked 2026-12-01)
+# Affiliate: none mentioned on the page (2026-12-01).
+name: tip-top24 JA Solar Balkonkraftwerk 460 Wp / 600 W bifazial
+modulesWp: 460
+inverterW: 600 # NEP 600
+batteryKwh: 0
+mounting: [railing] # optional hooks / bracket, CHF 19.74–47.42
+offers:
+  CH:
+    shop: specialist
+    shopName: tip-top24
+    url: "https://tip-top24.ch/shop/solaranlagen/sunpower-balkonkraftwerk-450-wp-nep-600/" # TODO: affiliate link (no program found)
+    price: 239
+    priceCheckedAt: 2026-12-01
+pros:
+  en:
+    - "Very low price"
+    - "Swiss T13 plug adapter and pre-filled registration form"
+  de:
+    - "Sehr günstig"
+    - "Schweizer T13-Adapter und vorausgefülltes Meldeformular"
+  es:
+    - "Precio muy bajo"
+    - "Adaptador suizo T13 y formulario de registro rellenado"
+cons:
+  en:
+    - "Single module"
+    - "Mounting costs extra"
+  de:
+    - "Nur ein Modul"
+    - "Halterung kostet extra"
+  es:
+    - "Un solo módulo"
+    - "El soporte se paga aparte"

@@ -1,0 +1,35 @@
+# Source: https://autosolar.es/kits-solares-conexion-red/kit-autoconsumo-fotovoltaico-con-panel-solar-balcon-1020w-y-microinversor-ecoflow-800w (checked 2026-12-01)
+# Title says 1020 W; component list says 2 × 500 W (used here).
+# Affiliate: no program found for Autosolar. EcoFlow ES has one (CJ / Awin / Tradedoubler).
+name: Autosolar Kit Balcón 1020 W + EcoFlow STREAM 800 W
+modulesWp: 1000
+inverterW: 800 # EcoFlow STREAM microinverter, smart meter included
+batteryKwh: 0
+mounting: [] # no mounting hardware included
+offers:
+  ES:
+    shop: specialist
+    shopName: Autosolar
+    url: "https://autosolar.es/kits-solares-conexion-red/kit-autoconsumo-fotovoltaico-con-panel-solar-balcon-1020w-y-microinversor-ecoflow-800w" # TODO: affiliate link (no program found)
+    price: 629.80
+    priceCheckedAt: 2026-12-01
+pros:
+  en:
+    - "Smart meter included"
+    - "Works with the EcoFlow app"
+  de:
+    - "Smart Meter enthalten"
+    - "Funktioniert mit der EcoFlow-App"
+  es:
+    - "Incluye contador inteligente"
+    - "Compatible con la app de EcoFlow"
+cons:
+  en:
+    - "About 87 € more than a similar kit without meter"
+    - "No mounting hardware included"
+  de:
+    - "Rund 87 € teurer als ein ähnliches Set ohne Zähler"
+    - "Keine Halterung enthalten"
+  es:
+    - "Unos 87 € más caro que un kit similar sin contador"
+    - "No incluye soporte"

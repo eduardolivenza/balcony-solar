@@ -37,12 +37,30 @@ export const productSchema = z.strictObject({
   inverterW: z.number().positive(),
   /** Battery capacity in kWh, 0 if none included. */
   batteryKwh: z.number().min(0),
-  mounting: z.array(z.enum(["railing", "wall", "ground", "flat-roof"])).min(1),
+  /**
+   * Mounting types the kit supports with included hardware or a listed official
+   * accessory. Empty = no mounting hardware included (buy separately); such kits
+   * are shown for every mounting choice and must say so in `cons`.
+   */
+  mounting: z.array(z.enum(["railing", "wall", "ground", "flat-roof"])),
   /** One offer per country where the product is sold. No entry = not shown there. */
   offers: z.partialRecord(countryKey, z.discriminatedUnion("shop", [amazonOffer, specialistOffer])),
   /** Every language is required. */
   pros: z.record(localeKey, z.array(z.string()).min(1)),
   cons: z.record(localeKey, z.array(z.string()).min(1)),
+}).superRefine((p, ctx) => {
+  // Same number of items in every language: catches translations that are
+  // missing an item, and YAML flow lists split by a decimal comma ("2,24 kWh").
+  for (const field of ["pros", "cons"] as const) {
+    const counts = new Set(locales.map((l) => p[field][l].length));
+    if (counts.size > 1) {
+      ctx.addIssue({
+        code: "custom",
+        path: [field],
+        message: `${field} must have the same number of items in every language (got ${locales.map((l) => `${l}: ${p[field][l].length}`).join(", ")}). Quote items that contain commas.`,
+      });
+    }
+  }
 });
 
 export type ProductData = z.infer<typeof productSchema>;

@@ -1,0 +1,35 @@
+# Source: https://kleineskraftwerk.de/products/quattro-xl-2000wp-balkonkraftwerk-mit-speicher-solarbank-3-pro (checked 2026-12-01)
+# Price is a Black Friday deal ending 2026-12-07; re-check after.
+# Affiliate: no program found for Kleines Kraftwerk. Anker SOLIX itself has one (Awin, 5 %).
+name: Kleines Kraftwerk Quattro XL 2000 Wp + Anker SOLIX Solarbank 3 Pro
+modulesWp: 2000 # 4 × SunPro 500 Wp
+inverterW: 800 # "bis zu 1200W einstellbar"; 800 W is the legal limit in DE
+batteryKwh: 2.7 # expandable to 16.12 kWh
+mounting: [railing, wall, ground, flat-roof] # mounts sold as accessories, +196 €
+offers:
+  DE:
+    shop: specialist
+    shopName: Kleines Kraftwerk
+    url: "https://kleineskraftwerk.de/products/quattro-xl-2000wp-balkonkraftwerk-mit-speicher-solarbank-3-pro" # TODO: affiliate link (no program found)
+    price: 1199
+    priceCheckedAt: 2026-12-01
+pros:
+  en:
+    - "2000 Wp modules with 2.7 kWh storage"
+    - "Battery expandable to 16 kWh"
+  de:
+    - "2000 Wp Module mit 2,7 kWh Speicher"
+    - "Speicher auf 16 kWh erweiterbar"
+  es:
+    - "2000 Wp de módulos con 2,7 kWh de batería"
+    - "Batería ampliable a 16 kWh"
+cons:
+  en:
+    - "Mounting for four modules costs about 196 € extra"
+    - "Needs a lot of space"
+  de:
+    - "Halterung für vier Module kostet ca. 196 € extra"
+    - "Braucht viel Platz"
+  es:
+    - "El soporte para cuatro módulos cuesta unos 196 € extra"
+    - "Necesita mucho espacio"

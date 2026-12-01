@@ -1,0 +1,36 @@
+# Source: https://kleineskraftwerk.de/products/single-xl-500wp-bifaziales-balkonkraftwerk-mit-800w-wechselrichter (checked 2026-12-01)
+# Price is a Black Friday deal ending 2026-12-07; re-check after. Shop delivery to AT not stated.
+# Affiliate: no program found for Kleines Kraftwerk (2026-12-01).
+name: Kleines Kraftwerk Single XL (TopCon) 500 Wp
+modulesWp: 500
+inverterW: 800 # Hoymiles HF-800-WB
+batteryKwh: 0
+mounting: [railing, wall, ground, flat-roof] # mounts sold as accessories, +59 € each
+offers:
+  DE:
+    shop: specialist
+    shopName: Kleines Kraftwerk
+    url: "https://kleineskraftwerk.de/products/single-xl-500wp-bifaziales-balkonkraftwerk-mit-800w-wechselrichter" # TODO: affiliate link (no program found)
+    price: 159
+    priceCheckedAt: 2026-12-01
+pros:
+  en:
+    - "Lowest entry price"
+    - "Single module fits small balconies"
+  de:
+    - "Niedrigster Einstiegspreis"
+    - "Ein Modul passt auf kleine Balkone"
+  es:
+    - "Precio de entrada más bajo"
+    - "Un solo módulo cabe en balcones pequeños"
+cons:
+  en:
+    - "Only 500 Wp so the 800 W inverter is underused"
+    - "Mounting costs extra"
+  de:
+    - "Nur 500 Wp – der 800-W-Wechselrichter wird nicht ausgelastet"
+    - "Halterung kostet extra"
+  es:
+    - "Solo 500 Wp"
+    - "el inversor de 800 W queda infrautilizado"
+    - "El soporte se paga aparte"

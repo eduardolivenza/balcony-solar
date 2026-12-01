@@ -1,0 +1,32 @@
+# Source: https://autosolar.es/kits-solares-conexion-red/kit-solar-balcon-1020w-con-microinversor-800w (checked 2026-12-01)
+# Title says 1020 W; component list says 2 × Tensite 500 W (used here). Shop Q&A: no railing mount.
+# Affiliate: no program found for Autosolar (2026-12-01).
+name: Autosolar Kit Solar Balcón 1020 W con microinversor 800 W
+modulesWp: 1000
+inverterW: 800 # APsystems EZ1-M
+batteryKwh: 0
+mounting: [] # no mounting hardware included
+offers:
+  ES:
+    shop: specialist
+    shopName: Autosolar
+    url: "https://autosolar.es/kits-solares-conexion-red/kit-solar-balcon-1020w-con-microinversor-800w" # TODO: affiliate link (no program found)
+    price: 542.63
+    priceCheckedAt: 2026-12-01
+pros:
+  en:
+    - "About 1 kWp of modules on an 800 W inverter"
+    - "Schuko plug included"
+  de:
+    - "Rund 1 kWp Module an einem 800-W-Wechselrichter"
+    - "Schuko-Stecker enthalten"
+  es:
+    - "Alrededor de 1 kWp de módulos con inversor de 800 W"
+    - "Incluye enchufe Schuko"
+cons:
+  en:
+    - "No mounting hardware included"
+  de:
+    - "Keine Halterung enthalten"
+  es:
+    - "No incluye soporte"

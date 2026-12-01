@@ -1,0 +1,35 @@
+# Source: https://teknosolar.com/kit-solar-de-autoconsumo-para-balcon-con-placas-flexibles-800w/ (checked 2026-12-01)
+# Fixing system included, but its type isn't stated, so mounting is left empty. Inverter model not named.
+# Affiliate: Teknosolar only has an installer network, no affiliate program (2026-12-01).
+name: Teknosolar Kit Balcón Placas Flexibles 800 W
+modulesWp: 800 # 4 × 200 Wp flexible
+inverterW: 800
+batteryKwh: 0
+mounting: [] # fixing included, type not specified
+offers:
+  ES:
+    shop: specialist
+    shopName: Teknosolar
+    url: "https://teknosolar.com/kit-solar-de-autoconsumo-para-balcon-con-placas-flexibles-800w/" # TODO: affiliate link (no program found)
+    price: 960
+    priceCheckedAt: 2026-12-01
+pros:
+  en:
+    - "Lightweight flexible modules"
+    - "Fixing kit and Schuko cable included"
+  de:
+    - "Leichte flexible Module"
+    - "Befestigung und Schuko-Kabel enthalten"
+  es:
+    - "Módulos flexibles y ligeros"
+    - "Incluye fijaciones y cable Schuko"
+cons:
+  en:
+    - "Highest price among kits without battery"
+    - "Mounting type and inverter model not specified"
+  de:
+    - "Teuerstes Set ohne Speicher"
+    - "Montageart und Wechselrichter-Modell nicht angegeben"
+  es:
+    - "El más caro de los kits sin batería"
+    - "No especifica tipo de montaje ni modelo de inversor"

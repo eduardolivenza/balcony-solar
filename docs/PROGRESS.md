@@ -9,7 +9,7 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 | Site skeleton (quiz, estimate, disclosure) | ✅ Done |
 | Languages (de, en, es) and countries (DE, AT, CH, ES) | ✅ Done (Spanish texts and Amazon.es wording need a native/terms check) |
 | Amazon-compliant price display | ✅ Amazon offers show no price; mandatory notice in footer and disclosure |
-| Real product data | ❌ Placeholders only |
+| Real product data | 🟡 12 real kits (DE 3, ES 5, CH 4); **AT none**; most shops without affiliate program |
 | Country rules verified | ✅ Verified 2026-12-01 (`docs/RESEARCH.md`), open questions for AT and ES |
 | Affiliate programs | 🟡 Researched (`docs/AFFILIATE-PROGRAMS.md`), not applied yet |
 | SEO guide pages | ❌ None yet |
@@ -20,7 +20,7 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 ## Next steps (ordered)
 
 1. Apply to affiliate networks ADCELL and Awin, then Amazon.de and Amazon.es (see `docs/AFFILIATE-PROGRAMS.md`). Research Spanish specialist shops.
-2. Replace the 3 placeholder products with 10–20 real kits (`add-product` skill).
+2. Fill product gaps for brands **with** affiliate programs (Anker, Zendure, EcoFlow, Yuma, Solakon) and add Austria; re-check Kleines Kraftwerk prices after 2026-12-07 (`docs/RESEARCH.md`).
 3. Resolve open country questions (AT exactly-800-W, ES registration) and verify the Amazon.es disclosure wording.
 4. Write the first guide pages, e.g. "balcony solar rules in Germany", "best balcony solar with battery" (`write-guide-page` skill).
 5. Deploy to free static hosting (Cloudflare Pages or Vercel), buy a domain, set `site` in `astro.config.mjs`.
@@ -28,6 +28,13 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 7. Later: email list for price-drop alerts; installer lead generation (€50–150/lead, unverified).
 
 ## Sessions
+
+### 2026-12-01 (5): real products
+
+- Replaced placeholders with 12 researched kits (DE 3, ES 5, CH 4), sources in each YAML and `docs/RESEARCH.md`; gaps listed there.
+- `mounting` may now be empty (no hardware included); such kits show for every mounting choice with a con.
+- Found YAML flow lists split German/Spanish decimal commas ("2,24 kWh") into separate items; converted pros/cons to quoted block lists and added a schema check that every language has the same number of items (tested).
+- Affiliate programs of brands found (Anker, Zendure, EcoFlow, Yuma); see `docs/AFFILIATE-PROGRAMS.md`.
 
 ### 2026-12-01 (4): country rules verified, countries moved to YAML
 

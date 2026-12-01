@@ -1,0 +1,35 @@
+# Source: https://todoensolar.com/epages/61987244.sf/en_US/?ObjectPath=%2FShops%2F61987244%2FProducts%2Ffam800%5B1%5D (checked 2026-12-01)
+# Battery capacity not stated in kWh; calculated from the stated AST-7200 spec: 51.2 V × 142 Ah ≈ 7.27 kWh.
+# Affiliate: not checked for TodoEnSolar.
+name: TodoEnSolar Kit Balcón 800 W con batería de litio
+modulesWp: 800 # 4 × 200 Wp semi-flexible
+inverterW: 800 # kit rating; inverter model not stated
+batteryKwh: 7.27
+mounting: [railing, wall]
+offers:
+  ES:
+    shop: specialist
+    shopName: TodoEnSolar
+    url: "https://todoensolar.com/epages/61987244.sf/en_US/?ObjectPath=%2FShops%2F61987244%2FProducts%2Ffam800%5B1%5D" # TODO: affiliate link
+    price: 1899
+    priceCheckedAt: 2026-12-01
+pros:
+  en:
+    - "Large battery (about 7.3 kWh)"
+    - "Railing and wall mounting"
+  de:
+    - "Großer Speicher (ca. 7,3 kWh)"
+    - "Montage an Geländer und Wand"
+  es:
+    - "Batería grande (unos 7,3 kWh)"
+    - "Montaje en barandilla y pared"
+cons:
+  en:
+    - "High price"
+    - "Battery capacity and inverter model not stated directly"
+  de:
+    - "Hoher Preis"
+    - "Speicherkapazität und Wechselrichter-Modell nicht direkt angegeben"
+  es:
+    - "Precio elevado"
+    - "No indica directamente la capacidad ni el modelo de inversor"

@@ -85,6 +85,21 @@ All usually pay more than Amazon and often have **30-day cookies** instead of 24
 
 Overview of 117 PV programs: https://www.affiliate-marketing.de/partnerprogramme/photovoltaik-energieloesungen
 
+## Brand and shop programs found during product research (2026-12-01)
+
+| Brand / shop | Program | Commission / cookie | Confidence |
+|---|---|---|---|
+| Anker SOLIX | Awin (ID 32623) and impact.com; ankersolix.com/de/jetzt-affiliate-partner-werden | 5%, 30 days (a snippet says 7–10%) | read on Anker page |
+| Zendure | Awin; also Webgains "Zendure DE" | up to 8%, 30 days | network profiles only |
+| EcoFlow (DE) | own "Partnerprogramm" | 5% | read on EcoFlow page |
+| EcoFlow (ES) | CJ, Awin (merchant 59181), Tradedoubler (361163); es.ecoflow.com/pages/affiliate-program | "minimum 5%" / "up to 5%" (page contradicts itself), 7-day cookie | read on EcoFlow page |
+| Yuma | own, apply via partner@yuma.de | not stated | read on Yuma page |
+| Solakon | only refer-a-friend; goaffpro program per third party | — | unverified |
+| Kleines Kraftwerk, Autosolar, Teknosolar, voltaikshop.ch, tip-top24, Solarway | none found | — | checked on their sites |
+| MyVoltaics | "Affiliates" in footer, no link; all kits sold out | — | — |
+
+**Implication:** the kits with the most complete data (Kleines Kraftwerk, Autosolar, the Swiss shops) currently earn nothing. Earning kits need complete data for Anker, Zendure, EcoFlow, Yuma (see gaps in `docs/RESEARCH.md`).
+
 ## Recommendation
 
 1. **Specialist shops are the main revenue source** (5–10%, 30-day cookies; shops can show their own prices and allow price alerts). Join **ADCELL** and **Awin** first, since they cover several shops with one account.

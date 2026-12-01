@@ -2,7 +2,7 @@ import type { Country, CountryCode } from "./country";
 import type { Offer, Product } from "./product";
 
 export type Orientation = "south" | "east-west" | "north";
-export type Mounting = Product["mounting"][number];
+export type Mounting = "railing" | "wall" | "ground" | "flat-roof";
 
 export interface QuizAnswers {
   country: CountryCode;
@@ -64,7 +64,7 @@ export function recommend(products: Product[], c: Country, a: QuizAnswers, limit
   return products
     .filter((p) => p.inverterW <= c.maxInverterW)
     .filter((p) => c.maxModulesWp === undefined || p.modulesWp <= c.maxModulesWp)
-    .filter((p) => p.mounting.includes(a.mounting))
+    .filter((p) => p.mounting.length === 0 || p.mounting.includes(a.mounting))
     .filter((p) => (a.wantsBattery ? p.batteryKwh > 0 : true))
     .flatMap((p) => {
       const offer = p.offers[a.country];

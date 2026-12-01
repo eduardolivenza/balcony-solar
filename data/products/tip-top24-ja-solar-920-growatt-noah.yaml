@@ -1,0 +1,31 @@
+# Source: https://tip-top24.ch/shop/solaranlagen/balkonkraftwerk-bifacial-900-watt-mit-2kwh-speicher-komplett-inkl-halterungen-inkl-lieferung/ (checked 2026-12-01)
+# Sale price (was CHF 1,870.96). Affiliate: none mentioned (2026-12-01).
+name: tip-top24 JA Solar 920 Wp / 600 W + Growatt NOAH 2,048 kWh
+modulesWp: 920
+inverterW: 600
+batteryKwh: 2.048 # Growatt NOAH
+mounting: [railing] # 2 adjustable brackets included
+offers:
+  CH:
+    shop: specialist
+    shopName: tip-top24
+    url: "https://tip-top24.ch/shop/solaranlagen/balkonkraftwerk-bifacial-900-watt-mit-2kwh-speicher-komplett-inkl-halterungen-inkl-lieferung/" # TODO: affiliate link (no program found)
+    price: 1350.96
+    priceCheckedAt: 2026-12-01
+pros:
+  en:
+    - "Bifacial glass-glass modules"
+    - "Railing brackets included"
+  de:
+    - "Bifaziale Glas-Glas-Module"
+    - "Geländerhalterungen enthalten"
+  es:
+    - "Módulos bifaciales vidrio-vidrio"
+    - "Incluye soportes para barandilla"
+cons:
+  en:
+    - "Most expensive Swiss option"
+  de:
+    - "Teuerste Option für die Schweiz"
+  es:
+    - "La opción más cara para Suiza"
