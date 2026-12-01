@@ -6,6 +6,10 @@
   "name": "balcony-solar",
   // Must not be newer than the workerd runtime bundled with wrangler.
   "compatibility_date": "2026-11-25",
+  // Custom Domain: Cloudflare creates the DNS record and certificate on deploy.
+  // www.solarbalcon.com is not attached (exact-match only); add a redirect rule
+  // www -> apex in the dashboard if needed.
+  "routes": [{ "pattern": "solarbalcon.com", "custom_domain": true }],
   "assets": {
     "directory": "./dist",
     // Unknown URLs get dist/404.html with status 404.
