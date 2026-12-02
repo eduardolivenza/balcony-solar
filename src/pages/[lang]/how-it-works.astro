@@ -107,7 +107,10 @@ const steps = [1, 2, 3, 4, 5, 6] as const;
       </tbody>
     </table>
   </div>
-  <p><a href={getRelativeLocaleUrl(locale, "guides/germany-rules")}>{g("rulesGermanyLink")} →</a></p>
+  <ul class="guide-links">
+    <li><a href={getRelativeLocaleUrl(locale, "guides/germany-rules")}>{g("rulesGermanyLink")} →</a></li>
+    <li><a href={getRelativeLocaleUrl(locale, "guides/spain-rules")}>{g("rulesSpainLink")} →</a></li>
+  </ul>
 
   <p class="cta-wrap">
     <a class="cta" href={getRelativeLocaleUrl(locale)}>{g("cta")}</a>
@@ -154,6 +157,13 @@ const steps = [1, 2, 3, 4, 5, 6] as const;
   .num {
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
+  }
+  .guide-links {
+    list-style: none;
+    padding: 0;
+  }
+  .guide-links li {
+    margin: 4px 0;
   }
   .cta-wrap {
     margin: 32px 0;

@@ -12,7 +12,7 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 | Real product data | 🟡 12 real kits (DE 3, ES 5, CH 4); **AT none**; most shops without affiliate program |
 | Country rules verified | ✅ Verified 2026-12-01 (`docs/RESEARCH.md`), open questions for AT and ES |
 | Affiliate programs | 🟡 Researched (`docs/AFFILIATE-PROGRAMS.md`), not applied yet |
-| SEO guide pages | 🟡 2: German rules (`guides/germany-rules`), battery (`guides/battery`) |
+| SEO guide pages | 🟡 3: German rules (`guides/germany-rules`), Spain rules (`guides/spain-rules`), battery (`guides/battery`) |
 | SEO basics | 🟡 Sitemap, `robots.txt`, canonical + `x-default` done; **Search Console not set up** |
 | Automated checks | ✅ `pnpm test` (internal links, every build), live smoke test after deploy, weekly external-link workflow |
 | Hosting and domain | ✅ **Live at https://solarbalcon.com** (Cloudflare Registrar + Worker custom domain in `wrangler.jsonc`), auto-deploy on push to `main`. `www` not attached yet |
@@ -30,6 +30,13 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 7. Later: email list for price-drop alerts; installer lead generation (€50–150/lead, unverified).
 
 ## Sessions
+
+### 2026-12-02 (4): Spain rules guide
+
+- New guide `/[lang]/guides/spain-rules/` (es/en/de): no dedicated plug-in law; cases table (below 800 VA without export / with dedicated circuit / with export / above 800 VA → installer, CIE, anti-export device), antivertido, the exactly-800-VA gap, registration, permits, taxes, checklist. Price and yield from `data/countries.yaml`.
+- Source: IDAE FAQ v2 (March 2023), text extracted from the PDF this session (questions 3, 17, 22–24, 31, 32, 39, 40, 92, 93). Search for an approved RD 244/2019 reform: none found. Left out (no official source read): owners' association rules, income-tax deduction, Schuko rules.
+- "How it works" now links both rules guides.
+- Verified: `pnpm check` 0 errors, build, unit tests, site check (20 pages, 185 links, 18 sitemap URLs); titles/descriptions within limits; ES phone-width screenshot.
 
 ### 2026-12-02 (3): consumption-based self-consumption
 
