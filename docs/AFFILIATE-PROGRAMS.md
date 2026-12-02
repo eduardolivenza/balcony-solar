@@ -56,6 +56,11 @@ The official agreement and policies do **not** contain the often-quoted "3 sales
 According to several third-party sources, PA-API 5.0 was shut down around April–May 2026 and replaced by the **Creators API** (OAuth credentials in Associates Central). Access reportedly needs about **10 qualifying sales in the last 30 days**. A new site therefore starts **without** live Amazon prices or images.
 Sources: https://blog.freshstore.com/amazon-creators-api-pa-api-retirement/ , https://www.keywordrush.com/blog/amazon-creator-api-what-changed-and-how-to-switch/
 
+### Account (2026-12-02)
+
+- Store ID **`solarbalcon01-21`** (`solarbalcon-21` is the amazon.es one). Network `amazon-de` and merchant `amazon-de` in `data/affiliate-*.yaml`; offers on amazon.de use `merchant: amazon-de`.
+- Mandatory notice (agreement, "Partner-Status", re-read 2026-12-02): „Als Amazon-Partner verdiene ich an qualifizierten Verkäufen" — matches `footer.amazon` (de).
+
 ### Austria and Switzerland
 
 The agreement doesn't mention visitor countries. Austrians shop on amazon.de, so this should be fine. Swiss visitors: many kits on amazon.de may not ship to CH, and CH has its own inverter limit. **Unverified.** Plan specialist Swiss shops for CH.
@@ -76,9 +81,9 @@ Official sources (verified 2026-12-02):
 | Prices / availability | Only via Amazon-provided links or the Creators API / PA API (Requisitos 2(b)). We show no Amazon prices |
 | Ratings, images, price alerts, Amazon content next to other shops | Same rules as amazon.de per the summary (Licencia 6(t), 6(y), 6(z)); not read verbatim |
 | Payout | ~60 days after month end; bank transfer from 25 €, gift card from 25 € |
-| Tag | Store ID ends in `-21`; set it as `params: { tag: … }` for merchant `amazon-es` in `data/affiliate-merchants.yaml` |
+| Tag | **`solarbalcon-21`** (signed up 2026-12-02), set for merchant `amazon-es` in `data/affiliate-merchants.yaml` |
 
-A Spanish account only earns on amazon.es. amazon.de (DE/AT) needs its own PartnerNet account.
+A Spanish account only earns on amazon.es. amazon.de (DE/AT) has its own PartnerNet account (`solarbalcon01-21`, see above).
 Spanish specialist shops: still to be researched.
 
 ## Specialist balcony solar shops (secondary sources, unverified)
@@ -119,4 +124,4 @@ Overview of 117 PV programs: https://www.affiliate-marketing.de/partnerprogramme
 
 1. **Specialist shops are the main revenue source** (5–10%, 30-day cookies; shops can show their own prices and allow price alerts). Join **ADCELL** and **Awin** first, since they cover several shops with one account.
 2. **Amazon is secondary**: it converts well (people trust it and already have accounts), but pays 2.5–5%, tracks for only 24 hours, and restricts showing prices.
-3. Before the first Amazon link goes live: don't show Amazon prices, ratings or images without the API. The mandatory notice appears automatically in the footer and `/disclosure` once a product has an Amazon offer (`hasAmazonOffers()`); check the amazon.es wording first.
+3. Before the first Amazon link goes live: don't show Amazon prices, ratings or images without the API. The mandatory notice appears in the footer and `/disclosure` while an Amazon network is joined (`isAmazonAssociate()`); the amazon.es wording is verified.

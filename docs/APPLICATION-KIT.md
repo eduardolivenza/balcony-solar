@@ -17,7 +17,7 @@ Program details and sources: `docs/AFFILIATE-PROGRAMS.md`.
 | Awin | Anker SOLIX (ID 32623), Solakon (5 %), Zendure, EcoFlow ES (59181) | Anker SOLIX, Zendure, Solakon, EcoFlow |
 | ADCELL | MyVoltaics (6 %), Tepto (up to 5 %) | MyVoltaics, Tepto |
 
-Amazon.es: started first by choice (2026-12-02); see section 3b. amazon.de: later, separate account.
+Amazon.es: started first by choice (2026-12-02); see section 3b. amazon.de: joined 2026-12-02 (`solarbalcon01-21`), separate account; German form texts in section 3c.
 
 Awin says it aims to review publisher applications within 2 working days (Awin publisher FAQ). Joining a network is only the first step: each advertiser program must then accept you separately.
 
@@ -58,6 +58,15 @@ After sign-up:
 1. Send the store ID (e.g. `solarbalcon-21`) so it goes into `data/affiliate-merchants.yaml` (`amazon-es` → `params: { tag: … }`), and `amazon-es` in `data/affiliate-networks.yaml` gets `joined: true` and `privacyUrl`.
 2. Spanish kits sold on amazon.es get `ES: { shop: amazon, url: https://www.amazon.es/dp/<ASIN>, merchant: amazon-es }`. The Amazon notice then appears automatically in the footer and on `/disclosure`.
 3. Check the first tracked link in Amazon's "Link checker" (Herramientas) inside Associates Central.
+
+## 3c. Amazon PartnerNet (amazon.de)
+
+Used on 2026-12-02. Store ID received: `solarbalcon01-21`.
+
+- **Websites:** `https://solarbalcon.com` (German pages under `/de/`).
+- **Beschreibung:**
+  > Unabhängiger Ratgeber für Balkonkraftwerke in Deutschland, Österreich und der Schweiz. Ein Kaufberater-Quiz empfiehlt passende Sets nach Ausrichtung, Montage, Stromverbrauch und Budget und schätzt Ertrag, Ersparnis und Amortisation. Dazu gibt es Ratgeber zu den Regeln für Balkonkraftwerke in Deutschland und zur Frage, ob sich ein Speicher lohnt, jeweils mit offiziellen Quellen. Inhalte auf Deutsch, Englisch und Spanisch.
+- **Themen:** Baumarkt / Garten / Elektronik. **Traffic:** organic search, new site. **Links:** text links, no prices, ratings or Amazon images, no paid search on Amazon brands, no email.
 
 ## 4. After approval
 

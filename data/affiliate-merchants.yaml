@@ -13,5 +13,8 @@ anker-solix:
 amazon-es:
   name: Amazon.es
   network: amazon-es
-  # After sign-up at https://afiliados.amazon.es add your store ID (tracking ID), e.g.:
-  # params: { tag: "yourstoreid-21" }
+  params: { tag: "solarbalcon-21" } # store ID from Associates Central
+amazon-de:
+  name: Amazon.de
+  network: amazon-de
+  params: { tag: "solarbalcon01-21" } # store ID from PartnerNet (differs from amazon.es)
