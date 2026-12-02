@@ -9,7 +9,7 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 | Site skeleton (quiz, estimate, disclosure) | ✅ Done; visual redesign live (warm palette, hero, picture-tile quiz, richer result cards) |
 | Languages (de, en, es) and countries (DE, AT, ES; CH dropped 2026-12-02) | ✅ Done (Spanish texts and Amazon.es wording need a native/terms check) |
 | Amazon-compliant price display | ✅ Amazon offers show no price; mandatory notice in footer and disclosure |
-| Real product data | 🟡 24 real kits (DE 13 incl. 10 on amazon.de, ES 10 incl. 5 on amazon.es, AT 7: 6 via amazon.de + Solakon shop) |
+| Real product data | 🟡 26 real kits (DE 13 incl. 10 on amazon.de, ES 12 incl. 5 on amazon.es and 2 from EcoFlow ES, AT 7: 6 via amazon.de + Solakon shop) |
 | Country rules verified | ✅ Verified 2026-12-01 (`docs/RESEARCH.md`), open questions for AT and ES |
 | Affiliate programs | 🟡 **Amazon.es** (`solarbalcon-21`, 5 kits) and **amazon.de** (`solarbalcon01-21`, 10 kits, DE + AT) joined; Awin/ADCELL not applied |
 | Legal notice and privacy policy | ✅ Live at `/[lang]/legal-notice/` and `/[lang]/privacy/` (texts not yet reviewed by a professional) |
@@ -24,7 +24,7 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 
 1. AT gap: a kit with battery **and** railing mount (quiz returns nothing for that combination); Anker, Zendure, Yuma deliver to AT. Ask Solakon about an affiliate program (solakon.de offer has no tracked link). Re-check unavailable amazon.es kits (EcoFlow 2-panel, Anker, Zendure). Check Associates Central for any first-sales deadline (the "3 sales in 180 days" rule is not in the written terms). Optional: Bing Webmaster Tools import from Search Console.
 1a. Have the legal texts reviewed; ask a gestor about registering the activity in Spain. Then apply to Awin and ADCELL (`docs/APPLICATION-KIT.md`).
-2. Apply to ADCELL and Awin now that there are two guides; optionally one more guide first. Amazon only once there is traffic (180-day sales rule; see `docs/AFFILIATE-PROGRAMS.md`). Research Spanish specialist shops. (CH dropped; a Swiss shop with an affiliate program could bring it back later.)
+2. Join Awin (EcoFlow ES and Sunshare are live there) and ADCELL now that there are two guides; optionally one more guide first. Amazon only once there is traffic (180-day sales rule; see `docs/AFFILIATE-PROGRAMS.md`). Research Spanish specialist shops. (CH dropped; a Swiss shop with an affiliate program could bring it back later.)
 3. Fill product gaps for brands **with** affiliate programs (Anker, Zendure, EcoFlow, Yuma, Solakon) and add Austria; re-check Kleines Kraftwerk prices after 2026-12-07 (`docs/RESEARCH.md`).
 4. Resolve open country questions (AT exactly-800-W, ES registration) and verify the Amazon.es disclosure wording.
 5. Add a `www.solarbalcon.com` → `solarbalcon.com` redirect (Cloudflare redirect rule).
@@ -32,6 +32,12 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 7. Later: email list for price-drop alerts; installer lead generation (€50–150/lead, unverified).
 
 ## Sessions
+
+### 2026-12-02 (18): kits from shops with affiliate programs
+
+- Checked programs: **EcoFlow ES** live (Awin/CJ) and **Sunshare** live (Awin/GoAffPro); **Solakon** Awin profile inactive; **balkonkraftwerk-shop.at** affiliate page gone. Table in `docs/AFFILIATE-PROGRAMS.md`.
+- Added 2 ES kits from es.ecoflow.com (STREAM 4 × 250 W, railing €1,099 and facade €799) with new merchant `ecoflow-es` (network Awin, not joined yet, so plain links for now). Only one variant of each was in stock.
+- Not added: Sunshare (ships only to DE, specs in PDFs), Zendure 800 Pro 2 (specs not readable), EcoFlow Ultra X (grid limit not stated).
 
 ### 2026-12-02 (17): Switzerland dropped
 

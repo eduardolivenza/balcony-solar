@@ -10,6 +10,9 @@
 anker-solix:
   name: Anker SOLIX
   network: awin # Awin ID 32623 per Anker's partner page; impact.com also possible
+ecoflow-es:
+  name: EcoFlow ES
+  network: awin # es.ecoflow.com/pages/affiliate-program (live 2026-12-02); Awin merchant 59181, also CJ / Tradedoubler
 amazon-es:
   name: Amazon.es
   network: amazon-es
