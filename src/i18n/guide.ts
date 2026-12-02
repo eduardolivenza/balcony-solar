@@ -56,6 +56,7 @@ const en = {
   "rules.modules": "Module limit",
   "rules.notes": "What to know",
   "rules.notSpecified": "not specified",
+  rulesGermanyLink: "All rules for Germany in detail",
   cta: "Find the right kit for your balcony",
 };
 
@@ -113,6 +114,7 @@ const de: Record<GuideKey, string> = {
   "rules.modules": "Modul-Grenze",
   "rules.notes": "Gut zu wissen",
   "rules.notSpecified": "nicht festgelegt",
+  rulesGermanyLink: "Alle Regeln für Deutschland im Detail",
   cta: "Finde das passende Set für deinen Balkon",
 };
 
@@ -168,6 +170,7 @@ const es: Record<GuideKey, string> = {
   "rules.modules": "Límite de módulos",
   "rules.notes": "A tener en cuenta",
   "rules.notSpecified": "no especificado",
+  rulesGermanyLink: "Todas las normas de Alemania en detalle",
   cta: "Encuentra el kit adecuado para tu balcón",
 };
 

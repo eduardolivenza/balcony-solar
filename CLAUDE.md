@@ -15,9 +15,16 @@ affiliate tags.
 
 - Astro 7 (static output), TypeScript, pnpm. No backend, no runtime AI calls.
 - TypeScript is pinned to **6.x** because `astro check` does not support TS 7.
-- Commands: `pnpm dev` (http://localhost:4321), `pnpm build`, `pnpm check`. See the `dev-server` skill.
+- Commands: `pnpm dev` (http://localhost:4321), `pnpm build`, `pnpm check`, `pnpm test` (internal links/sitemap on `dist/`, run after build), `pnpm test:live`, `pnpm test:external`. See the `dev-server` skill.
 - **Hosting:** Cloudflare Workers with static assets (`wrangler.jsonc`, serves `dist/`, unknown URLs get `404.html`). Deployed by GitHub Actions (`.github/workflows/deploy.yml`) on every push to `main`; PRs only check and build. Needs repo secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and variable `SITE_URL`.
 - pnpm only runs install scripts for packages in `allowBuilds` (`pnpm-workspace.yaml`): currently `esbuild`, `workerd`.
+
+## Git workflow (always)
+
+- **Never commit or push to `main` directly.** `main` is protected on GitHub: changes only land through a pull request.
+- For every change: create a branch (`feat/…`, `fix/…`, `docs/…`), commit there, push, open a PR to `main`.
+- The PR runs `.github/workflows/deploy.yml` (`pnpm check`, `pnpm build`, `pnpm test`). The `build` check must pass before merging. Run the same three commands locally before pushing.
+- Merging to `main` deploys to production (then `pnpm test:live` runs against the live site). Merge only when the user asks.
 
 ## Layout
 
@@ -36,6 +43,8 @@ affiliate tags.
 | `src/layouts/Base.astro` | Shared layout: header with language switcher, `hreflang` links, footer with affiliate + Amazon notice, dark mode |
 | `src/pages/index.astro` | `/` redirects to the browser language (fallback `/de/`) |
 | `src/pages/[lang]/index.astro` | Quiz page per language. Loads products and countries at build time and embeds them as JSON; the client-side script calls `recommend(products, country, answers)` |
+| `src/pages/[lang]/guides/*.astro` | SEO guide pages; text in `src/i18n/guides/<slug>.ts` (`{placeholders}` filled from `data/countries.yaml`) |
+| `scripts/check-site.mjs` | Internal link, live smoke and external link checks (used by CI) |
 | `src/pages/[lang]/disclosure.astro` | Affiliate, AI and Amazon disclosure (legally required, keep it accurate) |
 
 ## Languages and countries

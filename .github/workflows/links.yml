@@ -1,0 +1,30 @@
+# Weekly check that external links (shops, sources) still respond and the live site is up.
+# Doesn't block deploys: shops go down or block bots now and then. A failed run
+# sends GitHub's usual failure email; run it by hand from the Actions tab.
+name: Check external links
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+  workflow_dispatch:
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: pnpm/action-setup@v6.1.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+      - run: pnpm test:external
+      - run: node scripts/check-site.mjs --live "${SITE_URL:-https://solarbalcon.com}"
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}

@@ -7,11 +7,12 @@ export function useTranslations(locale: Locale) {
     ui[locale][key].replace(/\{(\w+)\}/g, (_, name: string) => String(vars[name] ?? `{${name}}`));
 }
 
-export function formatMoney(locale: Locale, amount: number, currency: string) {
+export function formatMoney(locale: Locale, amount: number, currency: string, fractionDigits = 0) {
   return new Intl.NumberFormat(intlTag[locale], {
     style: "currency",
     currency,
-    maximumFractionDigits: 0,
+    minimumFractionDigits: fractionDigits,
+    maximumFractionDigits: fractionDigits,
   }).format(amount);
 }
 

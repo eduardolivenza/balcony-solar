@@ -7,10 +7,14 @@
     "dev": "astro dev",
     "build": "astro build --force",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "test": "node scripts/check-site.mjs",
+    "test:live": "node scripts/check-site.mjs --live https://solarbalcon.com",
+    "test:external": "node scripts/check-site.mjs --external"
   },
   "packageManager": "pnpm@12.16.1",
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
     "astro": "7.4.14"
   },
   "devDependencies": {

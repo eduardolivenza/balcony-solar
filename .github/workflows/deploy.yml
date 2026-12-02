@@ -37,6 +37,8 @@ jobs:
       - run: pnpm build
         env:
           SITE_URL: ${{ vars.SITE_URL }}
+      # Fails the build on broken internal links/anchors, missing titles or sitemap gaps.
+      - run: pnpm test
 
       - name: Deploy to Cloudflare
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -46,3 +48,10 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           packageManager: pnpm
           command: deploy
+
+      # Smoke test: every sitemap URL on the live site returns 200, unknown URLs 404.
+      - name: Check live site
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: node scripts/check-site.mjs --live "${SITE_URL:-https://solarbalcon.com}"
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}

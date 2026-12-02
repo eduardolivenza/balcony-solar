@@ -12,22 +12,32 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 | Real product data | 🟡 12 real kits (DE 3, ES 5, CH 4); **AT none**; most shops without affiliate program |
 | Country rules verified | ✅ Verified 2026-12-01 (`docs/RESEARCH.md`), open questions for AT and ES |
 | Affiliate programs | 🟡 Researched (`docs/AFFILIATE-PROGRAMS.md`), not applied yet |
-| SEO guide pages | ❌ None yet |
+| SEO guide pages | 🟡 1 of planned: German rules (`/[lang]/guides/germany-rules/`) |
+| SEO basics | 🟡 Sitemap, `robots.txt`, canonical + `x-default` done; **Search Console not set up** |
+| Automated checks | ✅ `pnpm test` (internal links, every build), live smoke test after deploy, weekly external-link workflow |
 | Hosting and domain | ✅ **Live at https://solarbalcon.com** (Cloudflare Registrar + Worker custom domain in `wrangler.jsonc`), auto-deploy on push to `main`. `www` not attached yet |
 | Analytics and click tracking | ❌ Not set up |
 | Git repository | ✅ https://github.com/eduardolivenza/balcony-solar (public, `main`) |
 
 ## Next steps (ordered)
 
-1. Apply to affiliate networks ADCELL and Awin, then Amazon.de and Amazon.es (see `docs/AFFILIATE-PROGRAMS.md`). Research Spanish specialist shops.
-2. Fill product gaps for brands **with** affiliate programs (Anker, Zendure, EcoFlow, Yuma, Solakon) and add Austria; re-check Kleines Kraftwerk prices after 2026-12-07 (`docs/RESEARCH.md`).
-3. Resolve open country questions (AT exactly-800-W, ES registration) and verify the Amazon.es disclosure wording.
-4. Write the first guide pages, e.g. "balcony solar rules in Germany", "best balcony solar with battery" (`write-guide-page` skill).
+1. Push, then submit `https://solarbalcon.com/sitemap-index.xml` in Google Search Console (and Bing Webmaster Tools). Confirm the first deploy's live check passes.
+2. Write 1–2 more guide pages (e.g. "Balkonkraftwerk mit Speicher"); then apply to ADCELL and Awin. Amazon only once there is traffic (180-day sales rule; see `docs/AFFILIATE-PROGRAMS.md`). Research Spanish specialist shops.
+3. Fill product gaps for brands **with** affiliate programs (Anker, Zendure, EcoFlow, Yuma, Solakon) and add Austria; re-check Kleines Kraftwerk prices after 2026-12-07 (`docs/RESEARCH.md`).
+4. Resolve open country questions (AT exactly-800-W, ES registration) and verify the Amazon.es disclosure wording.
 5. Add a `www.solarbalcon.com` → `solarbalcon.com` redirect (Cloudflare redirect rule).
 6. Add privacy-friendly analytics and affiliate click tracking.
 7. Later: email list for price-drop alerts; installer lead generation (€50–150/lead, unverified).
 
 ## Sessions
+
+### 2026-12-02: sitemap, German rules guide, site checks
+
+- Added `@astrojs/sitemap` (with hreflang alternates; `/` and 404 excluded), `public/robots.txt`, canonical and `hreflang="x-default"` links in `Base.astro`.
+- New guide `/[lang]/guides/germany-rules/` (de/en/es): limits, MaStR registration, battery (F.1.2), Schuko up to 960 Wp, meters, VDE V 0126-95, landlord/WEG, feed-in, mounting height and insurance, checklist. Facts only from Verbraucherzentrale (Stand 21.10.2026) and the MaStR help page, both read this session; limits/price/yield filled from `data/countries.yaml`. Left out (not in sources): what happens above the limits, electrician requirement, who pays for the meter swap, taxes. Text in `src/i18n/guides/germany-rules.ts`; linked from the "How it works" rules table.
+- `formatMoney()` takes an optional number of fraction digits (price per kWh showed as "€0").
+- New `scripts/check-site.mjs`: `pnpm test` (internal links, #anchors, titles/descriptions/canonicals, sitemap URLs exist), `pnpm test:live` (sitemap URLs 200, unknown 404), `pnpm test:external` (shop and source URLs; 403/429/TLS-certificate errors are warnings). Wired into `deploy.yml` (test before deploy, live check after) and a new weekly `links.yml`.
+- Verified: `pnpm check` 0 errors, `pnpm build` OK, `pnpm test` OK (14 pages, 116 links, 12 sitemap URLs); a deliberately broken link and anchor were caught; external check: 16 URLs OK except PVGIS TLS chain warning. `test:live` currently fails because the sitemap isn't deployed yet. Phone-width screenshot of the DE guide checked.
 
 ### 2026-12-01 (8): "How it works" page
 

@@ -48,3 +48,10 @@ Format: date · decision · why · alternatives considered. Add new entries at t
 **Why:** the site is static HTML, so a CDN is free, fast worldwide (good for SEO), and needs no upkeep. Cloudflare recommends Workers static assets for new projects (Pages still works). Deploying from GitHub Actions pins Node 24 and pnpm from `packageManager`; Cloudflare's own build image documents older default Node/pnpm versions (secondary sources, 2026-12-01).
 **Alternatives:** Helm chart + Docker on the homelab, rejected for the public site (uptime depends on home internet and power, exposes the home network, maintenance). May still be added later as a staging copy or for a future backend.
 
+## 2026-12-02 · Guide pages: shared English slug under /[lang]/guides/, text in TS modules
+**Why:** the language switcher and `hreflang` links rely on the same path in every language (`guides/germany-rules`). Text lives in `src/i18n/guides/<slug>.ts`, typed so every language has the same sections, with `{placeholders}` filled from `data/countries.yaml` so limits and prices never drift from the quiz.
+**Alternatives:** localized slugs (slightly better SEO, needs a path map for the switcher; revisit with more guides); Markdown content collection (no typed placeholders).
+
+## 2026-12-02 · Link checks: internal blocks deploys, external only warns weekly
+**Why:** internal links are fully under our control, so a broken one should stop the deploy. External shops go down or block bots, which must not block deploys; a weekly scheduled run reports them instead.
+
