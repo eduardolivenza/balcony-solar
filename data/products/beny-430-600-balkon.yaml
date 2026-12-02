@@ -1,0 +1,32 @@
+# Source: https://www.amazon.de/dp/B0DH1YL5PP (Amazon listing, checked 2026-12-02)
+# Seller: Beny HK. In stock with delivery to Austria and to Germany (Berlin 10115) on 2026-12-02.
+# Per listing: 1 × 430 W bifacial module, 600 W micro-inverter, adjustable bracket screwed to the
+# balcony frame, 5 m cable.
+name: BENY Balkonkraftwerk 430 W bifazial + 600 W Wechselrichter mit Halterung
+modulesWp: 430
+inverterW: 600
+batteryKwh: 0
+mounting: [railing] # adjustable bracket for the balcony frame
+offers:
+  DE: { shop: amazon, url: "https://www.amazon.de/dp/B0DH1YL5PP", merchant: amazon-de }
+  AT: { shop: amazon, url: "https://www.amazon.de/dp/B0DH1YL5PP", merchant: amazon-de }
+pros:
+  en:
+    - "Single module: fits small balconies"
+    - "Adjustable balcony bracket included"
+  de:
+    - "Ein einzelnes Modul: passt an kleine Balkone"
+    - "Verstellbare Balkonhalterung enthalten"
+  es:
+    - "Un solo módulo: cabe en balcones pequeños"
+    - "Incluye soporte de balcón ajustable"
+cons:
+  en:
+    - "Sold by a third-party seller on Amazon"
+    - "Only 430 Wp: lower yield than two-module kits"
+  de:
+    - "Verkauf durch Drittanbieter auf Amazon"
+    - "Nur 430 Wp: weniger Ertrag als Sets mit zwei Modulen"
+  es:
+    - "Vendido por un vendedor externo en Amazon"
+    - "Solo 430 Wp: menos producción que los kits de dos módulos"

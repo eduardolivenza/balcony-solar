@@ -78,7 +78,7 @@ Many sites blocked automated reading (HTTP 403/429), which explains most gaps.
 
 **Inclusion rule:** a kit goes into `data/products/` only if modules Wp, inverter W, battery kWh and price were read on the shop page (Amazon: no price allowed; the listing must be in stock instead). Mounting may be empty (= no hardware included; shown as a con). Everything else is listed under "Not included" for manual follow-up.
 
-### Included (22 kits)
+### Included (28 kits)
 
 | Country | File | Price | Notes |
 |---|---|---|---|
@@ -104,10 +104,18 @@ Many sites blocked automated reading (HTTP 403/429), which explains most gaps.
 | DE | `solakon-1000-garten-flachdach` | Amazon | amazon.de B0HD88GNB5; ballasted stands 20° |
 | DE | `solakon-1000-one-2-11-kwh` | Amazon | amazon.de B0HFGVN4TN; Solakon ONE 2.11 kWh, integrated 800 W hybrid inverter, no mount |
 | DE, AT | `protec-brusson-800-halterung` | Amazon | amazon.de B0DGPYXHR5; third-party seller; railing / wall / standing |
+| DE, AT | `vale-pro-set-900-hoymiles` | Amazon | amazon.de B0GVFXKZHB; seller VALE GmbH; Hoymiles HMS-800-2WB, no mount |
+| DE, AT | `solarway-920-deye` | Amazon | amazon.de B0CR8HHLXM; seller Solarway GmbH; Deye SUN-M80G4, no mount |
+| DE, AT | `marstek-920-b2500d-2-24-kwh` | Amazon | amazon.de B0H33DGC1B; third-party seller; Marstek B2500D 2.24 kWh + M2-800; universal mounts (flat roof / wall / ground) |
+| DE, AT | `haier-880-hmk1p-800` | Amazon | amazon.de B0DJPMD5XF; sold by Amazon; 800 W, mount separate |
+| DE, AT | `beny-430-600-balkon` | Amazon | amazon.de B0DH1YL5PP; third-party seller; 1 × 430 W, 600 W, railing bracket |
+| AT | `solakon-onbasic-1000-balkon` | solakon.de | €419.99 (AT price) + €99.99 shipping; 2 × 500 W, Marstek 800 W, railing |
 
 **amazon.es kits (checked 2026-12-02):** specs come only from the Amazon listings (title, bullets, "Componentes incluidos"); manufacturer pages were blocked (EcoFlow 429) or not found (ESUNRA, Svan). None of the listings mentions an anti-export device (required in Spain without surplus export), so every kit lists that as a con. ESUNRA's NEP BDM-800 inverter: datasheet excerpts in search results give 750–768 W rated vs 800 W on the listing; datasheets not readable, listing value used.
 
 **amazon.de kits (checked 2026-12-02):** specs only from the Amazon listings (title, bullets, part numbers, "Lieferumfang"). Availability checked with delivery set to Berlin 10115 and to Austria: all five in stock for DE; only pro.tec available for AT (Solakon and Kleines Kraftwerk listings "Derzeit nicht verfügbar" for AT). No listing names the inverter model. Solakon kits are 1,000 Wp, above the 960 Wp Schuko note in `countries.yaml`.
+
+**More AT kits (checked 2026-12-02):** amazon.de searched with delivery set to Austria; each candidate rechecked with delivery to Berlin 10115. The five added amazon.de kits are in stock for both, so they carry DE and AT offers. All are ≤ 920 Wp (no Schuko con needed). Solakon onBasic on solakon.de: the Shopify product data with `?country=AT` gives Austrian prices (ohne Halterung €299.99, Balkon €419.99; Germany €249.99 / €349.99 at 0 % VAT); the product page names "1x Wechselrichter 800W (Marstek)". Shipping to AT €99.99 per set (shipping policy), shown as a con, not added to the price (same as other specialist offers).
 
 Source URLs are in each YAML file.
 
@@ -115,7 +123,9 @@ Source URLs are in each YAML file.
 
 | Kit | Shop / price seen | Missing or conflicting |
 |---|---|---|
-| Solakon onBasic on solakon.de (shop, for AT) | solakon.de €249.99 + €59.99 shipping, DE + AT (2026-12-01) | inverter model / output not on readable page; amazon.de listings (DE kits above) don't deliver to AT |
+| Solakon onBasic on solakon.de for DE, other mounts and battery variants | solakon.de, DE €349.99 Balkon (0 % VAT) + €59.99 shipping | DE already has the Solakon amazon.de kits; AT added only for the Balkon variant |
+| VALE 900 Wp + EcoFlow Stream + Universalhalterung | amazon.de B0GHZ1Z5Y7 | mount type not stated |
+| ARCTECH Harmony 4 × 200 W | amazon.de B0H9WPG5R8 | mounting unclear |
 | Solakon 900 W / 2000 W and other Solakon variants (garden-shed, tiled roof, 4 kWh) | amazon.de B0HRVPNPJ5, B0H6QTNMRD, B0HFGLXXH6 | not checked yet; 1000 W variants added instead |
 | Kleines Kraftwerk Duo ABC 1000 W on amazon.de | amazon.de B0HQ4MV1TW (seller Kleines Kraftwerk), in stock DE | same kit as `kleines-kraftwerk-duo-abc-1000` (DE already has the shop offer); not available for AT |
 | Haier 880 W, 2 × 440 W + facade/fence mount | amazon.de B0F5X6GJSL, sold by Amazon, 1 left | inverter "600 W (upgradable to 800 W)": output ambiguous |
@@ -139,7 +149,7 @@ Source URLs are in each YAML file.
 
 - No current 600 W kits in DE: the market is 800 W inverters with 1,000–2,000 Wp modules.
 - 2,000 W inverter kits are on sale (e.g. Solarway Envertech EVT 2000); legal status not checked, excluded.
-- **Austria has one product** (`protec-brusson-800-halterung`, amazon.de, 2026-12-02). Solakon's amazon.de listings don't deliver to AT; solakon.de itself does (see "Not included"). Anker, Zendure and Yuma deliver to AT but have gaps. Still a priority.
+- **Austria has seven products** (2026-12-02): six on amazon.de (pro.tec plus five above) and Solakon onBasic on solakon.de. Gap: no AT kit with battery **and** railing mount, so that quiz combination returns no kit. Solakon's amazon.de listings don't deliver to AT. Anker, Zendure and Yuma deliver to AT but have gaps.
 - Deal prices: Kleines Kraftwerk prices end 2026-12-07. **Re-check prices after that date.**
 
 ## Batteries (checked 2026-12-02)

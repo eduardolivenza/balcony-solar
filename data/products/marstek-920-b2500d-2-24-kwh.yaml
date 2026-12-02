@@ -1,0 +1,33 @@
+# Source: https://www.amazon.de/dp/B0H33DGC1B (Amazon listing, brand Paket AG, checked 2026-12-02)
+# Seller: "clever versenden". In stock with delivery to Austria and to Germany (Berlin 10115) on 2026-12-02
+# ("Nur noch 15 auf Lager").
+# Lieferumfang per listing: 2 × 460 W bifacial modules, Marstek B2500D battery (2.24 kWh), Marstek M2-800
+# inverter (800 W), 2 universal mounts "auf Flachdächern, an Wänden oder direkt auf dem Boden".
+name: Balkonkraftwerk 920 W mit Speicher, 2 × 460 W + Marstek B2500D 2,24 kWh
+modulesWp: 920
+inverterW: 800 # Marstek M2-800
+batteryKwh: 2.24
+mounting: [flat-roof, wall, ground] # 2 universal mounts included
+offers:
+  DE: { shop: amazon, url: "https://www.amazon.de/dp/B0H33DGC1B", merchant: amazon-de }
+  AT: { shop: amazon, url: "https://www.amazon.de/dp/B0H33DGC1B", merchant: amazon-de }
+pros:
+  en:
+    - "2.24 kWh battery stores daytime surplus for the evening"
+    - "Universal mounts for flat roof, wall or ground included"
+  de:
+    - "2,24-kWh-Speicher hebt Überschuss für den Abend auf"
+    - "Universalhalterungen für Flachdach, Wand oder Boden enthalten"
+  es:
+    - "Batería de 2,24 kWh que guarda el excedente para la noche"
+    - "Incluye soportes universales para tejado plano, pared o suelo"
+cons:
+  en:
+    - "Sold by a third-party seller on Amazon"
+    - "No railing mount included"
+  de:
+    - "Verkauf durch Drittanbieter auf Amazon"
+    - "Keine Geländerhalterung enthalten"
+  es:
+    - "Vendido por un vendedor externo en Amazon"
+    - "No incluye soporte para barandilla"

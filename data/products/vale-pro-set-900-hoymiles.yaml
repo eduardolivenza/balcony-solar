@@ -1,0 +1,32 @@
+# Source: https://www.amazon.de/dp/B0GVFXKZHB (Amazon listing "VALE Pro-Set", checked 2026-12-02)
+# Seller: VALE GmbH. In stock with delivery to Austria and to Germany (Berlin 10115) on 2026-12-02.
+# Lieferumfang per listing: 2 × 450 W N-type bifacial modules, Hoymiles HiFlow Pro HMS-800-2WB (800 W),
+# 5 m cable with Schuko plug. No mounting hardware included.
+name: VALE Pro-Set 900 Wp, 2 × 450 W bifazial + Hoymiles HMS-800-2WB
+modulesWp: 900
+inverterW: 800 # Hoymiles HMS-800-2WB
+batteryKwh: 0
+mounting: [] # no mounting hardware included
+offers:
+  DE: { shop: amazon, url: "https://www.amazon.de/dp/B0GVFXKZHB", merchant: amazon-de }
+  AT: { shop: amazon, url: "https://www.amazon.de/dp/B0GVFXKZHB", merchant: amazon-de }
+pros:
+  en:
+    - "Branded Hoymiles inverter"
+    - "Bifacial N-type modules"
+    - "5 m cable with Schuko plug"
+  de:
+    - "Markenwechselrichter von Hoymiles"
+    - "Bifaziale N-Type-Module"
+    - "5 m Kabel mit Schuko-Stecker"
+  es:
+    - "Inversor de marca Hoymiles"
+    - "Módulos bifaciales de tipo N"
+    - "Cable de 5 m con enchufe Schuko"
+cons:
+  en:
+    - "No mounting hardware included"
+  de:
+    - "Keine Halterung enthalten"
+  es:
+    - "No incluye soporte"

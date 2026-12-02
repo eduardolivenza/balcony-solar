@@ -1,0 +1,29 @@
+# Source: https://www.amazon.de/dp/B0CR8HHLXM (Amazon listing, checked 2026-12-02)
+# Seller: Solarway GmbH. In stock with delivery to Austria and to Germany (Berlin 10115) on 2026-12-02.
+# Lieferumfang per listing: 2 × 460 Wp bifacial modules, Deye SUN-M80G4-EU-Q0 micro-inverter (800 W),
+# 5 m cable. No mounting hardware included.
+name: Solarway 920 Wp, 2 × 460 Wp bifazial + Deye 800 W
+modulesWp: 920
+inverterW: 800 # Deye SUN-M80G4-EU-Q0
+batteryKwh: 0
+mounting: [] # no mounting hardware included
+offers:
+  DE: { shop: amazon, url: "https://www.amazon.de/dp/B0CR8HHLXM", merchant: amazon-de }
+  AT: { shop: amazon, url: "https://www.amazon.de/dp/B0CR8HHLXM", merchant: amazon-de }
+pros:
+  en:
+    - "920 Wp of bifacial modules on an 800 W Deye inverter"
+    - "5 m cable to the socket"
+  de:
+    - "920 Wp bifaziale Module an einem 800-W-Wechselrichter von Deye"
+    - "5 m Kabel zur Steckdose"
+  es:
+    - "920 Wp de módulos bifaciales con inversor Deye de 800 W"
+    - "5 m de cable hasta el enchufe"
+cons:
+  en:
+    - "No mounting hardware included"
+  de:
+    - "Keine Halterung enthalten"
+  es:
+    - "No incluye soporte"
