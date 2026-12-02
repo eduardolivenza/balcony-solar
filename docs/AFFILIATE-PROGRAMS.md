@@ -104,4 +104,4 @@ Overview of 117 PV programs: https://www.affiliate-marketing.de/partnerprogramme
 
 1. **Specialist shops are the main revenue source** (5–10%, 30-day cookies; shops can show their own prices and allow price alerts). Join **ADCELL** and **Awin** first, since they cover several shops with one account.
 2. **Amazon is secondary**: it converts well (people trust it and already have accounts), but pays 2.5–5%, tracks for only 24 hours, and restricts showing prices.
-3. Before the first Amazon link goes live: add the mandatory disclosure, and don't show Amazon prices, ratings or images without the API.
+3. Before the first Amazon link goes live: don't show Amazon prices, ratings or images without the API. The mandatory notice appears automatically in the footer and `/disclosure` once a product has an Amazon offer (`hasAmazonOffers()`); check the amazon.es wording first.
