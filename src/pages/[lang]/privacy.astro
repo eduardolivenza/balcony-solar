@@ -1,0 +1,75 @@
+---
+// Privacy policy. Built only once data/operator.yaml is ready. Joined affiliate
+// networks (data/affiliate-networks.yaml) are listed with their privacy policies.
+import Base from "../../layouts/Base.astro";
+import OperatorBlock from "../../components/OperatorBlock.astro";
+import { locales, type Locale } from "../../i18n/locales";
+import { legal } from "../../i18n/legal";
+import { fill, formatDate } from "../../i18n/utils";
+import { getAffiliateNetworks, getOperator } from "../../lib/data";
+
+export async function getStaticPaths() {
+  return (await getOperator()) ? locales.map((lang) => ({ params: { lang } })) : [];
+}
+
+const locale = Astro.params.lang as Locale;
+const l = legal[locale];
+const o = (await getOperator())!;
+const networks = (await getAffiliateNetworks()).filter((n) => n.joined);
+
+// Update when the text or the site's data processing changes.
+const UPDATED = "2026-12-02";
+---
+
+<Base locale={locale} path="privacy" title={l["privacy.title"]} description={l["privacy.description"]}>
+  <h1>{l["privacy.title"]}</h1>
+
+  <h2>{l["privacy.summaryHeading"]}</h2>
+  <p>{l["privacy.summary"]}</p>
+
+  <h2>{l["privacy.controllerHeading"]}</h2>
+  <p>{l["privacy.controller"]}</p>
+  <OperatorBlock operator={o} emailLabel={l["notice.email"]} />
+
+  <h2>{l["privacy.hostingHeading"]}</h2>
+  <p>
+    {l["privacy.hosting"]}
+    <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener" target="_blank">{l["privacy.hostingLink"]}</a>.
+  </p>
+
+  <h2>{l["privacy.linksHeading"]}</h2>
+  <p>{l["privacy.links"]}</p>
+  {
+    networks.length > 0 && (
+      <>
+        <p>{l["privacy.networks"]}</p>
+        <ul>
+          {networks.map((n) => (
+            <li>
+              <a href={n.privacyUrl} rel="noopener" target="_blank">
+                {n.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+
+  <h2>{l["privacy.contactHeading"]}</h2>
+  <p>{l["privacy.contact"]}</p>
+
+  <h2>{l["privacy.rightsHeading"]}</h2>
+  <p>
+    {l["privacy.rights"]} <a href="https://www.aepd.es/" rel="noopener" target="_blank">aepd.es</a>.
+  </p>
+
+  <p class="muted">{fill(l["privacy.updated"], { date: formatDate(locale, UPDATED) })}</p>
+</Base>
+
+<style>
+  .muted {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+</style>

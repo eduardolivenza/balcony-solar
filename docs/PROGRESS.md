@@ -11,7 +11,8 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 | Amazon-compliant price display | ✅ Amazon offers show no price; mandatory notice in footer and disclosure |
 | Real product data | 🟡 12 real kits (DE 3, ES 5, CH 4); **AT none**; most shops without affiliate program |
 | Country rules verified | ✅ Verified 2026-12-01 (`docs/RESEARCH.md`), open questions for AT and ES |
-| Affiliate programs | 🟡 Researched (`docs/AFFILIATE-PROGRAMS.md`), not applied yet |
+| Affiliate programs | 🟡 Researched; link infrastructure built; application kit in `docs/APPLICATION-KIT.md`; **not applied yet** |
+| Legal notice and privacy policy | 🟡 Pages built; waiting for operator data (`data/operator.yaml`, `ready: false`) |
 | SEO guide pages | 🟡 3: German rules (`guides/germany-rules`), Spain rules (`guides/spain-rules`), battery (`guides/battery`) |
 | SEO basics | 🟡 Sitemap, `robots.txt`, canonical + `x-default` done; **Search Console not set up** |
 | Automated checks | ✅ `pnpm test` (internal links, every build), live smoke test after deploy, weekly external-link workflow |
@@ -21,7 +22,8 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 
 ## Next steps (ordered)
 
-1. Push, then submit `https://solarbalcon.com/sitemap-index.xml` in Google Search Console (and Bing Webmaster Tools). Confirm the first deploy's live check passes.
+1. Submit `https://solarbalcon.com/sitemap-index.xml` in Google Search Console (and Bing Webmaster Tools).
+1a. Fill in `data/operator.yaml` → legal notice and privacy pages go live; have the texts reviewed; ask a gestor about registering the activity in Spain. Then apply (`docs/APPLICATION-KIT.md`).
 2. Apply to ADCELL and Awin now that there are two guides; optionally one more guide first. Amazon only once there is traffic (180-day sales rule; see `docs/AFFILIATE-PROGRAMS.md`). Research Spanish specialist shops.
 3. Fill product gaps for brands **with** affiliate programs (Anker, Zendure, EcoFlow, Yuma, Solakon) and add Austria; re-check Kleines Kraftwerk prices after 2026-12-07 (`docs/RESEARCH.md`).
 4. Resolve open country questions (AT exactly-800-W, ES registration) and verify the Amazon.es disclosure wording.
@@ -30,6 +32,15 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 7. Later: email list for price-drop alerts; installer lead generation (€50–150/lead, unverified).
 
 ## Sessions
+
+### 2026-12-02 (5): monetization setup
+
+- Operator lives in Spain (user, 2026-12-02), will publish a business address. Read LSSI art. 10 / art. 2 (BOE) and § 5 DDG.
+- Legal notice (`/[lang]/legal-notice/`) and privacy policy (`/[lang]/privacy/`) in de/en/es, from `data/operator.yaml` (schema `src/lib/operator.ts`). Built and linked in the footer only when `ready: true`; currently false, so the live site is unchanged. Privacy text matches the code: no cookies, storage, analytics or third-party resources; Cloudflare hosting; joined affiliate networks listed with their privacy links (Awin's terms require this).
+- Affiliate link infrastructure: `data/affiliate-networks.yaml`, `data/affiliate-merchants.yaml`, `src/lib/affiliate.ts`; offers get optional `merchant:`; `getProducts()` builds tracked links from deep-link templates. Build fails for unknown merchants/networks, templates without `{url}`, or a joined network without `privacyUrl`.
+- `docs/APPLICATION-KIT.md`: blockers, network order, ready-to-paste texts (DE/EN), steps after approval.
+- Verified: check 0 errors; 6 unit tests (2 new for `trackedUrl`); site check OK with `ready: false` (20 pages) and with fake operator data (26 pages, 284 links); end-to-end tracked link in the quiz page with a fake merchant; three build-failure cases; DE legal notice screenshot. All test data reverted.
+- Noticed, not changed: the footer shows the Amazon partner sentence although there's no Amazon account or Amazon offer.
 
 ### 2026-12-02 (4): Spain rules guide
 

@@ -1,0 +1,66 @@
+---
+// Legal notice (Impressum / Aviso legal). Built only once data/operator.yaml is ready.
+import { getRelativeLocaleUrl } from "astro:i18n";
+import Base from "../../layouts/Base.astro";
+import OperatorBlock from "../../components/OperatorBlock.astro";
+import { locales, type Locale } from "../../i18n/locales";
+import { legal } from "../../i18n/legal";
+import { getOperator } from "../../lib/data";
+
+export async function getStaticPaths() {
+  return (await getOperator()) ? locales.map((lang) => ({ params: { lang } })) : [];
+}
+
+const locale = Astro.params.lang as Locale;
+const l = legal[locale];
+const o = (await getOperator())!;
+---
+
+<Base locale={locale} path="legal-notice" title={l["notice.title"]} description={l["notice.description"]}>
+  <h1>{l["notice.title"]}</h1>
+
+  <h2>{l["notice.operator"]}</h2>
+  <OperatorBlock operator={o} emailLabel={l["notice.email"]} />
+
+  <dl>
+    <dt>{l["notice.nif"]}</dt>
+    <dd>{o.nif}</dd>
+    {
+      o.vatId && (
+        <>
+          <dt>{l["notice.vat"]}</dt>
+          <dd>{o.vatId}</dd>
+        </>
+      )
+    }
+    {
+      o.register && (
+        <>
+          <dt>{l["notice.register"]}</dt>
+          <dd>{o.register}</dd>
+        </>
+      )
+    }
+    <dt>{l["notice.responsible"]}</dt>
+    <dd>{o.name}</dd>
+  </dl>
+
+  <p>
+    {l["notice.affiliate"]} <a href={getRelativeLocaleUrl(locale, "disclosure")}>{l["notice.affiliateLink"]}</a>.
+  </p>
+  <p class="muted">{l["notice.legalBasis"]}</p>
+</Base>
+
+<style>
+  dt {
+    font-weight: 600;
+    margin-top: 10px;
+  }
+  dd {
+    margin: 0;
+  }
+  .muted {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+</style>

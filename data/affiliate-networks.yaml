@@ -1,0 +1,8 @@
+# Affiliate networks. Set `joined: true` and `privacyUrl` once the publisher account
+# is approved; the privacy page then mentions the network (src/lib/affiliate.ts).
+awin:
+  name: Awin
+  joined: false
+adcell:
+  name: ADCELL
+  joined: false

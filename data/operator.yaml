@@ -1,0 +1,15 @@
+# Site operator for the legal notice (Impressum / Aviso legal) and privacy policy.
+# Fill in all fields, then set ready: true. Everything here is published on the site
+# and in the public repository. Rules: src/lib/operator.ts.
+operator:
+  ready: false
+  # name: "Full legal name"
+  # businessName: "Trade name (optional)"
+  # address:
+  #   - "Street and number"
+  #   - "Postcode and city"
+  #   - "Spain"
+  # email: "contact@solarbalcon.com"
+  # nif: "NIF/NIE"
+  # vatId: "ES… (optional, if you have one)"
+  # register: "Register and number (optional)"

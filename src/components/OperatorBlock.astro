@@ -1,0 +1,24 @@
+---
+// Operator name, address and contact, from data/operator.yaml.
+import type { Operator } from "../lib/operator";
+
+interface Props {
+  operator: Operator;
+  emailLabel: string;
+}
+const { operator: o, emailLabel } = Astro.props;
+---
+
+<address>
+  {o.businessName && <>{o.businessName}<br /></>}
+  {o.name}<br />
+  {o.address.map((line) => <>{line}<br /></>)}
+  {emailLabel}: <a href={`mailto:${o.email}`}>{o.email}</a>
+</address>
+
+<style>
+  address {
+    font-style: normal;
+    line-height: 1.6;
+  }
+</style>

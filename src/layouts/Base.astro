@@ -2,6 +2,8 @@
 import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from "astro:i18n";
 import { defaultLocale, locales, type Locale } from "../i18n/locales";
 import { useTranslations } from "../i18n/utils";
+import { legal } from "../i18n/legal";
+import { getOperator } from "../lib/data";
 
 interface Props {
   locale: Locale;
@@ -13,6 +15,8 @@ interface Props {
 const { locale, path, title, description } = Astro.props;
 const t = useTranslations(locale);
 const languageNames: Record<Locale, string> = { de: "Deutsch", en: "English", es: "Español" };
+// Legal notice and privacy pages exist only once data/operator.yaml is ready.
+const hasLegalPages = (await getOperator()) !== null;
 ---
 
 <!doctype html>
@@ -58,6 +62,14 @@ const languageNames: Record<Locale, string> = { de: "Deutsch", en: "English", es
         <a href={getRelativeLocaleUrl(locale, "disclosure")}>{t("footer.learnMore")}</a>
         {`. ${t("footer.estimates")}`}
       </p>
+      {
+        hasLegalPages && (
+          <p class="legal-links">
+            <a href={getRelativeLocaleUrl(locale, "legal-notice")}>{legal[locale]["notice.title"]}</a>
+            <a href={getRelativeLocaleUrl(locale, "privacy")}>{legal[locale]["privacy.title"]}</a>
+          </p>
+        )
+      }
     </footer>
   </body>
 </html>
@@ -136,5 +148,10 @@ const languageNames: Record<Locale, string> = { de: "Deutsch", en: "English", es
   }
   footer a {
     color: inherit;
+  }
+  .legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
   }
 </style>
