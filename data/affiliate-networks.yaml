@@ -12,3 +12,8 @@ amazon-es:
   # Redirects to Amazon.es's privacy notice help page; content not loadable by script on
   # 2026-12-02, check it in a browser.
   privacyUrl: https://www.amazon.es/privacidad
+amazon-de:
+  name: Amazon PartnerNet (amazon.de)
+  joined: true # store ID solarbalcon01-21, signed up 2026-12-02
+  # Redirects to amazon.de's privacy notice page (node 14942832031); check it in a browser.
+  privacyUrl: https://www.amazon.de/privacy

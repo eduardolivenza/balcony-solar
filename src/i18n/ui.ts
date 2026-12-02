@@ -82,6 +82,8 @@ const de: Record<UiKey, string> = {
   "nav.language": "Sprache",
 
   "footer.affiliate": "Für einige Links erhalten wir eine Provision – für dich ohne Mehrkosten.",
+  // amazon.de wording verified 2026-12-02: Teilnahmevereinbarung, "Partner-Status" (updated
+  // 15 Oct 2025), https://partnernet.amazon.de/help/operating/agreement
   "footer.amazon": "Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.",
   "footer.learnMore": "Mehr erfahren",
   "footer.estimates": "Alle Werte sind Schätzungen und keine Finanzberatung.",

@@ -14,3 +14,7 @@ amazon-es:
   name: Amazon.es
   network: amazon-es
   params: { tag: "solarbalcon-21" } # store ID from Associates Central
+amazon-de:
+  name: Amazon.de
+  network: amazon-de
+  params: { tag: "solarbalcon01-21" } # store ID from PartnerNet (differs from amazon.es)
