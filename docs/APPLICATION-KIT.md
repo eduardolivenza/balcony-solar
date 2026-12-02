@@ -28,14 +28,14 @@ Use honest numbers: the site went live on 2026-12-01 and has no meaningful traff
 **Website:** https://solarbalcon.com
 
 **Short description (DE)**
-> Unabhängiger Ratgeber für Balkonkraftwerke in Deutschland, Österreich, der Schweiz und Spanien. Kern ist ein Kaufberater-Quiz, das passende Sets nach Ausrichtung, Montage, Verbrauch und Budget empfiehlt und Ertrag, Ersparnis und Amortisation abschätzt. Dazu kommen Ratgeber zu den Regeln in Deutschland und Spanien und zur Frage, ob sich ein Speicher lohnt, jeweils mit offiziellen Quellen. Inhalte auf Deutsch, Englisch und Spanisch.
+> Unabhängiger Ratgeber für Balkonkraftwerke in Deutschland, Österreich und Spanien. Kern ist ein Kaufberater-Quiz, das passende Sets nach Ausrichtung, Montage, Verbrauch und Budget empfiehlt und Ertrag, Ersparnis und Amortisation abschätzt. Dazu kommen Ratgeber zu den Regeln in Deutschland und Spanien und zur Frage, ob sich ein Speicher lohnt, jeweils mit offiziellen Quellen. Inhalte auf Deutsch, Englisch und Spanisch.
 
 **Short description (EN)**
-> Independent buying guide for balcony solar kits in Germany, Austria, Switzerland and Spain. Its core is a quiz that recommends kits based on orientation, mounting, consumption and budget and estimates yield, savings and payback. Guides cover the rules in Germany and Spain and whether a battery pays off, each based on official sources. Content in German, English and Spanish.
+> Independent buying guide for balcony solar kits in Germany, Austria and Spain. Its core is a quiz that recommends kits based on orientation, mounting, consumption and budget and estimates yield, savings and payback. Guides cover the rules in Germany and Spain and whether a battery pays off, each based on official sources. Content in German, English and Spanish.
 
 **Promotion type / Werbeform:** Content site with comparison and calculator (Ratgeber / Vergleichsrechner). Text links in product recommendations, no coupons, no cashback, no paid search on brand terms, no email marketing yet.
 
-**Audience:** Tenants and home owners in DE/AT/CH/ES researching a balcony solar kit before buying.
+**Audience:** Tenants and home owners in DE/AT/ES researching a balcony solar kit before buying.
 
 **Traffic:** New site (live since December 2026), organic search only, no figures yet.
 
@@ -65,7 +65,7 @@ Used on 2026-12-02. Store ID received: `solarbalcon01-21`.
 
 - **Websites:** `https://solarbalcon.com` (German pages under `/de/`).
 - **Beschreibung:**
-  > Unabhängiger Ratgeber für Balkonkraftwerke in Deutschland, Österreich und der Schweiz. Ein Kaufberater-Quiz empfiehlt passende Sets nach Ausrichtung, Montage, Stromverbrauch und Budget und schätzt Ertrag, Ersparnis und Amortisation. Dazu gibt es Ratgeber zu den Regeln für Balkonkraftwerke in Deutschland und zur Frage, ob sich ein Speicher lohnt, jeweils mit offiziellen Quellen. Inhalte auf Deutsch, Englisch und Spanisch.
+  > Unabhängiger Ratgeber für Balkonkraftwerke in Deutschland, Österreich und Spanien. Ein Kaufberater-Quiz empfiehlt passende Sets nach Ausrichtung, Montage, Stromverbrauch und Budget und schätzt Ertrag, Ersparnis und Amortisation. Dazu gibt es Ratgeber zu den Regeln für Balkonkraftwerke in Deutschland und zur Frage, ob sich ein Speicher lohnt, jeweils mit offiziellen Quellen. Inhalte auf Deutsch, Englisch und Spanisch.
 - **Themen:** Baumarkt / Garten / Elektronik. **Traffic:** organic search, new site. **Links:** text links, no prices, ratings or Amazon images, no paid search on Amazon brands, no email.
 
 ## 4. After approval

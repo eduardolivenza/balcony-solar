@@ -15,7 +15,7 @@ training**. Confirm each affiliate program's terms before relying on them.
 
 - SEO pages that answer questions people search before they buy: rules per country, "with or without battery", "east-facing balcony", comparisons, payback.
 - The quiz and calculator are the main asset, since they're interactive and hard for others to copy.
-- Stay narrow (balcony solar in DE/AT/CH) until the site ranks, then expand.
+- Stay narrow (balcony solar in DE/AT/ES; CH dropped 2026-12-02) until the site ranks, then expand.
 
 ## Legal checklist before launch
 

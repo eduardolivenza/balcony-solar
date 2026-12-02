@@ -36,7 +36,7 @@ The value in code is a representative pick from the city range. Railing and wall
 | Electricity price | €0.33/kWh | Eurostat H1 2026: €0.3260 (H2 2025: €0.3272) | verified |
 | Yield | 1,150 kWh/kWp | PVGIS: Vienna 1,177, Innsbruck 1,363 (Alpine, high) | verified |
 
-### Switzerland (CH)
+### Switzerland (CH): dropped 2026-12-02 (see DECISIONS), kept for reference
 
 | Item | Value in code | Source | Confidence |
 |---|---|---|---|
@@ -78,7 +78,7 @@ Many sites blocked automated reading (HTTP 403/429), which explains most gaps.
 
 **Inclusion rule:** a kit goes into `data/products/` only if modules Wp, inverter W, battery kWh and price were read on the shop page (Amazon: no price allowed; the listing must be in stock instead). Mounting may be empty (= no hardware included; shown as a con). Everything else is listed under "Not included" for manual follow-up.
 
-### Included (28 kits)
+### Included (24 kits; the 4 struck-through CH rows were removed 2026-12-02)
 
 | Country | File | Price | Notes |
 |---|---|---|---|
@@ -90,10 +90,10 @@ Many sites blocked automated reading (HTTP 403/429), which explains most gaps.
 | ES | `autosolar-balcon-1020-ecoflow-stream` | €629.80 | as above; smart meter |
 | ES | `teknosolar-balcon-flexible-800` | €960 | mount type and inverter model not stated |
 | ES | `todoensolar-balcon-800-bateria` | €1,899 | battery kWh calculated: 51.2 V × 142 Ah ≈ 7.27 |
-| CH | `tip-top24-ja-solar-460-nep-600` | CHF 239 | mount optional |
-| CH | `voltaikshop-600-trina-balkon` | CHF 638 | page shows 638–738, range not explained |
-| CH | `voltaikshop-890-nep-marstek-2-24` | CHF 1,064 | page shows 1,064–1,164; mount not specified |
-| CH | `tip-top24-ja-solar-920-growatt-noah` | CHF 1,350.96 | sale price (was 1,870.96) |
+| ~~CH~~ removed | `tip-top24-ja-solar-460-nep-600` | CHF 239 | mount optional |
+| ~~CH~~ removed | `voltaikshop-600-trina-balkon` | CHF 638 | page shows 638–738, range not explained |
+| ~~CH~~ removed | `voltaikshop-890-nep-marstek-2-24` | CHF 1,064 | page shows 1,064–1,164; mount not specified |
+| ~~CH~~ removed | `tip-top24-ja-solar-920-growatt-noah` | CHF 1,350.96 | sale price (was 1,870.96) |
 | ES | `esunra-800-2x430-bifacial` | Amazon (no price) | amazon.es B0D4F1JTPJ; no mount |
 | ES | `esunra-800-2x430-bifacial-suelo` | Amazon | amazon.es B0H4NR16XS; ground supports |
 | ES | `svan-800-2x435-balcon` | Amazon | amazon.es B0FHHYBH24; railing hooks |

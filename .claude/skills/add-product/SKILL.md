@@ -47,7 +47,7 @@ cons:
 
 1. **Only real data.** Every spec (modules Wp, inverter W, battery kWh, mounting) must come from the manufacturer or shop page. Never guess or let AI fill gaps. If a value is unknown, ask the user or leave the product out.
 2. **Record the source.** Put a YAML comment at the top of the file with the source URL(s) and the date checked, e.g. `# Source: https://… (checked 2026-12-05)`.
-3. **One offer per country** in `offers` (`DE`, `AT`, `CH`, `ES`, …). No entry means not shown in that country. Check the shop actually delivers there.
+3. **One offer per country** in `offers` (`DE`, `AT`, `ES`). No entry means not shown in that country. Check the shop actually delivers there.
 4. **Amazon offers** (`shop: "amazon"`) have **no price**: Amazon policy forbids showing prices, ratings or images without its API. The schema rejects a price. Use the right store per country (amazon.de for DE/AT, amazon.es for ES) and the matching partner tag.
 5. **Specialist offers** (`shop: "specialist"`) need `shopName`, `price` in the country's currency (see `data/countries.yaml`), and `priceCheckedAt` (ISO date). The UI shows the date next to the price.
 6. **Inverter limits:** a kit whose `inverterW` is above a country's `maxInverterW` is filtered out for that country automatically. Don't change limits to make a product appear.

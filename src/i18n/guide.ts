@@ -7,7 +7,7 @@ import type { Locale } from "./locales";
 const en = {
   title: "How does a balcony solar kit work? | Diagram and explanation",
   description:
-    "What a balcony solar kit consists of, how the power gets into your home, why self-consumption matters and which rules apply in Germany, Austria, Switzerland and Spain.",
+    "What a balcony solar kit consists of, how the power gets into your home, why self-consumption matters and which rules apply in Germany, Austria and Spain.",
   h1: "How a balcony solar kit works",
   intro:
     "A balcony solar kit (also called plug-in solar) is a small solar system you can set up yourself: one to four solar modules, a microinverter and a cable to your home's electrical circuit. It doesn't power your home on its own. It lowers how much electricity you buy from the grid.",
@@ -67,7 +67,7 @@ export type GuideKey = keyof typeof en;
 const de: Record<GuideKey, string> = {
   title: "Wie funktioniert ein Balkonkraftwerk? | Grafik und Erklärung",
   description:
-    "Woraus ein Balkonkraftwerk besteht, wie der Strom ins Haus kommt, warum Eigenverbrauch zählt und welche Regeln in Deutschland, Österreich, der Schweiz und Spanien gelten.",
+    "Woraus ein Balkonkraftwerk besteht, wie der Strom ins Haus kommt, warum Eigenverbrauch zählt und welche Regeln in Deutschland, Österreich und Spanien gelten.",
   h1: "So funktioniert ein Balkonkraftwerk",
   intro:
     "Ein Balkonkraftwerk (auch Steckersolargerät) ist eine kleine Solaranlage, die du selbst aufstellen kannst: ein bis vier Solarmodule, ein Mikrowechselrichter und ein Kabel zum Stromkreis deiner Wohnung. Es versorgt deine Wohnung nicht allein, sondern senkt den Strom, den du aus dem Netz kaufst.",
@@ -125,7 +125,7 @@ const de: Record<GuideKey, string> = {
 const es: Record<GuideKey, string> = {
   title: "¿Cómo funciona un kit solar de balcón? | Esquema y explicación",
   description:
-    "De qué se compone un kit solar de balcón, cómo llega la energía a tu casa, por qué importa el autoconsumo y qué normas se aplican en Alemania, Austria, Suiza y España.",
+    "De qué se compone un kit solar de balcón, cómo llega la energía a tu casa, por qué importa el autoconsumo y qué normas se aplican en Alemania, Austria y España.",
   h1: "Cómo funciona un kit solar de balcón",
   intro:
     "Un kit solar de balcón (también llamado kit solar enchufable) es una pequeña instalación solar que puedes montar tú mismo: de uno a cuatro módulos solares, un microinversor y un cable al circuito eléctrico de tu vivienda. No abastece tu casa por sí solo: reduce la electricidad que compras a la red.",
