@@ -26,8 +26,48 @@ export const MOUNTING_FACTOR: Record<Mounting, number> = {
   ground: 0.95,
   "flat-roof": 0.95,
 };
-export const SELF_CONSUMPTION_NO_BATTERY = 0.6;
-export const SELF_CONSUMPTION_WITH_BATTERY = 0.85;
+
+/**
+ * Share of the kit's production used at home, as a function of
+ * ratio = annual production / annual household consumption.
+ *
+ * Source: ADAC, 17.09.2026, examples calculated with the HTW Berlin
+ * Stecker-Solar-Simulator: 880 Wp kit producing 808 kWh/year, with and without
+ * a 2 kWh battery, for households using 2,400 and 1,200 kWh/year.
+ * https://www.adac.de/rund-ums-haus/energie/versorgung/balkonkraftwerk-speicher/
+ * See docs/RESEARCH.md ("Batteries").
+ *
+ * Between the two points the share is interpolated linearly. Outside them it is
+ * held at the nearest point (no extrapolation beyond the source data), so very
+ * large kits in small households are still somewhat optimistic.
+ */
+export const SELF_USE_POINTS = {
+  noBattery: [
+    { ratio: 808 / 2400, share: 0.51 },
+    { ratio: 808 / 1200, share: 0.33 },
+  ],
+  battery: [
+    { ratio: 808 / 2400, share: 0.88 },
+    { ratio: 808 / 1200, share: 0.73 },
+  ],
+} as const;
+
+/** Ranges of SELF_USE_POINTS in whole percent, for page text. */
+export function selfUseRanges() {
+  const pct = (v: number) => Math.round(v * 100);
+  const n = SELF_USE_POINTS.noBattery;
+  const b = SELF_USE_POINTS.battery;
+  return { noLow: pct(n[1].share), noHigh: pct(n[0].share), battLow: pct(b[1].share), battHigh: pct(b[0].share) };
+}
+
+/** Share (0–1) of the production used at home. */
+export function selfUseShare(productionKwh: number, consumptionKwh: number, hasBattery: boolean): number {
+  const [lo, hi] = hasBattery ? SELF_USE_POINTS.battery : SELF_USE_POINTS.noBattery;
+  const ratio = consumptionKwh > 0 ? productionKwh / consumptionKwh : Infinity;
+  if (ratio <= lo.ratio) return lo.share;
+  if (ratio >= hi.ratio) return hi.share;
+  return lo.share + ((ratio - lo.ratio) / (hi.ratio - lo.ratio)) * (hi.share - lo.share);
+}
 
 export interface Estimate {
   product: Product;
@@ -42,8 +82,7 @@ export function estimate(product: Product, offer: Offer, c: Country, a: QuizAnsw
   const effectiveKwp = Math.min(product.modulesWp, product.inverterW * 1.25) / 1000;
   const rawYield =
     effectiveKwp * c.yieldPerKwp * ORIENTATION_FACTOR[a.orientation] * MOUNTING_FACTOR[a.mounting];
-  const selfShare =
-    product.batteryKwh > 0 ? SELF_CONSUMPTION_WITH_BATTERY : SELF_CONSUMPTION_NO_BATTERY;
+  const selfShare = selfUseShare(rawYield, a.annualConsumptionKwh, product.batteryKwh > 0);
   const usedKwh = Math.min(rawYield * selfShare, a.annualConsumptionKwh);
   const annualSavings = usedKwh * (a.pricePerKwh ?? c.defaultPricePerKwh);
   const paybackYears =

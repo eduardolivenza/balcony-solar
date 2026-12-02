@@ -130,5 +130,5 @@ Source URLs are in each YAML file.
 | Registration | MaStR (both). Grid operator: VZ Bundesverband says F.1.2 required; ADAC says not since May 2024 | **conflict, open** |
 | Not read | HTW Stecker-Solar-Simulator documentation PDF (not extractable as text) | open |
 
-**Impact on code:** `SELF_CONSUMPTION_NO_BATTERY = 0.6` in `src/lib/estimate.ts` is higher than the ADAC examples (0.33–0.51 for 880 Wp); `0.85` with battery is within their range (0.73–0.88). Not changed yet.
+**Impact on code (2026-12-02):** the fixed 60 % / 85 % self-consumption in `src/lib/estimate.ts` was replaced by `selfUseShare()`, interpolated from the four ADAC points by production/consumption ratio (`SELF_USE_POINTS`), held constant outside the range. Limitations: one source scenario (880 Wp, south, 60°, 2 kWh battery); battery size and daytime presence are ignored; large kits in small households stay somewhat optimistic.
 

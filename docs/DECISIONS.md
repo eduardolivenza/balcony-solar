@@ -55,3 +55,8 @@ Format: date · decision · why · alternatives considered. Add new entries at t
 ## 2026-12-02 · Link checks: internal blocks deploys, external only warns weekly
 **Why:** internal links are fully under our control, so a broken one should stop the deploy. External shops go down or block bots, which must not block deploys; a weekly scheduled run reports them instead.
 
+## 2026-12-02 · Self-consumption depends on kit size vs consumption (ADAC/HTW points)
+**Why:** the fixed 60 % (no battery) / 85 % (battery) were unverified and ignored household consumption, so the quiz gave identical results for 1,200 and 4,000 kWh households. The ADAC examples (HTW Berlin simulator) show 33–51 % without and 73–88 % with a 2 kWh battery for an 880 Wp kit. `selfUseShare()` interpolates linearly between those points by production/consumption ratio and does not extrapolate beyond them (`src/lib/estimate.ts`, unit tests in `estimate.test.ts`).
+**Effect:** savings without a battery drop by roughly 15–45 %, paybacks get longer, and kits with batteries rank relatively better for small households.
+**Alternatives:** a curve fitted beyond the source data (rejected: invented numbers); asking about daytime presence in the quiz (maybe later, needs a source for its effect).
+

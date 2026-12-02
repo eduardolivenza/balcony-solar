@@ -44,7 +44,7 @@ const en = {
     "Stores the surplus during the day and releases it in the evening, so more of your solar power is used at home. It adds cost, so the payback time is usually longer.",
   selfHeading: "Why self-consumption matters",
   selfText:
-    "Your savings come from the electricity you use yourself. Our calculator assumes that about {noBattery}% of the production is used at home without a battery and about {withBattery}% with one. These are simplified planning assumptions, not measurements.",
+    "Your savings come from the electricity you use yourself. How much of the production that is depends mostly on how big the kit is compared with your consumption. Our calculator uses an ADAC example calculated with the HTW Berlin simulator: without a battery, {noLow}% to {noHigh}% of the production is used at home; with a battery, {battLow}% to {battHigh}%. The bigger the kit compared with your consumption, the lower the share. These are simplified planning values, not measurements.",
   orientHeading: "Direction and mounting",
   orientText:
     "Production depends on the direction and angle of the modules. Compared with an ideally tilted, south-facing module, our calculator assumes {eastWest}% for east or west, {north}% for north, and {vertical}% for modules hanging almost vertically on a railing or wall. Real values vary with location and shade.",
@@ -103,7 +103,7 @@ const de: Record<GuideKey, string> = {
     "Speichert den Überschuss tagsüber und gibt ihn abends ab, damit mehr Solarstrom in der Wohnung genutzt wird. Er kostet extra, deshalb dauert die Amortisation meist länger.",
   selfHeading: "Warum Eigenverbrauch zählt",
   selfText:
-    "Du sparst durch den Strom, den du selbst verbrauchst. Unser Rechner nimmt an, dass ohne Speicher etwa {noBattery} % der Erzeugung in der Wohnung genutzt werden und mit Speicher etwa {withBattery} %. Das sind vereinfachte Planungsannahmen, keine Messwerte.",
+    "Du sparst durch den Strom, den du selbst verbrauchst. Wie viel der Erzeugung das ist, hängt vor allem davon ab, wie groß die Anlage im Verhältnis zu deinem Verbrauch ist. Unser Rechner nutzt ein ADAC-Beispiel, berechnet mit dem Simulator der HTW Berlin: Ohne Speicher werden {noLow} bis {noHigh} % der Erzeugung in der Wohnung genutzt, mit Speicher {battLow} bis {battHigh} %. Je größer die Anlage im Verhältnis zum Verbrauch, desto kleiner der Anteil. Das sind vereinfachte Planungswerte, keine Messwerte.",
   orientHeading: "Ausrichtung und Montage",
   orientText:
     "Der Ertrag hängt von Richtung und Neigung der Module ab. Verglichen mit einem ideal geneigten Südmodul rechnet unser Rechner mit {eastWest} % für Ost oder West, {north} % für Nord und {vertical} % für fast senkrecht am Geländer oder an der Wand hängende Module. Echte Werte hängen von Standort und Verschattung ab.",
@@ -160,7 +160,7 @@ const es: Record<GuideKey, string> = {
     "Almacena el excedente durante el día y lo entrega por la noche, para aprovechar más energía solar en casa. Cuesta más, así que la amortización suele ser más larga.",
   selfHeading: "Por qué importa el autoconsumo",
   selfText:
-    "Ahorras con la electricidad que consumes tú mismo. Nuestra calculadora supone que, sin batería, se aprovecha en casa alrededor del {noBattery} % de la producción y, con batería, alrededor del {withBattery} %. Son supuestos simplificados de planificación, no mediciones.",
+    "Ahorras con la electricidad que consumes tú mismo. Qué parte de la producción es depende sobre todo del tamaño del kit en relación con tu consumo. Nuestra calculadora usa un ejemplo del ADAC calculado con el simulador de HTW Berlin: sin batería se aprovecha en casa entre el {noLow} % y el {noHigh} % de la producción; con batería, entre el {battLow} % y el {battHigh} %. Cuanto mayor es el kit en relación con tu consumo, menor es la parte. Son valores simplificados de planificación, no mediciones.",
   orientHeading: "Orientación y montaje",
   orientText:
     "La producción depende de la orientación y la inclinación de los módulos. En comparación con un módulo orientado al sur con la inclinación ideal, nuestra calculadora supone un {eastWest} % para este u oeste, un {north} % para norte y un {vertical} % para módulos casi verticales en una barandilla o pared. Los valores reales dependen de la ubicación y las sombras.",

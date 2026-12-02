@@ -8,7 +8,7 @@
     "build": "astro build --force",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "node scripts/check-site.mjs",
+    "test": "node --test src/lib/*.test.ts && node scripts/check-site.mjs",
     "test:live": "node scripts/check-site.mjs --live https://solarbalcon.com",
     "test:external": "node scripts/check-site.mjs --external"
   },
