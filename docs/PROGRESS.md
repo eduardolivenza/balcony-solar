@@ -33,6 +33,12 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 
 ## Sessions
 
+### 2026-12-02 (8): live check no longer misses new pages
+
+- After PR #7 the post-deploy live check counted 19 URLs instead of 25: it read a cached live sitemap and silently skipped the six new legal pages.
+- `--live` now checks the union of the local build's sitemap (`dist/`, i.e. what was just deployed in CI) and the live sitemap, fetches with a cache-busting query and `no-cache` headers, and retries non-200 responses (4 tries, 5 s apart) for edge propagation.
+- Verified: live check OK (25 URLs, 24 local + 24 live); a fake page added to the local sitemap fails after retries (~16 s).
+
 ### 2026-12-02 (7): legal pages published
 
 - Operator details entered by the user in `data/operator.yaml`; set `ready: true`. Legal notice and privacy policy built in de/en/es and linked from the footer.

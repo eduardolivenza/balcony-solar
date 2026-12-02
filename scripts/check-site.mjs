@@ -4,7 +4,9 @@
 //   node scripts/check-site.mjs             Internal: every built page in dist/ has title,
 //                                           description and canonical; every internal link,
 //                                           #anchor and asset resolves; every sitemap URL exists.
-//   node scripts/check-site.mjs --live URL  Live: every sitemap URL returns 200, unknown URL 404.
+//   node scripts/check-site.mjs --live URL  Live: every page in the local build's sitemap (dist/,
+//                                           if built) and the live sitemap returns 200 (no cache,
+//                                           retried), unknown URL 404.
 //   node scripts/check-site.mjs --external  External: links in dist/ and product URLs in
 //                                           data/products/*.yaml respond (403/429 and TLS
 //                                           certificate errors = warning).
@@ -110,37 +112,76 @@ async function checkInternal() {
   console.log(`Checked ${files.length} pages, ${links} internal links, ${sitemapUrls} sitemap URLs.`);
 }
 
-async function fetchStatus(url, method = "HEAD") {
+async function fetchStatus(url, method = "HEAD", extraHeaders = {}) {
   const res = await fetch(url, {
     method,
     redirect: "follow",
     signal: AbortSignal.timeout(15000),
-    headers: { "user-agent": "Mozilla/5.0 (compatible; site-link-check)" },
+    headers: { "user-agent": "Mozilla/5.0 (compatible; site-link-check)", ...extraHeaders },
   });
   return res.status;
+}
+
+const NO_CACHE = { "cache-control": "no-cache", pragma: "no-cache" };
+
+/** Adds a unique query parameter so CDN and browser caches can't serve a stale copy. */
+const fresh = (url) => `${url}${url.includes("?") ? "&" : "?"}nocache=${Date.now()}`;
+
+/** <loc> entries of a sitemap index and its sitemaps, fetched live without caches. */
+async function liveSitemapUrls(base) {
+  const get = (url) => fetch(fresh(url), { signal: AbortSignal.timeout(15000), headers: NO_CACHE });
+  const index = await get(`${base}/sitemap-index.xml`);
+  if (!index.ok) {
+    errors.push(`${base}/sitemap-index.xml returned ${index.status}`);
+    return [];
+  }
+  const urls = [];
+  for (const sm of attr(await index.text(), /<loc>([^<]+)<\/loc>/g)) {
+    const res = await get(sm);
+    if (!res.ok) errors.push(`${sm} returned ${res.status}`);
+    else urls.push(...attr(await res.text(), /<loc>([^<]+)<\/loc>/g));
+  }
+  return urls;
+}
+
+/** Page paths from the local build's sitemap (dist/), if there is one. */
+async function localSitemapPaths() {
+  const files = await walk(DIST).catch(() => []);
+  const paths = [];
+  for (const f of files.filter((f) => /sitemap-\d+\.xml$/.test(f))) {
+    paths.push(...attr(await readFile(f, "utf8"), /<loc>([^<]+)<\/loc>/g).map((loc) => new URL(loc).pathname));
+  }
+  return paths;
+}
+
+/** GET status, retried a few times so a page that is still propagating isn't a false alarm. */
+async function liveStatus(url, expected, tries = 4, delayMs = 5000) {
+  let status;
+  for (let i = 0; i < tries; i++) {
+    status = await fetchStatus(fresh(url), "GET", NO_CACHE).catch((e) => e.message);
+    if (status === expected) return status;
+    if (i < tries - 1) await new Promise((r) => setTimeout(r, delayMs));
+  }
+  return status;
 }
 
 async function checkLive(base) {
   if (!base) throw new Error("Usage: --live https://example.com");
   base = base.replace(/\/$/, "");
-  const index = await fetch(`${base}/sitemap-index.xml`, { signal: AbortSignal.timeout(15000) });
-  if (!index.ok) {
-    errors.push(`${base}/sitemap-index.xml returned ${index.status}`);
-    return;
-  }
-  const urls = [];
-  for (const sm of attr(await index.text(), /<loc>([^<]+)<\/loc>/g)) {
-    const res = await fetch(sm, { signal: AbortSignal.timeout(15000) });
-    urls.push(...attr(await res.text(), /<loc>([^<]+)<\/loc>/g));
-  }
-  urls.push(`${base}/`);
+  // The local build (in CI: the build that was just deployed) is the source of truth for
+  // which pages must exist; the live sitemap may still be cached right after a deploy.
+  const local = (await localSitemapPaths()).map((p) => base + p);
+  const live = await liveSitemapUrls(base);
+  const urls = [...new Set([...local, ...live, `${base}/`])];
   for (const url of urls) {
-    const status = await fetchStatus(url, "GET").catch((e) => e.message);
+    const status = await liveStatus(url, 200);
     if (status !== 200) errors.push(`${url} returned ${status}`);
   }
-  const missing = await fetchStatus(`${base}/this-page-does-not-exist-${Date.now()}`, "GET");
+  const missing = await liveStatus(`${base}/this-page-does-not-exist-${Date.now()}`, 404, 1);
   if (missing !== 404) errors.push(`Unknown URL returned ${missing}, expected 404`);
-  console.log(`Checked ${urls.length} live URLs on ${base}.`);
+  console.log(
+    `Checked ${urls.length} live URLs on ${base} (${local.length} from the local build, ${live.length} from the live sitemap).`,
+  );
 }
 
 async function checkExternal() {
