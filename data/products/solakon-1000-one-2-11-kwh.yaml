@@ -1,0 +1,32 @@
+# Source: https://www.amazon.de/dp/B0HFGVN4TN (Amazon listing, part no. OB-MSX1-3M, checked 2026-12-02)
+# Seller and shipper: Solakon GmbH. Germany: "Gewöhnlich versandfertig in 4 bis 5 Tagen" (pallet delivery);
+# Austria: "Derzeit nicht verfügbar" (2026-12-02).
+# Components per listing: 2 × 500 W bifacial modules, 4 × 3.0 m DC extension cables, 3 m cable to the
+# socket, Solakon ONE storage with 2.11 kWh and integrated 800 W hybrid inverter. No mounting hardware listed.
+name: Solakon 1000 W mit Speicher Solakon ONE 2,11 kWh
+modulesWp: 1000
+inverterW: 800
+batteryKwh: 2.11
+mounting: []
+offers:
+  DE: { shop: amazon, url: "https://www.amazon.de/dp/B0HFGVN4TN", merchant: amazon-de }
+pros:
+  en:
+    - "2.11 kWh battery with integrated 800 W hybrid inverter"
+    - "Two 500 Wp bifacial N-type modules"
+  de:
+    - "Speicher mit 2,11 kWh und integriertem 800-W-Hybrid-Wechselrichter"
+    - "Zwei bifaziale N-Typ-Module mit je 500 Wp"
+  es:
+    - "Batería de 2,11 kWh con inversor híbrido de 800 W integrado"
+    - "Dos módulos bifaciales tipo N de 500 Wp"
+cons:
+  en:
+    - "No mounting hardware included"
+    - "Delivered on a pallet (157 kg in total)"
+  de:
+    - "Keine Halterung enthalten"
+    - "Lieferung auf Palette (157 kg gesamt)"
+  es:
+    - "No incluye soportes de montaje"
+    - "Entrega en palé (157 kg en total)"

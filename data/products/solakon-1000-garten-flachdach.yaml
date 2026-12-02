@@ -1,0 +1,32 @@
+# Source: https://www.amazon.de/dp/B0HD88GNB5 (Amazon listing, part no. OB-GH-3M, checked 2026-12-02)
+# Seller and shipper: Solakon GmbH. In stock for Germany; "Derzeit nicht verfügbar" for Austria (2026-12-02).
+# Components per listing: 2 × 500 W bifacial modules, 800 W inverter, 2 × 2.0 m extension cables,
+# 3 m cable to the socket, inverter bracket, 2 × garden/flat-roof stands (fixed 20°, weighed down
+# with weights or stones, not included). Inverter model not named in the listing.
+name: Solakon 1000 W, 2 × 500 W bifazial + Garten-/Flachdachhalterung
+modulesWp: 1000
+inverterW: 800
+batteryKwh: 0
+mounting: [ground, flat-roof]
+offers:
+  DE: { shop: amazon, url: "https://www.amazon.de/dp/B0HD88GNB5", merchant: amazon-de }
+pros:
+  en:
+    - "Garden/flat-roof stands included (20° tilt)"
+    - "Two 500 Wp bifacial N-type modules"
+  de:
+    - "Garten-/Flachdachaufständerung enthalten (20° Neigung)"
+    - "Zwei bifaziale N-Typ-Module mit je 500 Wp"
+  es:
+    - "Incluye soportes para jardín/cubierta plana (20° de inclinación)"
+    - "Dos módulos bifaciales tipo N de 500 Wp"
+cons:
+  en:
+    - "Ballast weights not included"
+    - "Inverter model not named in the listing"
+  de:
+    - "Beschwerungsgewichte nicht enthalten"
+    - "Wechselrichter-Modell im Angebot nicht genannt"
+  es:
+    - "No incluye lastre"
+    - "El anuncio no indica el modelo del inversor"

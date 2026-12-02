@@ -1,0 +1,34 @@
+# Source: https://www.amazon.de/dp/B0DGPYXHR5 (Amazon listing "pro.tec Balkonkraftwerk Brusson mit Halterung", checked 2026-12-02)
+# Seller and shipper: Premium xl (third-party seller). "Gewöhnlich versandfertig in 3 bis 4 Tagen" for
+# Germany and for Austria (2026-12-02).
+# Lieferumfang per listing: 2 × 400 W modules, 1 × 800 W inverter (rated output 800 W, two inputs, IP65),
+# 10 m cable, 4 long + 4 short adjustable supports, 4 railing hooks, clamps. Mounting kit for standing,
+# hanging and wall mounting, tilt 30–45°. Inverter model not named in the listing.
+name: pro.tec Brusson 800 W, 2 × 400 W mit Halterung
+modulesWp: 800
+inverterW: 800
+batteryKwh: 0
+mounting: [railing, wall, ground]
+offers:
+  DE: { shop: amazon, url: "https://www.amazon.de/dp/B0DGPYXHR5", merchant: amazon-de }
+  AT: { shop: amazon, url: "https://www.amazon.de/dp/B0DGPYXHR5", merchant: amazon-de }
+pros:
+  en:
+    - "Mounting kit for railing, wall or standing, tilt 30–45°"
+    - "10 m cable to the socket"
+  de:
+    - "Montageset für Geländer, Wand oder Aufständerung, Neigung 30–45°"
+    - "10 m Kabel zur Steckdose"
+  es:
+    - "Kit de montaje para barandilla, pared o suelo, inclinación de 30 a 45°"
+    - "10 m de cable hasta el enchufe"
+cons:
+  en:
+    - "Sold by a third-party seller on Amazon"
+    - "Inverter model not named in the listing"
+  de:
+    - "Verkauf durch Drittanbieter auf Amazon"
+    - "Wechselrichter-Modell im Angebot nicht genannt"
+  es:
+    - "Vendido por un vendedor externo en Amazon"
+    - "El anuncio no indica el modelo del inversor"
