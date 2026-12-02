@@ -6,7 +6,7 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 
 | Area | State |
 |---|---|
-| Site skeleton (quiz, estimate, disclosure) | ✅ Done |
+| Site skeleton (quiz, estimate, disclosure) | ✅ Done; visual redesign live (warm palette, hero, picture-tile quiz, richer result cards) |
 | Languages (de, en, es) and countries (DE, AT, CH, ES) | ✅ Done (Spanish texts and Amazon.es wording need a native/terms check) |
 | Amazon-compliant price display | ✅ Amazon offers show no price; mandatory notice in footer and disclosure |
 | Real product data | 🟡 22 real kits (DE 8 incl. 5 on amazon.de, ES 10 incl. 5 on amazon.es, CH 4, AT 1 via amazon.de) |
@@ -33,11 +33,25 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 
 ## Sessions
 
+### 2026-12-02 (15): visual redesign of the quiz page
+
+- Warm cream/amber palette with matching dark mode and a sun logo (`Base.astro`); all pages use the same tokens.
+- Hero with inline SVG illustration (`src/components/HeroIllustration.astro`), three key points and a "Start the quiz" button.
+- Quiz with picture tiles (country, compass for direction, mounting icons), sliders with live values (budget in the chosen country's currency) and a battery switch.
+- Result cards: "Best payback" badge (only if the first kit has a known payback), "With battery" badge, spec chips, a labelled "Mounting options" row (mounting includes accessories sold separately), stat tiles, payback bar on a 10-year scale, pros ✓ / cons – lists. Amazon cards still show no price, rating or image.
+- Icons inline in `src/lib/icons.ts`; no external fonts, scripts or images (privacy page unchanged).
+- Verified: check, build, tests; screenshots DE desktop light, ES phone dark, how-it-works page; live after merge (PR #15). Not checked: Safari/Firefox rendering of sliders and switch.
+
+### 2026-12-02 (14): Schuko-limit con
+
+- Con "Over 960 Wp: in Germany the product norm requires a special feed-in plug instead of a Schuko plug" (en/de/es) added to the six DE kits above 960 Wp (four Solakon, Kleines Kraftwerk Duo ABC and Quattro XL). It's hand-written per kit: new DE kits above 960 Wp need it too.
+
 ### 2026-12-02 (13): weekly AI product recheck
 
 - New skill `recheck-products`: for every offer, read the listing in the built-in browser (Amazon delivery address set per country), check stock, specs, specialist price and source links; edit YAML only on evidence from that run; never record Amazon prices; open a PR with a per-offer report, never merge. Decision in `docs/DECISIONS.md`.
 - New `scripts/list-offers.mjs` (`pnpm recheck:list`, `--json`): checklist of all products, offers, price ages and source URLs from the YAML comments. Added `yaml` as a dev dependency.
-- Weekly scheduled task in the Claude desktop app runs the skill (see the final report of this session for its schedule).
+- Weekly scheduled task "Balcony Solar: weekly product recheck" in the Claude desktop app (Mondays 09:00 local, saved in Auto mode) runs the skill. Runs only while the app is open; a missed run starts at the next launch. First full run not done yet.
+- Amazon redirects visitors from Spain on amazon.de links to an amazon.es search (`linkCode=gt3`, original link in `ar_su`); the skill sets the delivery country first and marks such offers "not checked: redirected". Visitors in DE/AT are not affected. Whether amazon.es credits the DE tag after this redirect is unknown.
 
 ### 2026-12-02 (12): amazon.de kits
 
