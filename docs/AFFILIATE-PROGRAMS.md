@@ -61,7 +61,7 @@ Sources: https://blog.freshstore.com/amazon-creators-api-pa-api-retirement/ , ht
 - Store ID **`solarbalcon01-21`** (`solarbalcon-21` is the amazon.es one). Network `amazon-de` and merchant `amazon-de` in `data/affiliate-*.yaml`; offers on amazon.de use `merchant: amazon-de`.
 - Mandatory notice (agreement, "Partner-Status", re-read 2026-12-02): „Als Amazon-Partner verdiene ich an qualifizierten Verkäufen" — matches `footer.amazon` (de).
 
-### Austria and Switzerland
+### Austria and Switzerland (CH dropped 2026-12-02)
 
 The agreement doesn't mention visitor countries. Austrians shop on amazon.de, so this should be fine. Swiss visitors: many kits on amazon.de may not ship to CH, and CH has its own inverter limit. **Unverified.** Plan specialist Swiss shops for CH.
 

@@ -7,7 +7,7 @@ import { locales } from "../i18n/locales";
  * Must match the top-level keys in data/countries.yaml (checked in src/lib/data.ts).
  * This order is the order of the quiz's country list.
  */
-export const countryCodes = ["DE", "AT", "CH", "ES"] as const;
+export const countryCodes = ["DE", "AT", "ES"] as const;
 export type CountryCode = (typeof countryCodes)[number];
 
 export const countrySchema = z.strictObject({

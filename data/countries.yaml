@@ -37,16 +37,6 @@ AT:
     de: Mindestens zwei Wochen vor Inbetriebnahme beim Netzbetreiber melden (meist über dessen Online-Portal). Eine Genehmigung ist nicht nötig.
     es: Notifícalo a tu distribuidora al menos dos semanas antes de la puesta en marcha (normalmente en su portal online). No hace falta permiso.
 
-CH:
-  currency: CHF
-  maxInverterW: 600 # Swissolar and EnergieSchweiz (undated pages)
-  defaultPricePerKwh: 0.277 # ElCom median H4 2026 (2027: 0.265, admin.ch 8.9.2026)
-  yieldPerKwp: 1150 # PVGIS: Zurich 1151, Lugano 1327
-  notes:
-    en: Inform your grid operator in writing before commissioning. A type B residual-current device and landlord consent are required.
-    de: Den Netzbetreiber vor der Inbetriebnahme schriftlich informieren. Ein FI-Schutzschalter Typ B und die Zustimmung der Vermietung sind nötig.
-    es: Informa por escrito a tu distribuidora antes de la puesta en marcha. Se necesita un diferencial tipo B y el consentimiento del arrendador.
-
 ES:
   currency: EUR
   # Spain has no dedicated plug-in regime. 800 VA is the threshold up to which a kit

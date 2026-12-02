@@ -7,9 +7,9 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 | Area | State |
 |---|---|
 | Site skeleton (quiz, estimate, disclosure) | ✅ Done; visual redesign live (warm palette, hero, picture-tile quiz, richer result cards) |
-| Languages (de, en, es) and countries (DE, AT, CH, ES) | ✅ Done (Spanish texts and Amazon.es wording need a native/terms check) |
+| Languages (de, en, es) and countries (DE, AT, ES; CH dropped 2026-12-02) | ✅ Done (Spanish texts and Amazon.es wording need a native/terms check) |
 | Amazon-compliant price display | ✅ Amazon offers show no price; mandatory notice in footer and disclosure |
-| Real product data | 🟡 28 real kits (DE 13 incl. 10 on amazon.de, ES 10 incl. 5 on amazon.es, CH 4, AT 7: 6 via amazon.de + Solakon shop) |
+| Real product data | 🟡 24 real kits (DE 13 incl. 10 on amazon.de, ES 10 incl. 5 on amazon.es, AT 7: 6 via amazon.de + Solakon shop) |
 | Country rules verified | ✅ Verified 2026-12-01 (`docs/RESEARCH.md`), open questions for AT and ES |
 | Affiliate programs | 🟡 **Amazon.es** (`solarbalcon-21`, 5 kits) and **amazon.de** (`solarbalcon01-21`, 10 kits, DE + AT) joined; Awin/ADCELL not applied |
 | Legal notice and privacy policy | ✅ Live at `/[lang]/legal-notice/` and `/[lang]/privacy/` (texts not yet reviewed by a professional) |
@@ -24,7 +24,7 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 
 1. AT gap: a kit with battery **and** railing mount (quiz returns nothing for that combination); Anker, Zendure, Yuma deliver to AT. Ask Solakon about an affiliate program (solakon.de offer has no tracked link). Re-check unavailable amazon.es kits (EcoFlow 2-panel, Anker, Zendure). Check Associates Central for any first-sales deadline (the "3 sales in 180 days" rule is not in the written terms). Optional: Bing Webmaster Tools import from Search Console.
 1a. Have the legal texts reviewed; ask a gestor about registering the activity in Spain. Then apply to Awin and ADCELL (`docs/APPLICATION-KIT.md`).
-2. Apply to ADCELL and Awin now that there are two guides; optionally one more guide first. Amazon only once there is traffic (180-day sales rule; see `docs/AFFILIATE-PROGRAMS.md`). Research Spanish specialist shops.
+2. Apply to ADCELL and Awin now that there are two guides; optionally one more guide first. Amazon only once there is traffic (180-day sales rule; see `docs/AFFILIATE-PROGRAMS.md`). Research Spanish specialist shops. (CH dropped; a Swiss shop with an affiliate program could bring it back later.)
 3. Fill product gaps for brands **with** affiliate programs (Anker, Zendure, EcoFlow, Yuma, Solakon) and add Austria; re-check Kleines Kraftwerk prices after 2026-12-07 (`docs/RESEARCH.md`).
 4. Resolve open country questions (AT exactly-800-W, ES registration) and verify the Amazon.es disclosure wording.
 5. Add a `www.solarbalcon.com` → `solarbalcon.com` redirect (Cloudflare redirect rule).
@@ -32,6 +32,11 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 7. Later: email list for price-drop alerts; installer lead generation (€50–150/lead, unverified).
 
 ## Sessions
+
+### 2026-12-02 (17): Switzerland dropped
+
+- Focus on DE, AT and ES (decision in `docs/DECISIONS.md`): Amazon, the only earning channel, doesn't serve Switzerland well (shipping, import VAT, 600 W limit, unconfirmed commission), and the Swiss shops had no affiliate program.
+- Removed `CH` from `countryCodes`, its block in `data/countries.yaml` and the four CH-only kits (tip-top24 ×2, voltaikshop ×2). Guide intro text no longer mentions Switzerland. Research kept in `docs/RESEARCH.md`.
 
 ### 2026-12-02 (16): more Austrian kits
 

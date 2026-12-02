@@ -33,7 +33,7 @@ affiliate tags.
 | `src/i18n/locales.ts` | Supported languages (`de`, `en`, `es`), default language, number-format tag and default quiz country per language |
 | `src/i18n/ui.ts` | All UI text. `en` is the reference; other languages must define every key (enforced by the type) |
 | `src/i18n/utils.ts` | `useTranslations()`, money, number and date formatting, translated country names (`Intl`) |
-| `data/countries.yaml` | **Data, not code.** Per-country rules (DE, AT, CH, ES): currency, inverter/module limits, electricity price, yield per kWp, translated notes. Sources as YAML comments + `docs/RESEARCH.md` |
+| `data/countries.yaml` | **Data, not code.** Per-country rules (DE, AT, ES): currency, inverter/module limits, electricity price, yield per kWp, translated notes. Sources as YAML comments + `docs/RESEARCH.md` |
 | `src/lib/country.ts` | Country codes list (order = quiz order) and schema for `countries.yaml` |
 | `src/lib/data.ts` | `getCountries()` / `getProducts()` for page frontmatter; fails the build if YAML and `countryCodes` differ |
 | `data/products/*.yaml` | **Data, not code.** One YAML file per product (file name = product id). Currently **placeholders**. One `offer` per country: `amazon` (no price!) or `specialist` (price + check date) |
