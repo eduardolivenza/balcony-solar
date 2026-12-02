@@ -1,0 +1,300 @@
+---
+// Guide: is a battery worth it for balcony solar? Text and sources: src/i18n/guides/battery.ts.
+// The kit table is generated from data/products/*.yaml (kits with batteryKwh > 0).
+import { getRelativeLocaleUrl } from "astro:i18n";
+import Base from "../../../layouts/Base.astro";
+import { locales, type Locale } from "../../../i18n/locales";
+import { countryName, fill, formatDate, formatMoney, formatNumber } from "../../../i18n/utils";
+import { adacScenarios, battery, MAX_KWH_PER_KWP, sectionIds } from "../../../i18n/guides/battery";
+import { getCountries, getProducts } from "../../../lib/data";
+import { countryCodes } from "../../../lib/country";
+import { SELF_CONSUMPTION_NO_BATTERY, SELF_CONSUMPTION_WITH_BATTERY } from "../../../lib/estimate";
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const g = battery[locale];
+const countries = await getCountries();
+
+// Date the sources were last read. Update together with the text.
+const UPDATED = "2026-12-02";
+
+const n = (v: number, digits = 0) => formatNumber(locale, v, digits);
+const vars = {
+  maxPerKwp: n(MAX_KWH_PER_KWP, 1),
+  noBattery: Math.round(SELF_CONSUMPTION_NO_BATTERY * 100),
+  withBattery: Math.round(SELF_CONSUMPTION_WITH_BATTERY * 100),
+};
+const f = (text: string) => fill(text, vars);
+
+// One row per kit and country it is offered in.
+const kits = (await getProducts())
+  .filter((p) => p.batteryKwh > 0)
+  .flatMap((p) =>
+    countryCodes.flatMap((code) => {
+      const offer = p.offers[code];
+      if (!offer) return [];
+      const ratio = p.batteryKwh / (p.modulesWp / 1000);
+      // Amazon offers never show a price (Amazon policy).
+      const specialist = offer.shop === "specialist";
+      const price = specialist ? formatMoney(locale, offer.price, countries[code].currency) : "–";
+      const checked = specialist ? formatDate(locale, offer.priceCheckedAt) : "";
+      return [{ p, code, ratio, overRule: ratio > MAX_KWH_PER_KWP, price, checked }];
+    }),
+  )
+  .sort((a, b) => a.ratio - b.ratio);
+
+type Row = { label: string; key: "useRate" | "selfSupply" | "savings" | "payback" };
+const rows: Row[] = [
+  { label: g.table.useRate, key: "useRate" },
+  { label: g.table.selfSupply, key: "selfSupply" },
+  { label: g.table.savings, key: "savings" },
+  { label: g.table.payback, key: "payback" },
+];
+const cell = (key: Row["key"], v: number) =>
+  key === "savings"
+    ? formatMoney(locale, v, "EUR")
+    : key === "payback"
+      ? fill(g.table.years, { n: v })
+      : `${n(v)} %`;
+
+const sources = [
+  {
+    href: "https://www.verbraucherzentrale-niedersachsen.de/wissen/energie/erneuerbare-energien/batteriespeicher-fuer-balkonkraftwerke-lohnt-sich-das-123659",
+    label: g.sources.vz,
+  },
+  { href: "https://www.adac.de/rund-ums-haus/energie/versorgung/balkonkraftwerk-speicher/", label: g.sources.adac },
+  { href: "https://solar.htw-berlin.de/rechner/stecker-solar-simulator/", label: g.sources.htw },
+  {
+    href: "https://www.verbraucherzentrale.de/wissen/energie/erneuerbare-energien/gesetze-und-normen-fuer-steckersolar-was-gilt-was-gilt-noch-nicht-90740",
+    label: g.sources.vzb,
+  },
+];
+---
+
+<Base locale={locale} path="guides/battery" title={g.title} description={g.description}>
+  <article>
+    <h1>{g.h1}</h1>
+    <p class="lead">{f(g.lead)}</p>
+    <p class="note">{g.disclaimer}</p>
+
+    {
+      sectionIds.map((id) => (
+        <section id={id}>
+          <h2>{f(g.sections[id].h)}</h2>
+          {g.sections[id].p.map((p) => (
+            <p>{f(p)}</p>
+          ))}
+          {g.sections[id].list && (
+            <ul>
+              {g.sections[id].list!.map((item) => (
+                <li>{f(item)}</li>
+              ))}
+            </ul>
+          )}
+          {id === "effect" && (
+            <div class="table-wrap">
+              <table>
+                <caption>{g.table.caption}</caption>
+                {adacScenarios.map((s) => (
+                  <tbody>
+                    <tr>
+                      <th scope="col">{fill(g.table.household, { kwh: n(s.consumptionKwh) })}</th>
+                      <th scope="col" class="num">{g.table.without}</th>
+                      <th scope="col" class="num">{g.table.with}</th>
+                    </tr>
+                    {rows.map((r) => (
+                      <tr>
+                        <td>{r.label}</td>
+                        <td class="num">{cell(r.key, s.without[r.key])}</td>
+                        <td class="num">{cell(r.key, s.with[r.key])}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                ))}
+              </table>
+            </div>
+          )}
+          {id === "register" && (
+            <p>
+              <a href={getRelativeLocaleUrl(locale, "guides/germany-rules") + "#battery"}>{g.rulesLink} →</a>
+            </p>
+          )}
+        </section>
+      ))
+    }
+
+    <section id="kits">
+      <h2>{g.kits.h}</h2>
+      <p>{f(g.kits.intro)}</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>{g.kits.kit}</th>
+              <th class="num">{g.kits.modules} / {g.kits.battery}</th>
+              <th class="num">{g.kits.ratio}</th>
+              <th class="num">{g.kits.price}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              kits.map((k) => (
+                <tr>
+                  <td>
+                    {k.p.name}
+                    <br />
+                    <span class="sub">{countryName(locale, k.code)}</span>
+                  </td>
+                  <td class="num">
+                    {n(k.p.modulesWp)}&nbsp;Wp
+                    <br />
+                    {n(k.p.batteryKwh, 2)}&nbsp;kWh
+                  </td>
+                  <td class="num">
+                    {k.overRule ? (
+                      <span class="over" title={g.kits.overRule}>
+                        {n(k.ratio, 1)}&nbsp;⚠
+                      </span>
+                    ) : (
+                      n(k.ratio, 1)
+                    )}
+                  </td>
+                  <td class="num">
+                    {k.price}
+                    {k.checked && (
+                      <>
+                        <br />
+                        <span class="sub">{k.checked}</span>
+                      </>
+                    )}
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">⚠ {g.kits.overRule}. {g.kits.priceNote}</p>
+    </section>
+
+    <section id="calculator">
+      <h2>{g.calculator.h}</h2>
+      <p>{f(g.calculator.text)}</p>
+    </section>
+
+    <p class="cta-wrap">
+      <a class="cta" href={getRelativeLocaleUrl(locale)}>{g.cta}</a>
+    </p>
+
+    <h2>{g.sourcesHeading}</h2>
+    <ul class="sources">
+      {
+        sources.map((s) => (
+          <li>
+            <a href={s.href} rel="noopener" target="_blank">
+              {s.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="muted">{fill(g.updated, { date: formatDate(locale, UPDATED) })}</p>
+  </article>
+</Base>
+
+<style>
+  h1,
+  h2 {
+    hyphens: auto;
+  }
+  .lead {
+    font-size: 1.1rem;
+  }
+  .note {
+    color: var(--muted);
+    font-size: 0.9rem;
+    border-left: 3px solid var(--accent);
+    padding-left: 10px;
+  }
+  .muted {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+  caption {
+    caption-side: bottom;
+    text-align: left;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding-top: 6px;
+  }
+  th,
+  td {
+    text-align: left;
+    vertical-align: top;
+    padding: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    color: var(--muted);
+    font-weight: 600;
+  }
+  tbody + tbody th {
+    padding-top: 20px;
+  }
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .over {
+    color: #b45309;
+    font-weight: 600;
+  }
+  @media (prefers-color-scheme: dark) {
+    .over {
+      color: #fbbf24;
+    }
+  }
+  @media (max-width: 480px) {
+    table {
+      font-size: 0.82rem;
+    }
+    th,
+    td {
+      padding: 6px 4px;
+    }
+  }
+  .sources {
+    padding-left: 1.2rem;
+    font-size: 0.92rem;
+  }
+  .sources a {
+    overflow-wrap: anywhere;
+  }
+  .cta-wrap {
+    margin: 32px 0;
+  }
+  .cta {
+    font-weight: 700;
+    background: var(--accent);
+    color: #1d1d1b;
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-decoration: none;
+    display: inline-block;
+  }
+</style>

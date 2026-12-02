@@ -42,6 +42,7 @@ interface GuideText {
   yieldHeading: string;
   yieldText: string;
   howItWorksLink: string;
+  batteryLink: string;
   cta: string;
   sourcesHeading: string;
   sources: { vz: string; mastr: string; bdew: string; pvgis: string };
@@ -133,6 +134,7 @@ const en: GuideText = {
   yieldText:
     "Our calculator uses an average electricity price of {price} per kWh and a yield of about {yield} kWh per kWp of modules per year for Germany (ideal south orientation). How much you actually save depends on direction, shade and how much of the power you use yourself.",
   howItWorksLink: "How a balcony solar kit works",
+  batteryLink: "Is a battery worth it?",
   cta: "Find the right kit for your balcony",
   sourcesHeading: "Sources",
   sources: {
@@ -229,6 +231,7 @@ const de: GuideText = {
   yieldText:
     "Unser Rechner nutzt für Deutschland einen durchschnittlichen Strompreis von {price} pro kWh und einen Ertrag von etwa {yield} kWh pro kWp Modulleistung im Jahr (ideale Südausrichtung). Wie viel du wirklich sparst, hängt von Ausrichtung, Verschattung und deinem Eigenverbrauch ab.",
   howItWorksLink: "So funktioniert ein Balkonkraftwerk",
+  batteryLink: "Lohnt sich ein Speicher?",
   cta: "Finde das passende Balkonkraftwerk",
   sourcesHeading: "Quellen",
   sources: {
@@ -325,6 +328,7 @@ const es: GuideText = {
   yieldText:
     "Para Alemania, nuestra calculadora usa un precio medio de la electricidad de {price} por kWh y una producción de unos {yield} kWh por kWp de módulos al año (orientación sur ideal). Lo que ahorres de verdad depende de la orientación, las sombras y cuánta energía consumas tú mismo.",
   howItWorksLink: "Cómo funciona un kit solar de balcón",
+  batteryLink: "¿Merece la pena una batería?",
   cta: "Encuentra el kit adecuado para tu balcón",
   sourcesHeading: "Fuentes",
   sources: {
@@ -337,7 +341,3 @@ const es: GuideText = {
 };
 
 export const germanyRules: Record<Locale, GuideText> = { en, de, es };
-
-export function fill(text: string, vars: Record<string, string | number>) {
-  return text.replace(/\{(\w+)\}/g, (_, name: string) => String(vars[name] ?? `{${name}}`));
-}

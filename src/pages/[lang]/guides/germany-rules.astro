@@ -4,8 +4,8 @@
 import { getRelativeLocaleUrl } from "astro:i18n";
 import Base from "../../../layouts/Base.astro";
 import { locales, type Locale } from "../../../i18n/locales";
-import { formatDate, formatMoney, formatNumber } from "../../../i18n/utils";
-import { fill, germanyRules, sectionIds, SCHUKO_MAX_WP } from "../../../i18n/guides/germany-rules";
+import { fill, formatDate, formatMoney, formatNumber } from "../../../i18n/utils";
+import { germanyRules, sectionIds, SCHUKO_MAX_WP } from "../../../i18n/guides/germany-rules";
 import { getCountries } from "../../../lib/data";
 
 export function getStaticPaths() {
@@ -55,6 +55,11 @@ const sources = [
           {g.sections[id].p.map((p) => (
             <p>{f(p)}</p>
           ))}
+          {id === "battery" && (
+            <p>
+              <a href={getRelativeLocaleUrl(locale, "guides/battery")}>{g.batteryLink} →</a>
+            </p>
+          )}
         </section>
       ))
     }
