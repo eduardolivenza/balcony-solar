@@ -1,0 +1,134 @@
+---
+// Guide: balcony solar rules in Germany. Text and sources: src/i18n/guides/germany-rules.ts.
+// Limits, price and yield come from data/countries.yaml so the page stays in sync with the quiz.
+import { getRelativeLocaleUrl } from "astro:i18n";
+import Base from "../../../layouts/Base.astro";
+import { locales, type Locale } from "../../../i18n/locales";
+import { formatDate, formatMoney, formatNumber } from "../../../i18n/utils";
+import { fill, germanyRules, sectionIds, SCHUKO_MAX_WP } from "../../../i18n/guides/germany-rules";
+import { getCountries } from "../../../lib/data";
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const g = germanyRules[locale];
+const de = (await getCountries()).DE;
+
+// Date the sources were last read. Update together with the text.
+const UPDATED = "2026-12-02";
+
+const vars = {
+  inverter: formatNumber(locale, de.maxInverterW),
+  modules: formatNumber(locale, de.maxModulesWp ?? 0),
+  schuko: formatNumber(locale, SCHUKO_MAX_WP),
+  price: formatMoney(locale, de.defaultPricePerKwh, de.currency, 2),
+  yield: formatNumber(locale, de.yieldPerKwp),
+};
+const f = (text: string) => fill(text, vars);
+
+const sources = [
+  {
+    href: "https://www.verbraucherzentrale.de/wissen/energie/erneuerbare-energien/gesetze-und-normen-fuer-steckersolar-was-gilt-was-gilt-noch-nicht-90740",
+    label: g.sources.vz,
+  },
+  {
+    href: "https://www.marktstammdatenregister.de/MaStRHilfe/subpages/registrierungVerpflichtendFristen.html",
+    label: g.sources.mastr,
+  },
+  { href: "https://www.bdew.de/service/daten-und-grafiken/bdew-strompreisanalyse/", label: g.sources.bdew },
+  { href: "https://re.jrc.ec.europa.eu/pvg_tools/en/", label: g.sources.pvgis },
+];
+---
+
+<Base locale={locale} path="guides/germany-rules" title={g.title} description={g.description}>
+  <article>
+    <h1>{g.h1}</h1>
+    <p class="lead">{f(g.lead)}</p>
+    <p class="note">{g.disclaimer}</p>
+
+    {
+      sectionIds.map((id) => (
+        <section id={id}>
+          <h2>{f(g.sections[id].h)}</h2>
+          {g.sections[id].p.map((p) => (
+            <p>{f(p)}</p>
+          ))}
+        </section>
+      ))
+    }
+
+    <h2>{g.checklistHeading}</h2>
+    <ol class="checklist">
+      {g.checklist.map((item) => <li>{f(item)}</li>)}
+    </ol>
+
+    <h2>{g.yieldHeading}</h2>
+    <p>{f(g.yieldText)}</p>
+    <p><a href={getRelativeLocaleUrl(locale, "how-it-works")}>{g.howItWorksLink} →</a></p>
+
+    <p class="cta-wrap">
+      <a class="cta" href={getRelativeLocaleUrl(locale)}>{g.cta}</a>
+    </p>
+
+    <h2>{g.sourcesHeading}</h2>
+    <ul class="sources">
+      {
+        sources.map((s) => (
+          <li>
+            <a href={s.href} rel="noopener" target="_blank">
+              {s.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="muted">{fill(g.updated, { date: formatDate(locale, UPDATED) })}</p>
+  </article>
+</Base>
+
+<style>
+  h1,
+  h2 {
+    hyphens: auto;
+  }
+  .lead {
+    font-size: 1.1rem;
+  }
+  .note {
+    color: var(--muted);
+    font-size: 0.9rem;
+    border-left: 3px solid var(--accent);
+    padding-left: 10px;
+  }
+  .muted {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .checklist {
+    padding-left: 1.4rem;
+  }
+  .checklist li {
+    margin-bottom: 6px;
+  }
+  .sources {
+    padding-left: 1.2rem;
+    font-size: 0.92rem;
+  }
+  .sources a {
+    overflow-wrap: anywhere;
+  }
+  .cta-wrap {
+    margin: 32px 0;
+  }
+  .cta {
+    font-weight: 700;
+    background: var(--accent);
+    color: #1d1d1b;
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-decoration: none;
+    display: inline-block;
+  }
+</style>

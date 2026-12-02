@@ -1,6 +1,6 @@
 ---
 import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from "astro:i18n";
-import { locales, type Locale } from "../i18n/locales";
+import { defaultLocale, locales, type Locale } from "../i18n/locales";
 import { useTranslations } from "../i18n/utils";
 
 interface Props {
@@ -22,7 +22,10 @@ const languageNames: Record<Locale, string> = { de: "Deutsch", en: "English", es
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={getAbsoluteLocaleUrl(locale, path)} />
     {locales.map((l) => <link rel="alternate" hreflang={l} href={getAbsoluteLocaleUrl(l, path)} />)}
+    <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl(defaultLocale, path)} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
   </head>
   <body>
     <header>

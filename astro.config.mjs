@@ -1,9 +1,12 @@
 import { defineConfig } from "astro/config";
+import sitemap from "@astrojs/sitemap";
+
+const site = process.env.SITE_URL || "https://solarbalcon.com";
 
 export default defineConfig({
-  // Public URL, used for hreflang/canonical links. SITE_URL (env) overrides it,
-  // e.g. for a preview deployment.
-  site: process.env.SITE_URL || "https://solarbalcon.com",
+  // Public URL, used for hreflang/canonical links and the sitemap. SITE_URL (env)
+  // overrides it, e.g. for a preview deployment.
+  site,
   i18n: {
     // Keep in sync with src/i18n/locales.ts
     locales: ["de", "en", "es"],
@@ -14,4 +17,15 @@ export default defineConfig({
       redirectToDefaultLocale: false,
     },
   },
+  integrations: [
+    sitemap({
+      // "/" only redirects (noindex) and 404 is not a real page.
+      filter: (page) => page !== `${site}/` && !page.includes("/404"),
+      // Adds hreflang alternates for each page to the sitemap.
+      i18n: {
+        defaultLocale: "de",
+        locales: { de: "de", en: "en", es: "es" },
+      },
+    }),
+  ],
 });
