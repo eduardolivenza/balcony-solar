@@ -9,9 +9,9 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 | Site skeleton (quiz, estimate, disclosure) | ✅ Done |
 | Languages (de, en, es) and countries (DE, AT, CH, ES) | ✅ Done (Spanish texts and Amazon.es wording need a native/terms check) |
 | Amazon-compliant price display | ✅ Amazon offers show no price; mandatory notice in footer and disclosure |
-| Real product data | 🟡 12 real kits (DE 3, ES 5, CH 4); **AT none**; most shops without affiliate program |
+| Real product data | 🟡 17 real kits (DE 3, ES 10 incl. 5 on amazon.es, CH 4); **AT none** |
 | Country rules verified | ✅ Verified 2026-12-01 (`docs/RESEARCH.md`), open questions for AT and ES |
-| Affiliate programs | 🟡 **Amazon.es** (`solarbalcon-21`) and **amazon.de** (`solarbalcon01-21`) joined, no Amazon products yet; Awin/ADCELL not applied |
+| Affiliate programs | 🟡 **Amazon.es** (`solarbalcon-21`, 5 kits) and **amazon.de** (`solarbalcon01-21`, no kits yet) joined; Awin/ADCELL not applied |
 | Legal notice and privacy policy | ✅ Live at `/[lang]/legal-notice/` and `/[lang]/privacy/` (texts not yet reviewed by a professional) |
 | SEO guide pages | 🟡 3: German rules (`guides/germany-rules`), Spain rules (`guides/spain-rules`), battery (`guides/battery`) |
 | SEO basics | ✅ Sitemap, `robots.txt`, canonical + `x-default`; sitemap submitted in Google Search Console (Domain property, 2026-12-02) |
@@ -22,7 +22,7 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 
 ## Next steps (ordered)
 
-1. Add kits sold on amazon.es (researched 2026-12-02) and amazon.de so the tags earn. Check Associates Central for any first-sales deadline (the "3 sales in 180 days" rule is not in the written terms). Optional: Bing Webmaster Tools import from Search Console.
+1. Add kits sold on amazon.de (DE/AT) so that tag earns too; re-check unavailable amazon.es kits (EcoFlow 2-panel, Anker, Zendure). Check Associates Central for any first-sales deadline (the "3 sales in 180 days" rule is not in the written terms). Optional: Bing Webmaster Tools import from Search Console.
 1a. Have the legal texts reviewed; ask a gestor about registering the activity in Spain. Then apply to Awin and ADCELL (`docs/APPLICATION-KIT.md`).
 2. Apply to ADCELL and Awin now that there are two guides; optionally one more guide first. Amazon only once there is traffic (180-day sales rule; see `docs/AFFILIATE-PROGRAMS.md`). Research Spanish specialist shops.
 3. Fill product gaps for brands **with** affiliate programs (Anker, Zendure, EcoFlow, Yuma, Solakon) and add Austria; re-check Kleines Kraftwerk prices after 2026-12-07 (`docs/RESEARCH.md`).
@@ -32,6 +32,13 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 7. Later: email list for price-drop alerts; installer lead generation (€50–150/lead, unverified).
 
 ## Sessions
+
+### 2026-12-02 (11): amazon.es kits
+
+- Added 5 kits sold on amazon.es with `merchant: amazon-es`: ESUNRA 2 × 430 W (no mount / ground), Svan 2 × 435 W (railing / ground + flat roof), EcoFlow STREAM 4 × 250 W. Specs re-read from the downloaded listings; sources and conflicts as YAML comments and in `docs/RESEARCH.md`.
+- Every kit has a con "anti-export device not mentioned" (Spain requires one without surplus export).
+- Quiz: Amazon kits pushed out of the top 3 now show in a separate "Also available on Amazon" block (up to 2, matching mounting first, then savings); before, they were hidden in Spain above a ~€540 budget. Decision in `docs/DECISIONS.md`; 3 new unit tests.
+- Left out (in RESEARCH "Not included"): unclear mounting (Svan 410 W, Poolex, RC), duplicates, and many big-brand kits that were "No disponible".
 
 ### 2026-12-02 (10): Amazon.es and amazon.de store IDs
 

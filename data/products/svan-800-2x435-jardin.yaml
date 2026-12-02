@@ -1,0 +1,31 @@
+# Source: https://www.amazon.es/dp/B0FHHX3973 (Amazon listing, model SSRS800WG, checked 2026-12-02)
+# Per listing: 2 × 435 W bifacial panels (870 Wp), 800 W dual-MPPT microinverter, no-drill ground
+# frame with ballast plates "para jardín, patio, terraza o cubierta plana", 5 m cable, no battery.
+# The variant selector on Amazon labels this "Balcón"; title and bullets say garden (used here).
+name: Svan SOLAR Kit Fotovoltaico Jardín 800 W, 2 × 435 W bifacial
+modulesWp: 870
+inverterW: 800
+batteryKwh: 0
+mounting: [ground, flat-roof]
+offers:
+  ES: { shop: amazon, url: "https://www.amazon.es/dp/B0FHHX3973", merchant: amazon-es }
+pros:
+  en:
+    - "No-drill ground frame with ballast plates"
+    - "Bifacial panels"
+  de:
+    - "Bodengestell mit Ballastplatten, ohne Bohren"
+    - "Bifaziale Module"
+  es:
+    - "Estructura de suelo con lastre, sin taladrar"
+    - "Paneles bifaciales"
+cons:
+  en:
+    - "Ballast weights not mentioned as included"
+    - "Anti-export device not mentioned in the listing (needed in Spain without surplus export)"
+  de:
+    - "Ballastgewichte im Angebot nicht als enthalten genannt"
+    - "Einspeiseschutz im Angebot nicht erwähnt (in Spanien ohne Einspeisung nötig)"
+  es:
+    - "El anuncio no indica que incluya los contrapesos"
+    - "El anuncio no menciona sistema antivertido (necesario en España sin vertido de excedentes)"

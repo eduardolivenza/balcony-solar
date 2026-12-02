@@ -67,3 +67,7 @@ Format: date · decision · why · alternatives considered. Add new entries at t
 ## 2026-12-02 · Legal pages generated from data/operator.yaml, hidden until ready
 **Why:** the operator lives in Spain (LSSI art. 10 applies) and the site targets DE/AT (German networks and advertisers expect an Impressum per § 5 DDG), so one page covers both. Personal data stays in one data file, and the pages are not built until it is complete, so a placeholder can never be published.
 
+
+## 2026-12-02 · Amazon kits get their own results block
+**Why:** results rank kits with a known payback first, and Amazon offers have no price (Amazon policy), so with three or more priced matches Amazon kits never showed (in Spain: whenever the budget was above about €540). Now the top 3 stay ranked as before, and up to 2 further matching Amazon kits appear below under "Also available on Amazon", kits with the chosen mounting first, then by estimated savings, with a note that they aren't compared on payback (`recommend()` in `src/lib/estimate.ts`, unit tests). Chosen by the user.
+**Alternatives:** reserving the 3rd top slot for Amazon (rejected: mixes a kit without payback into a payback ranking); leaving it (Amazon links would hardly ever be shown).

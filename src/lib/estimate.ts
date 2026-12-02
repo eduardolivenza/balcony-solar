@@ -98,9 +98,26 @@ export function estimate(product: Product, offer: Offer, c: Country, a: QuizAnsw
   };
 }
 
+export interface Recommendations {
+  /** Best matches: known payback first (shortest first), then unknown-price offers by savings. */
+  top: Estimate[];
+  /**
+   * Further matching Amazon offers not in `top`: kits including the chosen mounting first, then
+   * by estimated savings. Amazon offers have no price (Amazon policy), so they can't compete on
+   * payback and would otherwise rarely show.
+   */
+  amazon: Estimate[];
+}
+
 /** `c` must be the country selected in `a.country`. */
-export function recommend(products: Product[], c: Country, a: QuizAnswers, limit = 3): Estimate[] {
-  return products
+export function recommend(
+  products: Product[],
+  c: Country,
+  a: QuizAnswers,
+  limit = 3,
+  amazonLimit = 2,
+): Recommendations {
+  const matches = products
     .filter((p) => p.inverterW <= c.maxInverterW)
     .filter((p) => c.maxModulesWp === undefined || p.modulesWp <= c.maxModulesWp)
     .filter((p) => p.mounting.length === 0 || p.mounting.includes(a.mounting))
@@ -112,12 +129,19 @@ export function recommend(products: Product[], c: Country, a: QuizAnswers, limit
       if (offer.shop === "specialist" && offer.price > a.budget) return [];
       return [estimate(p, offer, c, a)];
     })
-    // Known payback first (shortest first), then unknown-price offers by savings.
     .sort((x, y) => {
       if (x.paybackYears !== null && y.paybackYears !== null) return x.paybackYears - y.paybackYears;
       if (x.paybackYears !== null) return -1;
       if (y.paybackYears !== null) return 1;
       return y.annualSavings - x.annualSavings;
-    })
-    .slice(0, limit);
+    });
+  const mountRank = (e: Estimate) => (e.product.mounting.includes(a.mounting) ? 0 : 1);
+  const top = matches.slice(0, limit);
+  const amazon = matches
+    .slice(limit)
+    .filter((e) => e.offer.shop === "amazon")
+    // Kits that include the chosen mounting first, then by savings.
+    .sort((x, y) => mountRank(x) - mountRank(y) || y.annualSavings - x.annualSavings)
+    .slice(0, amazonLimit);
+  return { top, amazon };
 }

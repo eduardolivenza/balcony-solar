@@ -147,9 +147,9 @@ const products = await getProducts();
       wantsBattery: d.get("battery") === "on",
     };
     const country = countries[answers.country];
-    const recs = recommend(products, country, answers);
+    const { top, amazon } = recommend(products, country, answers);
 
-    if (recs.length === 0) {
+    if (top.length === 0) {
       results.innerHTML = `<p>${esc(t("results.none"))}</p>`;
       return;
     }
@@ -161,7 +161,11 @@ const products = await getProducts();
     results.innerHTML =
       `<h2>${esc(t("results.heading"))}</h2>
        <p class="muted">${esc(rule)} ${esc(country.notes[locale])}</p>` +
-      recs.map((r) => card(r, country.currency)).join("");
+      top.map((r) => card(r, country.currency)).join("") +
+      (amazon.length
+        ? `<h2>${esc(t("results.amazonHeading"))}</h2>
+           <p class="muted">${esc(t("results.amazonNote"))}</p>` + amazon.map((r) => card(r, country.currency)).join("")
+        : "");
   });
 </script>
 
