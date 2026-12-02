@@ -9,9 +9,9 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 | Site skeleton (quiz, estimate, disclosure) | ✅ Done |
 | Languages (de, en, es) and countries (DE, AT, CH, ES) | ✅ Done (Spanish texts and Amazon.es wording need a native/terms check) |
 | Amazon-compliant price display | ✅ Amazon offers show no price; mandatory notice in footer and disclosure |
-| Real product data | 🟡 17 real kits (DE 3, ES 10 incl. 5 on amazon.es, CH 4); **AT none** |
+| Real product data | 🟡 22 real kits (DE 8 incl. 5 on amazon.de, ES 10 incl. 5 on amazon.es, CH 4, AT 1 via amazon.de) |
 | Country rules verified | ✅ Verified 2026-12-01 (`docs/RESEARCH.md`), open questions for AT and ES |
-| Affiliate programs | 🟡 **Amazon.es** (`solarbalcon-21`, 5 kits) and **amazon.de** (`solarbalcon01-21`, no kits yet) joined; Awin/ADCELL not applied |
+| Affiliate programs | 🟡 **Amazon.es** (`solarbalcon-21`, 5 kits) and **amazon.de** (`solarbalcon01-21`, 5 kits, DE + AT) joined; Awin/ADCELL not applied |
 | Legal notice and privacy policy | ✅ Live at `/[lang]/legal-notice/` and `/[lang]/privacy/` (texts not yet reviewed by a professional) |
 | SEO guide pages | 🟡 3: German rules (`guides/germany-rules`), Spain rules (`guides/spain-rules`), battery (`guides/battery`) |
 | SEO basics | ✅ Sitemap, `robots.txt`, canonical + `x-default`; sitemap submitted in Google Search Console (Domain property, 2026-12-02) |
@@ -22,7 +22,7 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 
 ## Next steps (ordered)
 
-1. Add kits sold on amazon.de (DE/AT) so that tag earns too; re-check unavailable amazon.es kits (EcoFlow 2-panel, Anker, Zendure). Check Associates Central for any first-sales deadline (the "3 sales in 180 days" rule is not in the written terms). Optional: Bing Webmaster Tools import from Search Console.
+1. More AT kits (only pro.tec so far; Solakon via solakon.de, Anker, Zendure, Yuma deliver to AT). Re-check unavailable amazon.es kits (EcoFlow 2-panel, Anker, Zendure). Check Associates Central for any first-sales deadline (the "3 sales in 180 days" rule is not in the written terms). Optional: Bing Webmaster Tools import from Search Console.
 1a. Have the legal texts reviewed; ask a gestor about registering the activity in Spain. Then apply to Awin and ADCELL (`docs/APPLICATION-KIT.md`).
 2. Apply to ADCELL and Awin now that there are two guides; optionally one more guide first. Amazon only once there is traffic (180-day sales rule; see `docs/AFFILIATE-PROGRAMS.md`). Research Spanish specialist shops.
 3. Fill product gaps for brands **with** affiliate programs (Anker, Zendure, EcoFlow, Yuma, Solakon) and add Austria; re-check Kleines Kraftwerk prices after 2026-12-07 (`docs/RESEARCH.md`).
@@ -32,6 +32,14 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 7. Later: email list for price-drop alerts; installer lead generation (€50–150/lead, unverified).
 
 ## Sessions
+
+### 2026-12-02 (12): amazon.de kits
+
+- Added 5 kits sold on amazon.de with `merchant: amazon-de`: Solakon 1000 W (2 × 500 W bifacial, 800 W) with balcony, wall, or garden/flat-roof brackets, Solakon 1000 W + Solakon ONE 2.11 kWh (no mount), and pro.tec Brusson 800 W with railing/wall/standing kit (third-party seller). Specs only from the listings; sources as YAML comments and in `docs/RESEARCH.md`.
+- Availability checked with amazon.de delivery set to Berlin and to Austria: all in stock for DE; only pro.tec available for AT, so **Austria now has its first kit**. Solakon and the Kleines Kraftwerk amazon.de listing are "Derzeit nicht verfügbar" for AT.
+- Left out (RESEARCH "Not included"): Haier 880 W (inverter "600 W upgradable to 800 W"), Kleines Kraftwerk Duo ABC on amazon.de (duplicate of the DE shop offer), other Solakon sizes (not checked).
+- Verified: `pnpm check` 0 errors, build (26 pages), 10 unit tests, site check OK; built DE page has the `solarbalcon01-21` tag 6 times; `recommend()` on the built quiz data: DE railing/wall/flat-roof each show the matching Solakon kit in "Also on Amazon", DE + battery shows the Solakon ONE kit in the top list, AT railing/ground shows pro.tec.
+- Not checked: the inverter models (no listing names them); Solakon kits are 1,000 Wp, above the 960 Wp Schuko note for DE.
 
 ### 2026-12-02 (11): amazon.es kits
 

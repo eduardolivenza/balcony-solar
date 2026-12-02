@@ -1,0 +1,32 @@
+# Source: https://www.amazon.de/dp/B0HD8R5R78 (Amazon listing, part no. OB-WH-3M, checked 2026-12-02)
+# Seller and shipper: Solakon GmbH. In stock for Germany; "Derzeit nicht verfügbar" for Austria (2026-12-02).
+# Components per listing: 2 × 500 W bifacial modules, 800 W inverter, 2 × 2.0 m extension cables,
+# 3 m cable to the socket, inverter bracket, 2 × wall/facade brackets (adjustable 0–30°).
+# Inverter model not named in the listing.
+name: Solakon 1000 W, 2 × 500 W bifazial + Wandhalterung
+modulesWp: 1000
+inverterW: 800
+batteryKwh: 0
+mounting: [wall]
+offers:
+  DE: { shop: amazon, url: "https://www.amazon.de/dp/B0HD8R5R78", merchant: amazon-de }
+pros:
+  en:
+    - "Wall/facade brackets included, tilt adjustable 0–30°"
+    - "Two 500 Wp bifacial N-type modules"
+  de:
+    - "Wand-/Fassadenhalterung enthalten, Neigung 0–30° verstellbar"
+    - "Zwei bifaziale N-Typ-Module mit je 500 Wp"
+  es:
+    - "Incluye soportes de pared/fachada, inclinación ajustable de 0 a 30°"
+    - "Dos módulos bifaciales tipo N de 500 Wp"
+cons:
+  en:
+    - "Inverter model not named in the listing"
+    - "Only 3 m cable to the socket"
+  de:
+    - "Wechselrichter-Modell im Angebot nicht genannt"
+    - "Nur 3 m Kabel zur Steckdose"
+  es:
+    - "El anuncio no indica el modelo del inversor"
+    - "Solo 3 m de cable hasta el enchufe"

@@ -78,7 +78,7 @@ Many sites blocked automated reading (HTTP 403/429), which explains most gaps.
 
 **Inclusion rule:** a kit goes into `data/products/` only if modules Wp, inverter W, battery kWh and price were read on the shop page (Amazon: no price allowed; the listing must be in stock instead). Mounting may be empty (= no hardware included; shown as a con). Everything else is listed under "Not included" for manual follow-up.
 
-### Included (17 kits)
+### Included (22 kits)
 
 | Country | File | Price | Notes |
 |---|---|---|---|
@@ -99,8 +99,15 @@ Many sites blocked automated reading (HTTP 403/429), which explains most gaps.
 | ES | `svan-800-2x435-balcon` | Amazon | amazon.es B0FHHYBH24; railing hooks |
 | ES | `svan-800-2x435-jardin` | Amazon | amazon.es B0FHHX3973; ballasted ground / flat roof |
 | ES | `ecoflow-stream-800-4x250` | Amazon | amazon.es B0F1CYN4RY; 1000 Wp vs 860 W solar input |
+| DE | `solakon-1000-balkon` | Amazon | amazon.de B0HD8THXQ5; railing brackets 0–30° |
+| DE | `solakon-1000-wand` | Amazon | amazon.de B0HD8R5R78; wall/facade brackets 0–30° |
+| DE | `solakon-1000-garten-flachdach` | Amazon | amazon.de B0HD88GNB5; ballasted stands 20° |
+| DE | `solakon-1000-one-2-11-kwh` | Amazon | amazon.de B0HFGVN4TN; Solakon ONE 2.11 kWh, integrated 800 W hybrid inverter, no mount |
+| DE, AT | `protec-brusson-800-halterung` | Amazon | amazon.de B0DGPYXHR5; third-party seller; railing / wall / standing |
 
 **amazon.es kits (checked 2026-12-02):** specs come only from the Amazon listings (title, bullets, "Componentes incluidos"); manufacturer pages were blocked (EcoFlow 429) or not found (ESUNRA, Svan). None of the listings mentions an anti-export device (required in Spain without surplus export), so every kit lists that as a con. ESUNRA's NEP BDM-800 inverter: datasheet excerpts in search results give 750–768 W rated vs 800 W on the listing; datasheets not readable, listing value used.
+
+**amazon.de kits (checked 2026-12-02):** specs only from the Amazon listings (title, bullets, part numbers, "Lieferumfang"). Availability checked with delivery set to Berlin 10115 and to Austria: all five in stock for DE; only pro.tec available for AT (Solakon and Kleines Kraftwerk listings "Derzeit nicht verfügbar" for AT). No listing names the inverter model. Solakon kits are 1,000 Wp, above the 960 Wp Schuko note in `countries.yaml`.
 
 Source URLs are in each YAML file.
 
@@ -108,9 +115,10 @@ Source URLs are in each YAML file.
 
 | Kit | Shop / price seen | Missing or conflicting |
 |---|---|---|
-| Solakon onBasic 1000 W | solakon.de €249.99 + €59.99 shipping, DE + AT; amazon.de/dp/B0CSSF9FX8 | inverter model / output not on readable page |
-| Solakon onBasic + Halterung Balkon 0–30° | + bracket €65 (snippet) | as above; bracket price unverified |
-| Solakon onBasic + Solakon ONE (2.11 kWh) | €849.99, DE + AT; amazon.de/dp/B0FCYLKWTW | 800 W only from the Amazon title |
+| Solakon onBasic on solakon.de (shop, for AT) | solakon.de €249.99 + €59.99 shipping, DE + AT (2026-12-01) | inverter model / output not on readable page; amazon.de listings (DE kits above) don't deliver to AT |
+| Solakon 900 W / 2000 W and other Solakon variants (garden-shed, tiled roof, 4 kWh) | amazon.de B0HRVPNPJ5, B0H6QTNMRD, B0HFGLXXH6 | not checked yet; 1000 W variants added instead |
+| Kleines Kraftwerk Duo ABC 1000 W on amazon.de | amazon.de B0HQ4MV1TW (seller Kleines Kraftwerk), in stock DE | same kit as `kleines-kraftwerk-duo-abc-1000` (DE already has the shop offer); not available for AT |
+| Haier 880 W, 2 × 440 W + facade/fence mount | amazon.de B0F5X6GJSL, sold by Amazon, 1 left | inverter "600 W (upgradable to 800 W)": output ambiguous |
 | Anker SOLIX Solarbank 3 E2700 Pro | ankersolix.com €999 **without panels**, DE + AT; amazon.de/dp/B0F66YQJGW | panel bundle prices not shown |
 | Zendure SolarFlow 800 Pro 2 + 2 × 450 W | zendure.com €899, AT + DE; amazon.de/dp/B0H7J5F7TC | Wp label conflict (900 vs "1 170 Wp"), mounting not stated |
 | Yuma × EcoFlow 2000 W + STREAM 5000 | yuma.de €1,499, DE + AT | modules and inverter unverified |
@@ -131,7 +139,7 @@ Source URLs are in each YAML file.
 
 - No current 600 W kits in DE: the market is 800 W inverters with 1,000–2,000 Wp modules.
 - 2,000 W inverter kits are on sale (e.g. Solarway Envertech EVT 2000); legal status not checked, excluded.
-- **Austria has no product yet**: none of the verified shops confirmed delivery to AT. Solakon, Anker, Zendure and Yuma deliver to AT but have gaps (see above). Priority for the next pass.
+- **Austria has one product** (`protec-brusson-800-halterung`, amazon.de, 2026-12-02). Solakon's amazon.de listings don't deliver to AT; solakon.de itself does (see "Not included"). Anker, Zendure and Yuma deliver to AT but have gaps. Still a priority.
 - Deal prices: Kleines Kraftwerk prices end 2026-12-07. **Re-check prices after that date.**
 
 ## Batteries (checked 2026-12-02)
