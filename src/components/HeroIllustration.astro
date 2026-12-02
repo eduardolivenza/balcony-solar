@@ -1,0 +1,152 @@
+---
+// Decorative hero picture: two panels on a sunny balcony railing, cable to a
+// socket. Pure inline SVG with the colour tokens from Base.astro (light/dark).
+interface Props {
+  alt: string;
+}
+const { alt } = Astro.props;
+const rays = Array.from({ length: 12 }, (_, i) => (i * 30 * Math.PI) / 180);
+---
+
+<svg class="hero-art" viewBox="0 0 360 300" role="img" aria-label={alt}>
+  <defs>
+    <linearGradient id="ha-panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2f4f86"></stop>
+      <stop offset="1" stop-color="#1b2f57"></stop>
+    </linearGradient>
+    <radialGradient id="ha-sun" cx=".4" cy=".4" r=".7">
+      <stop offset="0" stop-color="#ffe27a"></stop>
+      <stop offset=".6" stop-color="#f5a400"></stop>
+      <stop offset="1" stop-color="#e8610c"></stop>
+    </radialGradient>
+  </defs>
+
+  <!-- Sky disc -->
+  <circle cx="190" cy="150" r="140" class="ha-sky"></circle>
+
+  <!-- Sun with rays -->
+  <g class="ha-rays">
+    {
+      rays.map((r) => (
+        <line x1={292 + Math.cos(r) * 36} y1={62 + Math.sin(r) * 36} x2={292 + Math.cos(r) * 48} y2={62 + Math.sin(r) * 48} />
+      ))
+    }
+  </g>
+  <circle cx="292" cy="62" r="28" fill="url(#ha-sun)"></circle>
+
+  <!-- House wall with window -->
+  <rect x="40" y="60" width="150" height="230" rx="6" class="ha-wall"></rect>
+  <rect x="62" y="86" width="64" height="88" rx="4" class="ha-window"></rect>
+  <path d="M94 86v88M62 130h64" class="ha-frame"></path>
+
+  <!-- Socket with cable -->
+  <rect x="150" y="150" width="22" height="22" rx="5" class="ha-socket"></rect>
+  <circle cx="157" cy="161" r="2" class="ha-dot"></circle>
+  <circle cx="165" cy="161" r="2" class="ha-dot"></circle>
+
+  <!-- Balcony slab -->
+  <rect x="30" y="226" width="300" height="12" rx="3" class="ha-slab"></rect>
+
+  <!-- Panels hanging on the railing, tilted outwards -->
+  <g transform="translate(196 156) skewX(-8)">
+    <rect width="58" height="74" rx="3" fill="url(#ha-panel)"></rect>
+    <path d="M19 0v74M39 0v74M0 25h58M0 50h58" class="ha-cells"></path>
+  </g>
+  <g transform="translate(262 156) skewX(-8)">
+    <rect width="58" height="74" rx="3" fill="url(#ha-panel)"></rect>
+    <path d="M19 0v74M39 0v74M0 25h58M0 50h58" class="ha-cells"></path>
+  </g>
+
+  <!-- Railing -->
+  <path d="M190 156h145M190 226V156M335 226V156" class="ha-rail"></path>
+
+  <!-- Inverter under the panels, cable to the socket -->
+  <rect x="236" y="234" width="34" height="14" rx="3" class="ha-inverter"></rect>
+  <path d="M236 241c-30 0-38-10-48-30s-6-40-16-46" class="ha-cable"></path>
+
+  <!-- Plant -->
+  <path d="M60 226c-4-18 0-30 10-38M70 226c2-16 10-26 22-30M64 226c-12-10-16-22-14-32" class="ha-leaf"></path>
+  <path d="M52 226h34l-4-14H56z" class="ha-pot"></path>
+
+  <!-- Energy spark -->
+  <path d="M226 118l-10 16h8l-4 14 12-18h-8l4-12z" class="ha-spark"></path>
+</svg>
+
+<style>
+  .hero-art {
+    width: 100%;
+    height: auto;
+    max-width: 360px;
+    display: block;
+  }
+  .ha-sky {
+    fill: var(--sky);
+  }
+  .ha-rays line {
+    stroke: var(--accent);
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+  .ha-wall {
+    fill: var(--card);
+    stroke: var(--border);
+    stroke-width: 2;
+  }
+  .ha-window {
+    fill: var(--sky);
+    stroke: var(--border);
+    stroke-width: 3;
+  }
+  .ha-frame {
+    stroke: var(--border);
+    stroke-width: 3;
+  }
+  .ha-socket {
+    fill: var(--bg);
+    stroke: var(--muted);
+    stroke-width: 2;
+  }
+  .ha-dot {
+    fill: var(--muted);
+  }
+  .ha-slab {
+    fill: var(--muted);
+    opacity: 0.55;
+  }
+  .ha-cells {
+    stroke: rgb(255 255 255 / 35%);
+    stroke-width: 1.5;
+  }
+  .ha-rail {
+    fill: none;
+    stroke: var(--fg);
+    stroke-width: 4;
+    stroke-linecap: round;
+    opacity: 0.75;
+  }
+  .ha-inverter {
+    fill: var(--fg);
+    opacity: 0.8;
+  }
+  .ha-cable {
+    fill: none;
+    stroke: var(--fg);
+    stroke-width: 2.5;
+    opacity: 0.6;
+  }
+  .ha-leaf {
+    fill: none;
+    stroke: var(--good);
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+  .ha-pot {
+    fill: var(--accent-strong);
+    opacity: 0.85;
+  }
+  .ha-spark {
+    fill: var(--accent);
+    stroke: var(--on-accent);
+    stroke-width: 1;
+  }
+</style>
