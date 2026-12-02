@@ -15,7 +15,7 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 | Legal notice and privacy policy | ✅ Live at `/[lang]/legal-notice/` and `/[lang]/privacy/` (texts not yet reviewed by a professional) |
 | SEO guide pages | 🟡 3: German rules (`guides/germany-rules`), Spain rules (`guides/spain-rules`), battery (`guides/battery`) |
 | SEO basics | ✅ Sitemap, `robots.txt`, canonical + `x-default`; sitemap submitted in Google Search Console (Domain property, 2026-12-02) |
-| Automated checks | ✅ `pnpm test` (internal links, every build), live smoke test after deploy, weekly external-link workflow |
+| Automated checks | ✅ `pnpm test` (internal links, every build), live smoke test after deploy, weekly external-link workflow; weekly AI product recheck (`recheck-products` skill, desktop scheduled task, opens PRs) |
 | Hosting and domain | ✅ **Live at https://solarbalcon.com** (Cloudflare Registrar + Worker custom domain in `wrangler.jsonc`), auto-deploy on push to `main`. `www` not attached yet |
 | Analytics and click tracking | ❌ Not set up |
 | Git repository | ✅ https://github.com/eduardolivenza/balcony-solar (public, `main`) |
@@ -32,6 +32,12 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 7. Later: email list for price-drop alerts; installer lead generation (€50–150/lead, unverified).
 
 ## Sessions
+
+### 2026-12-02 (13): weekly AI product recheck
+
+- New skill `recheck-products`: for every offer, read the listing in the built-in browser (Amazon delivery address set per country), check stock, specs, specialist price and source links; edit YAML only on evidence from that run; never record Amazon prices; open a PR with a per-offer report, never merge. Decision in `docs/DECISIONS.md`.
+- New `scripts/list-offers.mjs` (`pnpm recheck:list`, `--json`): checklist of all products, offers, price ages and source URLs from the YAML comments. Added `yaml` as a dev dependency.
+- Weekly scheduled task in the Claude desktop app runs the skill (see the final report of this session for its schedule).
 
 ### 2026-12-02 (12): amazon.de kits
 
