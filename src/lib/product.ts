@@ -17,12 +17,16 @@ const isoDate = z
 const amazonOffer = z.strictObject({
   shop: z.literal("amazon"),
   url: z.string(),
+  /** Key in data/affiliate-merchants.yaml; the link becomes a tracked link once set up. */
+  merchant: z.string().optional(),
 });
 
 const specialistOffer = z.strictObject({
   shop: z.literal("specialist"),
   shopName: z.string().min(1),
   url: z.string(),
+  /** Key in data/affiliate-merchants.yaml; the link becomes a tracked link once set up. */
+  merchant: z.string().optional(),
   /** Approximate price in the country's currency. */
   price: z.number().positive(),
   /** Date the price was last checked. */

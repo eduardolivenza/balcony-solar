@@ -60,3 +60,10 @@ Format: date · decision · why · alternatives considered. Add new entries at t
 **Effect:** savings without a battery drop by roughly 15–45 %, paybacks get longer, and kits with batteries rank relatively better for small households.
 **Alternatives:** a curve fitted beyond the source data (rejected: invented numbers); asking about daytime presence in the quiz (maybe later, needs a source for its effect).
 
+## 2026-12-02 · Affiliate links built from deep-link templates at build time
+**Why:** product YAML keeps the plain, readable shop URL; one merchant entry per shop turns all its offers into tracked links once approved. Templates are pasted from the network dashboard (with `{url}`), so we don't hard-code network link formats we haven't verified. Until a network is joined the plain URL is used, so the change is safe to ship before approval.
+**Alternatives:** editing each product URL by hand (error-prone, mixes tracking into data); a redirect worker (`/go/<id>`) for click counting, maybe later with analytics.
+
+## 2026-12-02 · Legal pages generated from data/operator.yaml, hidden until ready
+**Why:** the operator lives in Spain (LSSI art. 10 applies) and the site targets DE/AT (German networks and advertisers expect an Impressum per § 5 DDG), so one page covers both. Personal data stays in one data file, and the pages are not built until it is complete, so a placeholder can never be published.
+

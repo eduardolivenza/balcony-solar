@@ -1,0 +1,12 @@
+# Shops with an affiliate program. Product offers reference these with `merchant: <id>`.
+# After approval, paste the deep-link template from the network dashboard into `deeplink`,
+# replacing the product URL with {url}. Programs: docs/AFFILIATE-PROGRAMS.md.
+#
+# Example (shape only; copy the real template from the dashboard):
+# example-shop:
+#   name: Example Shop
+#   network: awin
+#   deeplink: "https://…{url}…"
+anker-solix:
+  name: Anker SOLIX
+  network: awin # Awin ID 32623 per Anker's partner page; impact.com also possible
