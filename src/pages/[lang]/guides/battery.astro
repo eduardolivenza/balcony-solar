@@ -8,7 +8,7 @@ import { countryName, fill, formatDate, formatMoney, formatNumber } from "../../
 import { adacScenarios, battery, MAX_KWH_PER_KWP, sectionIds } from "../../../i18n/guides/battery";
 import { getCountries, getProducts } from "../../../lib/data";
 import { countryCodes } from "../../../lib/country";
-import { SELF_CONSUMPTION_NO_BATTERY, SELF_CONSUMPTION_WITH_BATTERY } from "../../../lib/estimate";
+import { selfUseRanges } from "../../../lib/estimate";
 
 export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
@@ -24,8 +24,7 @@ const UPDATED = "2026-12-02";
 const n = (v: number, digits = 0) => formatNumber(locale, v, digits);
 const vars = {
   maxPerKwp: n(MAX_KWH_PER_KWP, 1),
-  noBattery: Math.round(SELF_CONSUMPTION_NO_BATTERY * 100),
-  withBattery: Math.round(SELF_CONSUMPTION_WITH_BATTERY * 100),
+  ...selfUseRanges(),
 };
 const f = (text: string) => fill(text, vars);
 

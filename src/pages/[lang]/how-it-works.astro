@@ -9,8 +9,7 @@ import { getCountries } from "../../lib/data";
 import {
   MOUNTING_FACTOR,
   ORIENTATION_FACTOR,
-  SELF_CONSUMPTION_NO_BATTERY,
-  SELF_CONSUMPTION_WITH_BATTERY,
+  selfUseRanges,
 } from "../../lib/estimate";
 
 export function getStaticPaths() {
@@ -64,10 +63,7 @@ const steps = [1, 2, 3, 4, 5, 6] as const;
   <h2>{g("selfHeading")}</h2>
   <p>
     {
-      g("selfText", {
-        noBattery: pct(SELF_CONSUMPTION_NO_BATTERY),
-        withBattery: pct(SELF_CONSUMPTION_WITH_BATTERY),
-      })
+      g("selfText", selfUseRanges())
     }
   </p>
   <p><a href={getRelativeLocaleUrl(locale, "guides/battery")}>{g("batteryGuideLink")} →</a></p>

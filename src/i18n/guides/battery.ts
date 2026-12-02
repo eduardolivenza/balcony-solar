@@ -14,7 +14,7 @@
 // ADAC says a separate grid-operator registration is no longer needed since May 2024.
 // The page states both and tells readers to ask their grid operator.
 //
-// Placeholders: {maxPerKwp} {noBattery} {withBattery}
+// Placeholders: {maxPerKwp} {noLow} {noHigh} {battLow} {battHigh}
 import type { Locale } from "../locales";
 
 /** HTW Berlin rule of thumb, as quoted by ADAC: at most 1.5 kWh storage per kWp of modules. */
@@ -154,7 +154,7 @@ const en: GuideText = {
   },
   calculator: {
     h: "How our calculator handles batteries",
-    text: "To keep it simple, our calculator assumes that about {noBattery}% of the production is used at home without a battery and about {withBattery}% with one. As the ADAC example shows, the real share varies a lot with your consumption, so treat the results as a rough comparison.",
+    text: "Our calculator uses the ADAC example above: depending on how big the kit is compared with your consumption, it assumes that {noLow}% to {noHigh}% of the production is used at home without a battery and {battLow}% to {battHigh}% with one. It doesn't go beyond these values and ignores the battery size, so treat the results as a rough comparison.",
   },
   rulesLink: "All rules for balcony solar in Germany",
   cta: "Find the right kit, with or without a battery",
@@ -245,7 +245,7 @@ const de: GuideText = {
   },
   calculator: {
     h: "So rechnet unser Rechner mit Speicher",
-    text: "Der Einfachheit halber nimmt unser Rechner an, dass ohne Speicher etwa {noBattery} % und mit Speicher etwa {withBattery} % der Produktion selbst genutzt werden. Wie das ADAC-Beispiel zeigt, hängt der echte Anteil stark von deinem Verbrauch ab. Sieh die Ergebnisse daher als groben Vergleich.",
+    text: "Unser Rechner nutzt das ADAC-Beispiel oben: Je nachdem, wie groß die Anlage im Verhältnis zu deinem Verbrauch ist, nimmt er an, dass ohne Speicher {noLow} bis {noHigh} % und mit Speicher {battLow} bis {battHigh} % der Produktion selbst genutzt werden. Über diese Werte hinaus rechnet er nicht, und die Speichergröße berücksichtigt er nicht. Sieh die Ergebnisse daher als groben Vergleich.",
   },
   rulesLink: "Alle Regeln für Balkonkraftwerke in Deutschland",
   cta: "Finde das passende Set, mit oder ohne Speicher",
@@ -336,7 +336,7 @@ const es: GuideText = {
   },
   calculator: {
     h: "Cómo trata las baterías nuestra calculadora",
-    text: "Para simplificar, nuestra calculadora supone que, sin batería, se aprovecha en casa alrededor del {noBattery} % de la producción y, con batería, alrededor del {withBattery} %. Como muestra el ejemplo del ADAC, la parte real varía mucho según tu consumo, así que toma los resultados como una comparación aproximada.",
+    text: "Nuestra calculadora usa el ejemplo del ADAC de arriba: según el tamaño del kit en relación con tu consumo, supone que sin batería se aprovecha en casa entre el {noLow} % y el {noHigh} % de la producción y, con batería, entre el {battLow} % y el {battHigh} %. No va más allá de estos valores ni tiene en cuenta el tamaño de la batería, así que toma los resultados como una comparación aproximada.",
   },
   rulesLink: "Todas las normas para kits solares de balcón en Alemania",
   cta: "Encuentra el kit adecuado, con o sin batería",

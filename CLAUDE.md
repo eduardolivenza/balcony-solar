@@ -59,7 +59,7 @@ affiliate tags.
 1. **Never invent product specs, prices or test results.** Use only data from the manufacturer or shop, and note the source. See the `add-product` skill.
 2. **Never write content that claims hands-on testing.** We haven't tested anything, so fake or AI "reviews" break FTC and EU consumer rules. Say "based on specifications" or "AI-assisted summary".
 3. **Every affiliate link** uses `rel="sponsored nofollow noopener"`, and the disclosure stays visible.
-4. **Country rules** were verified on 2026-12-01 (`docs/RESEARCH.md`; open questions listed there). Any change needs an official source, noted as a YAML comment and in `docs/RESEARCH.md`. The mounting and self-consumption factors in `src/lib/estimate.ts` are still unverified assumptions.
+4. **Country rules** were verified on 2026-12-01 (`docs/RESEARCH.md`; open questions listed there). Any change needs an official source, noted as a YAML comment and in `docs/RESEARCH.md`. The orientation and mounting factors in `src/lib/estimate.ts` are still unverified assumptions; the self-consumption share comes from an ADAC/HTW example (`SELF_USE_POINTS`, see `docs/RESEARCH.md`).
 5. Estimates are labelled as approximate, not financial advice.
 6. **Amazon offers never show a price, rating or Amazon image** (Amazon policy, see `docs/AFFILIATE-PROGRAMS.md`). The `Offer` type enforces "no price" for `shop: "amazon"`.
 
