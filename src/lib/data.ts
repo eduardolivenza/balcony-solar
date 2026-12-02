@@ -48,6 +48,16 @@ export async function getAffiliateMerchants(): Promise<Merchant[]> {
 }
 
 /**
+ * True if any product has an Amazon offer. The Amazon Associate notice is shown only
+ * then: claiming to be an Amazon partner without Amazon links would be inaccurate.
+ */
+export async function hasAmazonOffers(): Promise<boolean> {
+  return (await getCollection("products")).some((e) =>
+    Object.values(e.data.offers).some((o) => o?.shop === "amazon"),
+  );
+}
+
+/**
  * Products with each offer's `url` replaced by the tracked affiliate link where the
  * merchant is set up. Fails the build if an offer names an unknown merchant.
  */

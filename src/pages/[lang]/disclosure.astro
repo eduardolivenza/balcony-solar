@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import { locales, type Locale } from "../../i18n/locales";
 import { useTranslations } from "../../i18n/utils";
+import { hasAmazonOffers } from "../../lib/data";
 
 export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
@@ -9,6 +10,8 @@ export function getStaticPaths() {
 
 const locale = Astro.params.lang as Locale;
 const t = useTranslations(locale);
+// Shown only once a product links to Amazon (see hasAmazonOffers).
+const showAmazon = await hasAmazonOffers();
 ---
 
 <Base locale={locale} path="disclosure" title={t("disclosure.title")} description={t("disclosure.description")}>
@@ -17,6 +20,12 @@ const t = useTranslations(locale);
   <h2>{t("disclosure.howHeading")}</h2>
   <p>{t("disclosure.how1")}</p>
   <p>{t("disclosure.how2")}</p>
-  <h2>{t("disclosure.amazonHeading")}</h2>
-  <p>{t("disclosure.amazon")}</p>
+  {
+    showAmazon && (
+      <>
+        <h2>{t("disclosure.amazonHeading")}</h2>
+        <p>{t("disclosure.amazon")}</p>
+      </>
+    )
+  }
 </Base>

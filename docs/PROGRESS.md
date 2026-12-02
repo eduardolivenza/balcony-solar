@@ -33,6 +33,11 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 
 ## Sessions
 
+### 2026-12-02 (6): Amazon notice only with Amazon offers
+
+- The Amazon Associate sentence (footer) and the Amazon section of `/disclosure` are shown only when a product has an Amazon offer (`hasAmazonOffers()` in `src/lib/data.ts`). Currently none, so they're hidden.
+- Verified: build, tests (6 unit, 20 pages); with a temporary Amazon test product the notice appears in the DE footer and the ES disclosure, and disappears again after removing it. The quiz JS bundle still contains the strings (whole dictionary), but they aren't displayed.
+
 ### 2026-12-02 (5): monetization setup
 
 - Operator lives in Spain (user, 2026-12-02), will publish a business address. Read LSSI art. 10 / art. 2 (BOE) and § 5 DDG.
@@ -40,7 +45,7 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 - Affiliate link infrastructure: `data/affiliate-networks.yaml`, `data/affiliate-merchants.yaml`, `src/lib/affiliate.ts`; offers get optional `merchant:`; `getProducts()` builds tracked links from deep-link templates. Build fails for unknown merchants/networks, templates without `{url}`, or a joined network without `privacyUrl`.
 - `docs/APPLICATION-KIT.md`: blockers, network order, ready-to-paste texts (DE/EN), steps after approval.
 - Verified: check 0 errors; 6 unit tests (2 new for `trackedUrl`); site check OK with `ready: false` (20 pages) and with fake operator data (26 pages, 284 links); end-to-end tracked link in the quiz page with a fake merchant; three build-failure cases; DE legal notice screenshot. All test data reverted.
-- Noticed, not changed: the footer shows the Amazon partner sentence although there's no Amazon account or Amazon offer.
+- Noticed: the footer showed the Amazon partner sentence although there's no Amazon account or Amazon offer (fixed in session 6).
 
 ### 2026-12-02 (4): Spain rules guide
 
