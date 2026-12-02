@@ -26,6 +26,7 @@ The repo lives in WSL. From the Windows desktop app, run shell commands as
 Read pages in the **built-in browser** (`mcp__Claude_Browser__*`), not curl: Amazon and several shops block plain downloads. Prefer `get_page_text` or a small `javascript_tool` extraction (title, `#availability`, bullets, "Lieferumfang" / "Componentes incluidos", tech table) over screenshots.
 
 - **Amazon country:** stock depends on the delivery address. Set it with "Liefern nach" / "Enviar a" before checking: amazon.de with postcode `10115` for DE offers, then the country list "Österreich" for AT offers; amazon.es with postcode `28001` for ES. Not signed in; never sign in or touch an account.
+- **Amazon geo-redirect:** this PC is in Spain, and amazon.de sends visitors from Spain to an amazon.es search (URL `amazon.es/s?k=…&ar_su=…&linkCode=gt3`). Setting the delivery country first avoids it. If a listing still lands on such a search page, open the plain listing URL with `?creatorsDisableRedirect=true` added (only for reading; never put that parameter in the YAML). If that also fails, mark the offer **"not checked: redirected"**, never "unavailable".
 - **Per offer, record:**
   - Available? (in stock / "Derzeit nicht verfügbar" / "No disponible" / page gone / redirected to another product)
   - Specs still match the YAML: modules Wp, inverter W, battery kWh, included mounting. Same seller as noted in the comment (Amazon).
