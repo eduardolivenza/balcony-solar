@@ -17,3 +17,14 @@ test("keeps the plain URL until the merchant and network are ready", () => {
   assert.equal(trackedUrl(url, merchant(undefined), net(true)), url);
   assert.equal(trackedUrl(url, merchant("https://t.example/?u={url}"), net(false)), url);
 });
+
+test("adds query parameters (Amazon tag), replacing an existing one", () => {
+  const amazon: Merchant = { id: "amazon-es", name: "Amazon.es", network: "amazon-es", params: { tag: "mytag-21" } };
+  const n: Network = { id: "amazon-es", name: "Amazon", joined: true, privacyUrl: "https://n.example/p" };
+  assert.equal(trackedUrl("https://www.amazon.es/dp/B000000000", amazon, n), "https://www.amazon.es/dp/B000000000?tag=mytag-21");
+  assert.equal(
+    trackedUrl("https://www.amazon.es/dp/B000000000?th=1&tag=other-21", amazon, n),
+    "https://www.amazon.es/dp/B000000000?th=1&tag=mytag-21",
+  );
+  assert.equal(trackedUrl("https://www.amazon.es/dp/B000000000", amazon, { ...n, joined: false }), "https://www.amazon.es/dp/B000000000");
+});

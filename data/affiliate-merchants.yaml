@@ -10,3 +10,8 @@
 anker-solix:
   name: Anker SOLIX
   network: awin # Awin ID 32623 per Anker's partner page; impact.com also possible
+amazon-es:
+  name: Amazon.es
+  network: amazon-es
+  # After sign-up at https://afiliados.amazon.es add your store ID (tracking ID), e.g.:
+  # params: { tag: "yourstoreid-21" }

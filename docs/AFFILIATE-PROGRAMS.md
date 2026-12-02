@@ -60,10 +60,25 @@ Sources: https://blog.freshstore.com/amazon-creators-api-pa-api-retirement/ , ht
 
 The agreement doesn't mention visitor countries. Austrians shop on amazon.de, so this should be fine. Swiss visitors: many kits on amazon.de may not ship to CH, and CH has its own inverter limit. **Unverified.** Plan specialist Swiss shops for CH.
 
-## Amazon Afiliados (amazon.es): not researched yet
+## Amazon Afiliados (amazon.es)
 
-Spain was added on 2026-12-01. Amazon.es has its own program and terms (separate account/tag from amazon.de, unverified).
-The Spanish disclosure in `src/i18n/ui.ts` ("En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables") is **unverified, from training**. Check it against the official Amazon Afiliados terms before linking to amazon.es.
+Official sources (verified 2026-12-02):
+- Acuerdo Operativo: https://afiliados.amazon.es/help/operating/agreement (updated 15 Oct 2025)
+- Políticas del Programa: https://afiliados.amazon.es/help/operating/policies (updated 14 Apr 2026; read verbatim up to Requisitos 3(b), the rest only as a summary)
+- Commission table: https://afiliados.amazon.es/help/node/topic/GRXPHT8U84RAYDXZ (no date)
+
+| Item | Value |
+|---|---|
+| Mandatory sentence (Acuerdo cl. 5, "clara y prominentemente" on the site) | „En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables" — **matches `src/i18n/ui.ts`** |
+| Commission | 5 % Bricolaje, Hogar, Herramientas Eléctricas, Cocina; 2.5 % Electrodomésticos, Electrónica Móvil; 3 % all other categories. Amazon picks the category per product; balcony kits likely 3–5 % |
+| Attribution | 24 h after the click; 89 days if added to the cart within the session |
+| Minimum sales ("3 sales in 180 days") | **Not in the agreement or policies** (only blogs). May appear in sign-up; confirm then |
+| Prices / availability | Only via Amazon-provided links or the Creators API / PA API (Requisitos 2(b)). We show no Amazon prices |
+| Ratings, images, price alerts, Amazon content next to other shops | Same rules as amazon.de per the summary (Licencia 6(t), 6(y), 6(z)); not read verbatim |
+| Payout | ~60 days after month end; bank transfer from 25 €, gift card from 25 € |
+| Tag | Store ID ends in `-21`; set it as `params: { tag: … }` for merchant `amazon-es` in `data/affiliate-merchants.yaml` |
+
+A Spanish account only earns on amazon.es. amazon.de (DE/AT) needs its own PartnerNet account.
 Spanish specialist shops: still to be researched.
 
 ## Specialist balcony solar shops (secondary sources, unverified)

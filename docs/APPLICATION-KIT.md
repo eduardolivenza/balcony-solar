@@ -17,7 +17,7 @@ Program details and sources: `docs/AFFILIATE-PROGRAMS.md`.
 | Awin | Anker SOLIX (ID 32623), Solakon (5 %), Zendure, EcoFlow ES (59181) | Anker SOLIX, Zendure, Solakon, EcoFlow |
 | ADCELL | MyVoltaics (6 %), Tepto (up to 5 %) | MyVoltaics, Tepto |
 
-Amazon: wait until there is traffic (24 h cookie, no prices without API, see `docs/AFFILIATE-PROGRAMS.md`).
+Amazon.es: started first by choice (2026-12-02); see section 3b. amazon.de: later, separate account.
 
 Awin says it aims to review publisher applications within 2 working days (Awin publisher FAQ). Joining a network is only the first step: each advertiser program must then accept you separately.
 
@@ -40,6 +40,24 @@ Use honest numbers: the site went live on 2026-12-01 and has no meaningful traff
 **Traffic:** New site (live since December 2026), organic search only, no figures yet.
 
 **Categories:** Energy / Solar / Home & Garden / Electronics.
+
+## 3b. Amazon Afiliados (amazon.es)
+
+Sign up at https://afiliados.amazon.es with your Amazon.es customer account. The form asks for the websites, a preferred store ID (it gets `-21` appended), a description, topics and how you get traffic. Official terms: `docs/AFFILIATE-PROGRAMS.md`.
+
+- **Websites:** `https://solarbalcon.com` (Amazon only pays on amazon.es purchases; the Spanish pages are `/es/`).
+- **Preferred store ID:** e.g. `solarbalcon` → `solarbalcon-21`.
+- **Description (ES):**
+  > Guía independiente sobre kits solares de balcón. Un test recomienda kits según orientación, montaje, consumo y presupuesto y estima producción, ahorro y amortización. Incluye guías sobre la normativa en España y Alemania y sobre si compensa una batería, basadas en fuentes oficiales. Contenido en español, alemán e inglés.
+- **Topics:** Hogar y jardín / Bricolaje / Electrónica.
+- **Site type:** Content / comparison site.
+- **Traffic:** organic search (SEO); new site, no figures yet.
+- **How you use links:** text links in product recommendations; no prices, ratings or Amazon images; no paid search on Amazon brand terms; no email.
+
+After sign-up:
+1. Send the store ID (e.g. `solarbalcon-21`) so it goes into `data/affiliate-merchants.yaml` (`amazon-es` → `params: { tag: … }`), and `amazon-es` in `data/affiliate-networks.yaml` gets `joined: true` and `privacyUrl`.
+2. Spanish kits sold on amazon.es get `ES: { shop: amazon, url: https://www.amazon.es/dp/<ASIN>, merchant: amazon-es }`. The Amazon notice then appears automatically in the footer and on `/disclosure`.
+3. Check the first tracked link in Amazon's "Link checker" (Herramientas) inside Associates Central.
 
 ## 4. After approval
 
