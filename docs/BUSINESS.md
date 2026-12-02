@@ -20,8 +20,8 @@ training**. Confirm each affiliate program's terms before relying on them.
 ## Legal checklist before launch
 
 - [ ] Affiliate disclosure visible (done in footer and `/disclosure`)
-- [ ] Impressum / legal notice: pages built (LSSI art. 10 + § 5 DDG, read 2026-12-02); waiting for operator data in `data/operator.yaml`
-- [ ] Privacy policy: page built, same condition. No cookie banner needed while the site sets no cookies and uses no analytics
+- [x] Impressum / legal notice: live (LSSI art. 10 + § 5 DDG, read 2026-12-02); professional review pending
+- [x] Privacy policy: live. No cookie banner needed while the site sets no cookies and uses no analytics
 - [ ] No claims of hands-on testing; AI-assisted content labelled
 - [ ] Amazon / shop program terms on price display and image usage followed
 

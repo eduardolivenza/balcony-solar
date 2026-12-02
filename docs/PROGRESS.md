@@ -12,7 +12,7 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 | Real product data | 🟡 12 real kits (DE 3, ES 5, CH 4); **AT none**; most shops without affiliate program |
 | Country rules verified | ✅ Verified 2026-12-01 (`docs/RESEARCH.md`), open questions for AT and ES |
 | Affiliate programs | 🟡 Researched; link infrastructure built; application kit in `docs/APPLICATION-KIT.md`; **not applied yet** |
-| Legal notice and privacy policy | 🟡 Pages built; waiting for operator data (`data/operator.yaml`, `ready: false`) |
+| Legal notice and privacy policy | ✅ Live at `/[lang]/legal-notice/` and `/[lang]/privacy/` (texts not yet reviewed by a professional) |
 | SEO guide pages | 🟡 3: German rules (`guides/germany-rules`), Spain rules (`guides/spain-rules`), battery (`guides/battery`) |
 | SEO basics | 🟡 Sitemap, `robots.txt`, canonical + `x-default` done; **Search Console not set up** |
 | Automated checks | ✅ `pnpm test` (internal links, every build), live smoke test after deploy, weekly external-link workflow |
@@ -23,7 +23,7 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 ## Next steps (ordered)
 
 1. Submit `https://solarbalcon.com/sitemap-index.xml` in Google Search Console (and Bing Webmaster Tools).
-1a. Fill in `data/operator.yaml` → legal notice and privacy pages go live; have the texts reviewed; ask a gestor about registering the activity in Spain. Then apply (`docs/APPLICATION-KIT.md`).
+1a. Have the legal texts reviewed; ask a gestor about registering the activity in Spain. Then apply to Awin and ADCELL (`docs/APPLICATION-KIT.md`).
 2. Apply to ADCELL and Awin now that there are two guides; optionally one more guide first. Amazon only once there is traffic (180-day sales rule; see `docs/AFFILIATE-PROGRAMS.md`). Research Spanish specialist shops.
 3. Fill product gaps for brands **with** affiliate programs (Anker, Zendure, EcoFlow, Yuma, Solakon) and add Austria; re-check Kleines Kraftwerk prices after 2026-12-07 (`docs/RESEARCH.md`).
 4. Resolve open country questions (AT exactly-800-W, ES registration) and verify the Amazon.es disclosure wording.
@@ -32,6 +32,11 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 7. Later: email list for price-drop alerts; installer lead generation (€50–150/lead, unverified).
 
 ## Sessions
+
+### 2026-12-02 (7): legal pages published
+
+- Operator details entered by the user in `data/operator.yaml`; set `ready: true`. Legal notice and privacy policy built in de/en/es and linked from the footer.
+- Verified: check 0 errors, 6 unit tests, site check (26 pages, 284 links, 24 sitemap URLs); ES legal notice screenshot.
 
 ### 2026-12-02 (6): Amazon notice only with Amazon offers
 
