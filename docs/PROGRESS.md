@@ -12,7 +12,7 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 | Real product data | 🟡 12 real kits (DE 3, ES 5, CH 4); **AT none**; most shops without affiliate program |
 | Country rules verified | ✅ Verified 2026-12-01 (`docs/RESEARCH.md`), open questions for AT and ES |
 | Affiliate programs | 🟡 Researched (`docs/AFFILIATE-PROGRAMS.md`), not applied yet |
-| SEO guide pages | 🟡 1 of planned: German rules (`/[lang]/guides/germany-rules/`) |
+| SEO guide pages | 🟡 2: German rules (`guides/germany-rules`), battery (`guides/battery`) |
 | SEO basics | 🟡 Sitemap, `robots.txt`, canonical + `x-default` done; **Search Console not set up** |
 | Automated checks | ✅ `pnpm test` (internal links, every build), live smoke test after deploy, weekly external-link workflow |
 | Hosting and domain | ✅ **Live at https://solarbalcon.com** (Cloudflare Registrar + Worker custom domain in `wrangler.jsonc`), auto-deploy on push to `main`. `www` not attached yet |
@@ -22,7 +22,8 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 ## Next steps (ordered)
 
 1. Push, then submit `https://solarbalcon.com/sitemap-index.xml` in Google Search Console (and Bing Webmaster Tools). Confirm the first deploy's live check passes.
-2. Write 1–2 more guide pages (e.g. "Balkonkraftwerk mit Speicher"); then apply to ADCELL and Awin. Amazon only once there is traffic (180-day sales rule; see `docs/AFFILIATE-PROGRAMS.md`). Research Spanish specialist shops.
+2. Apply to ADCELL and Awin now that there are two guides; optionally one more guide first.
+   Recalibrate the self-consumption assumptions in `src/lib/estimate.ts` (60 % / 85 %) against the ADAC/HTW examples (33–51 % without, 73–88 % with a battery for an 880 Wp kit; see `docs/RESEARCH.md`). Needs a decision. Amazon only once there is traffic (180-day sales rule; see `docs/AFFILIATE-PROGRAMS.md`). Research Spanish specialist shops.
 3. Fill product gaps for brands **with** affiliate programs (Anker, Zendure, EcoFlow, Yuma, Solakon) and add Austria; re-check Kleines Kraftwerk prices after 2026-12-07 (`docs/RESEARCH.md`).
 4. Resolve open country questions (AT exactly-800-W, ES registration) and verify the Amazon.es disclosure wording.
 5. Add a `www.solarbalcon.com` → `solarbalcon.com` redirect (Cloudflare redirect rule).
@@ -30,6 +31,14 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 7. Later: email list for price-drop alerts; installer lead generation (€50–150/lead, unverified).
 
 ## Sessions
+
+### 2026-12-02 (2): battery guide
+
+- New guide `/[lang]/guides/battery/` (de/en/es): when a battery pays off, ADAC example table (880 Wp, 1,200 and 2,400 kWh households, with/without 2 kWh), sizing rules (≤ 1.5 kWh per kWp, HTW via ADAC; ~1 kWh per 1,000 kWh consumption, VZ Niedersachsen), costs, lifetime/safety, registration. Kit table generated from `data/products/` flags batteries above the sizing rule (3 of 4 catalogue kits; the ES kit has 9.1 kWh/kWp).
+- Sources read this session: VZ Niedersachsen (Stand 01.07.2026), ADAC (17.09.2026), plus the VZ Bundesverband page. The HTW simulator PDF could not be read as text, so HTW numbers are only cited via the ADAC. Conflict stated on the page: VZB says storage needs grid-operator registration (F.1.2), ADAC says it doesn't since May 2024.
+- Finding: the ADAC examples show much lower self-consumption without battery (33–51 %) than `estimate.ts` assumes (60 %). Not changed yet; the page says the calculator is simplified.
+- `fill()` moved to `src/i18n/utils.ts` (shared by guides). Cross-links: German rules ↔ battery guide, "How it works" → battery guide.
+- Verified: `pnpm check` 0 errors, `pnpm build`, `pnpm test` (17 pages, 152 links, 15 sitemap URLs). Screenshots: DE phone width (table fits after compacting), ES desktop dark mode.
 
 ### 2026-12-02: sitemap, German rules guide, site checks
 

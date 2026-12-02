@@ -117,3 +117,18 @@ Source URLs are in each YAML file.
 - 2,000 W inverter kits are on sale (e.g. Solarway Envertech EVT 2000); legal status not checked, excluded.
 - **Austria has no product yet**: none of the verified shops confirmed delivery to AT. Solakon, Anker, Zendure and Yuma deliver to AT but have gaps (see above). Priority for the next pass.
 - Deal prices: Kleines Kraftwerk prices end 2026-12-07. **Re-check prices after that date.**
+
+## Batteries (checked 2026-12-02)
+
+| Item | Value | Source |
+|---|---|---|
+| Extra self-use | "meistens ein Drittel mehr" of the solar power | ADAC, 17.09.2026: https://www.adac.de/rund-ums-haus/energie/versorgung/balkonkraftwerk-speicher/ |
+| Example (HTW simulator) | 880 Wp, 808 kWh/yr, 35 ct +1 %/yr, 15 yrs, kit 350 € vs 950 € with 2 kWh. 1,200 kWh household: use rate 33 % → 73 %, savings 92 → 206 €/yr, payback 4 → 5 yrs. 2,400 kWh: 51 % → 88 %, 145 → 248 €/yr, 3 → 4 yrs | ADAC (above) |
+| Sizing | ≤ 1.5 kWh per kWp (HTW, quoted by ADAC); ~1 kWh per 1,000 kWh annual consumption | ADAC; VZ Niedersachsen, Stand 01.07.2026: https://www.verbraucherzentrale-niedersachsen.de/wissen/energie/erneuerbare-energien/batteriespeicher-fuer-balkonkraftwerke-lohnt-sich-das-123659 |
+| Prices | 200–400 €/kWh, simple from < 300 € (VZ NDS); set with 1.5–2 kWh 700–1,700 € (ADAC) | both |
+| Lifetime | LFP, > 6,000 cycles, 10-yr warranty (VZ NDS); 10–15 yrs (ADAC) | both |
+| Registration | MaStR (both). Grid operator: VZ Bundesverband says F.1.2 required; ADAC says not since May 2024 | **conflict, open** |
+| Not read | HTW Stecker-Solar-Simulator documentation PDF (not extractable as text) | open |
+
+**Impact on code:** `SELF_CONSUMPTION_NO_BATTERY = 0.6` in `src/lib/estimate.ts` is higher than the ADAC examples (0.33–0.51 for 880 Wp); `0.85` with battery is within their range (0.73–0.88). Not changed yet.
+
