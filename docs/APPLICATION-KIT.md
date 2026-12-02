@@ -5,7 +5,7 @@ Program details and sources: `docs/AFFILIATE-PROGRAMS.md`.
 
 ## 1. Before applying (blockers)
 
-- [ ] **Legal notice and privacy policy live.** Fill in `data/operator.yaml` (name, business address, email, NIF; VAT ID and register only if you have them), set `ready: true`, merge. This publishes `/[lang]/legal-notice/` and `/[lang]/privacy/` and links them in the footer. Advertisers such as United Kiosk and ration1.de (Awin) reject sites without a valid Impressum and privacy policy, and Awin's terms require linking Awin's privacy policy from ours.
+- [x] **Legal notice and privacy policy live** (2026-12-02). Fill in `data/operator.yaml` (name, business address, email, NIF; VAT ID and register only if you have them), set `ready: true`, merge. This publishes `/[lang]/legal-notice/` and `/[lang]/privacy/` and links them in the footer. Advertisers such as United Kiosk and ration1.de (Awin) reject sites without a valid Impressum and privacy policy, and Awin's terms require linking Awin's privacy policy from ours.
 - [ ] **Have the legal texts reviewed.** `src/i18n/legal.ts` is an AI-assisted draft based on LSSI art. 10, § 5 DDG and the site's actual data processing (no cookies, no analytics, Cloudflare hosting). It is not legal advice.
 - [ ] **Tax and registration in Spain.** Commission income is usually an economic activity. Ask a gestor whether you need to register with Hacienda (modelo 036/037) and as autónomo, and how to invoice foreign networks (VAT). The networks will ask for your tax details for payouts. Not verified here.
 - [ ] **A contact email on the domain** (e.g. `contact@solarbalcon.com`, Cloudflare Email Routing can forward it for free; not set up yet).
