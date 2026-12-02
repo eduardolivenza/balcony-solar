@@ -76,9 +76,9 @@ The value in code is a representative pick from the city range. Railing and wall
 Research 2026-12-01: specs and prices read on the shop or manufacturer page (not search snippets).
 Many sites blocked automated reading (HTTP 403/429), which explains most gaps.
 
-**Inclusion rule:** a kit goes into `data/products/` only if modules Wp, inverter W, battery kWh and price were read on the shop page. Mounting may be empty (= no hardware included; shown as a con). Everything else is listed under "Not included" for manual follow-up.
+**Inclusion rule:** a kit goes into `data/products/` only if modules Wp, inverter W, battery kWh and price were read on the shop page (Amazon: no price allowed; the listing must be in stock instead). Mounting may be empty (= no hardware included; shown as a con). Everything else is listed under "Not included" for manual follow-up.
 
-### Included (12 kits)
+### Included (17 kits)
 
 | Country | File | Price | Notes |
 |---|---|---|---|
@@ -94,6 +94,13 @@ Many sites blocked automated reading (HTTP 403/429), which explains most gaps.
 | CH | `voltaikshop-600-trina-balkon` | CHF 638 | page shows 638–738, range not explained |
 | CH | `voltaikshop-890-nep-marstek-2-24` | CHF 1,064 | page shows 1,064–1,164; mount not specified |
 | CH | `tip-top24-ja-solar-920-growatt-noah` | CHF 1,350.96 | sale price (was 1,870.96) |
+| ES | `esunra-800-2x430-bifacial` | Amazon (no price) | amazon.es B0D4F1JTPJ; no mount |
+| ES | `esunra-800-2x430-bifacial-suelo` | Amazon | amazon.es B0H4NR16XS; ground supports |
+| ES | `svan-800-2x435-balcon` | Amazon | amazon.es B0FHHYBH24; railing hooks |
+| ES | `svan-800-2x435-jardin` | Amazon | amazon.es B0FHHX3973; ballasted ground / flat roof |
+| ES | `ecoflow-stream-800-4x250` | Amazon | amazon.es B0F1CYN4RY; 1000 Wp vs 860 W solar input |
+
+**amazon.es kits (checked 2026-12-02):** specs come only from the Amazon listings (title, bullets, "Componentes incluidos"); manufacturer pages were blocked (EcoFlow 429) or not found (ESUNRA, Svan). None of the listings mentions an anti-export device (required in Spain without surplus export), so every kit lists that as a con. ESUNRA's NEP BDM-800 inverter: datasheet excerpts in search results give 750–768 W rated vs 800 W on the listing; datasheets not readable, listing value used.
 
 Source URLs are in each YAML file.
 
@@ -112,6 +119,13 @@ Source URLs are in each YAML file.
 | Sunology PLAY/PLAYMax, Robinsun Performance 800 (ES) | — | pages blocked |
 | Technaxx TX-355 600 W (CH) | Post shop CHF 799 | no component details |
 | Digitec/Galaxus listings (CH) | — | blocked |
+| Svan Balcón 800 W, 2 × 410 W Full Black (ES) | amazon.es B0HR9SJG78, in stock | mount type unclear ("soporte de montaje para balcón") |
+| Svan 800 W, 2 × 435 W sin soporte (ES) | amazon.es B0FHHXSZJ2, in stock | complete; left out as near-duplicate of `svan-800-2x435-balcon` without mount |
+| ESUNRA 800 W, 2 × 430 W (ES), model KS00W26 | amazon.es B0HK3T9CK8, in stock | duplicate of `esunra-800-2x430-bifacial` |
+| Poolex Plug&Play 900 W, TSUN 800 W (ES) | amazon.es B0GR6GLP5M, third-party seller | mounting type unclear (tilting frame) |
+| RC MI2S-800D + 4 × 200 W flexible (ES) | amazon.es B0DV5N6PDY | mounting unclear (steel straps only) |
+| EcoFlow STREAM 2-panel kits, Anker Solarbank 2 E1600 Plus kit, Zendure SolarFlow 800 kits, Robinsun, Engel PS0800R, Sunology PLAY, Tornasol, Kaiser (ES) | amazon.es, e.g. B0F37SV74D, B0DF2GV12G, B0DXF8HKKL | "No disponible" on 2026-12-02; re-check later |
+| EcoFlow STREAM Ultra + AC Pro + 4 × 500 W (ES) | amazon.es B0F5WPTPRM | AC output 1200–2300 W, grid feed-in limit not stated |
 
 ### Market observations
 

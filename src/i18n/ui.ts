@@ -38,6 +38,9 @@ const en = {
 
   "results.none": "No kit matches all your answers. Try a higher budget or a different mounting option.",
   "results.heading": "Your top matches",
+  "results.amazonHeading": "Also available on Amazon",
+  "results.amazonNote":
+    "These kits also match your answers. We can't show Amazon prices, so they have no payback estimate and aren't ranked against the kits above.",
   "results.countryRule": "{country}: inverter limit {watts} W.",
 
   "card.modules": "{wp} Wp modules",
@@ -114,6 +117,9 @@ const de: Record<UiKey, string> = {
   "results.none":
     "Kein Set passt zu allen Antworten. Versuche ein höheres Budget oder eine andere Montageart.",
   "results.heading": "Deine besten Treffer",
+  "results.amazonHeading": "Auch bei Amazon erhältlich",
+  "results.amazonNote":
+    "Diese Sets passen ebenfalls zu deinen Antworten. Amazon-Preise dürfen wir nicht anzeigen, daher gibt es keine Amortisationsschätzung und keinen Vergleich mit den Sets oben.",
   "results.countryRule": "{country}: Wechselrichter-Grenze {watts} W.",
 
   "card.modules": "{wp} Wp Module",
@@ -189,6 +195,9 @@ const es: Record<UiKey, string> = {
   "results.none":
     "Ningún kit cumple todas tus respuestas. Prueba con un presupuesto mayor o con otro tipo de montaje.",
   "results.heading": "Tus mejores opciones",
+  "results.amazonHeading": "También disponibles en Amazon",
+  "results.amazonNote":
+    "Estos kits también encajan con tus respuestas. No podemos mostrar los precios de Amazon, así que no tienen estimación de amortización ni se comparan con los kits de arriba.",
   "results.countryRule": "{country}: límite del inversor {watts} W.",
 
   "card.modules": "Módulos de {wp} Wp",

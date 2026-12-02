@@ -1,0 +1,31 @@
+# Source: https://www.amazon.es/dp/B0H4NR16XS (Amazon listing, model KB2.2, checked 2026-12-02)
+# Components per listing: 2 × 430 W bifacial TOPCon panels, NEP 800 W microinverter, adjustable
+# aluminium ground supports ("soportes de aluminio ajustables para suelo"), 5 m grid cable.
+# NEP BDM-800: datasheet excerpts seen in search give 750–768 W rated; not readable, listing value used.
+name: ESUNRA Kit Solar Balcón 800 W, 2 × 430 W bifacial + soportes de suelo
+modulesWp: 860
+inverterW: 800
+batteryKwh: 0
+mounting: [ground]
+offers:
+  ES: { shop: amazon, url: "https://www.amazon.es/dp/B0H4NR16XS", merchant: amazon-es }
+pros:
+  en:
+    - "Adjustable ground supports included"
+    - "Bifacial TOPCon panels"
+  de:
+    - "Verstellbare Bodenhalterung enthalten"
+    - "Bifaziale TOPCon-Module"
+  es:
+    - "Incluye soportes de suelo ajustables"
+    - "Paneles bifaciales TOPCon"
+cons:
+  en:
+    - "Ground mounting only, no railing hooks"
+    - "Anti-export device not mentioned in the listing (needed in Spain without surplus export)"
+  de:
+    - "Nur Bodenmontage, keine Geländerhaken"
+    - "Einspeiseschutz im Angebot nicht erwähnt (in Spanien ohne Einspeisung nötig)"
+  es:
+    - "Solo montaje en suelo, sin ganchos para barandilla"
+    - "El anuncio no menciona sistema antivertido (necesario en España sin vertido de excedentes)"

@@ -1,0 +1,31 @@
+# Source: https://www.amazon.es/dp/B0FHHYBH24 (Amazon listing, model SSRS800WB, checked 2026-12-02)
+# Per listing: 2 × 435 W bifacial panels ("suman 870 W"), 800 W dual-MPPT microinverter, adjustable
+# balcony mount with stainless hooks fixed to the railing, 5 m cable, "No incluye batería".
+# The variant selector on Amazon labels this "Jardín"; title and bullets say balcony (used here).
+name: Svan SOLAR Kit Fotovoltaico Balcón 800 W, 2 × 435 W bifacial
+modulesWp: 870
+inverterW: 800
+batteryKwh: 0
+mounting: [railing]
+offers:
+  ES: { shop: amazon, url: "https://www.amazon.es/dp/B0FHHYBH24", merchant: amazon-es }
+pros:
+  en:
+    - "Railing mount with adjustable tilt included"
+    - "Bifacial panels"
+  de:
+    - "Geländerhalterung mit verstellbarer Neigung enthalten"
+    - "Bifaziale Module"
+  es:
+    - "Incluye soporte de barandilla con inclinación ajustable"
+    - "Paneles bifaciales"
+cons:
+  en:
+    - "No battery"
+    - "Anti-export device not mentioned in the listing (needed in Spain without surplus export)"
+  de:
+    - "Kein Speicher"
+    - "Einspeiseschutz im Angebot nicht erwähnt (in Spanien ohne Einspeisung nötig)"
+  es:
+    - "Sin batería"
+    - "El anuncio no menciona sistema antivertido (necesario en España sin vertido de excedentes)"
