@@ -1,0 +1,35 @@
+# Source: https://www.solakon.de/products/onbasic (Shopify product data /products/onbasic.js?country=AT, checked 2026-12-02)
+# Variant "Balkon / ohne Speicher / 5m" (id 55044956455238): EUR 419.99 for Austria (Germany: EUR 349.99 at 0 % VAT).
+# Per product page: 2 × 500 W modules, 1 × 800 W inverter (Marstek), balcony mount, 5 m cable.
+# Shipping policy https://www.solakon.de/policies/shipping-policy: delivers to Austria, EUR 99.99 per set
+# (freight carrier), not included in the price above.
+# Affiliate: none set up (2026-12-02).
+name: Solakon onBasic 1000 W, 2 × 500 W + Balkonhalterung
+modulesWp: 1000
+inverterW: 800 # Marstek
+batteryKwh: 0
+mounting: [railing]
+offers:
+  AT:
+    shop: specialist
+    shopName: solakon.de
+    url: "https://www.solakon.de/products/onbasic?variant=55044956455238"
+    price: 419.99
+    priceCheckedAt: 2026-12-02
+pros:
+  en:
+    - "About 1 kWp of modules on an 800 W inverter"
+    - "Balcony mount included"
+  de:
+    - "Rund 1 kWp Module an einem 800-W-Wechselrichter"
+    - "Balkonhalterung enthalten"
+  es:
+    - "Alrededor de 1 kWp de módulos con inversor de 800 W"
+    - "Incluye soporte de balcón"
+cons:
+  en:
+    - "Shipping to Austria costs extra (EUR 99.99 per set when checked)"
+  de:
+    - "Versand nach Österreich kostet extra (beim Prüfen 99,99 € pro Set)"
+  es:
+    - "El envío a Austria se cobra aparte (99,99 € por kit al comprobarlo)"

@@ -1,0 +1,29 @@
+# Source: https://www.amazon.de/dp/B0DJPMD5XF (Amazon listing, model HMK1P-800Y-NT440X2, checked 2026-12-02)
+# Sold and shipped by Amazon. In stock with delivery to Austria and to Germany (Berlin 10115) on 2026-12-02.
+# Per listing: 2 × 440 W modules, 800 W micro-inverter. Mount "separat erhältlich" (not included).
+# Not the same listing as B0F5X6GJSL (600/800 W ambiguous, see docs/RESEARCH.md "Not included").
+name: Haier Balkonkraftwerk 880 Wp, 2 × 440 W + 800 W Wechselrichter
+modulesWp: 880
+inverterW: 800
+batteryKwh: 0
+mounting: [] # mount sold separately
+offers:
+  DE: { shop: amazon, url: "https://www.amazon.de/dp/B0DJPMD5XF", merchant: amazon-de }
+  AT: { shop: amazon, url: "https://www.amazon.de/dp/B0DJPMD5XF", merchant: amazon-de }
+pros:
+  en:
+    - "Sold and shipped by Amazon"
+    - "Large appliance brand"
+  de:
+    - "Verkauf und Versand durch Amazon"
+    - "Große Hausgerätemarke"
+  es:
+    - "Vendido y enviado por Amazon"
+    - "Gran marca de electrodomésticos"
+cons:
+  en:
+    - "No mounting hardware included"
+  de:
+    - "Keine Halterung enthalten"
+  es:
+    - "No incluye soporte"
