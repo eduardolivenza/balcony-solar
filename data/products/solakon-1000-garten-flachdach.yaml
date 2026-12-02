@@ -22,11 +22,14 @@ pros:
     - "Dos módulos bifaciales tipo N de 500 Wp"
 cons:
   en:
+    - "Over 960 Wp: in Germany the product norm requires a special feed-in plug instead of a Schuko plug"
     - "Ballast weights not included"
     - "Inverter model not named in the listing"
   de:
+    - "Über 960 Wp: In Deutschland verlangt die Produktnorm statt Schuko einen speziellen Einspeise-Stecker"
     - "Beschwerungsgewichte nicht enthalten"
     - "Wechselrichter-Modell im Angebot nicht genannt"
   es:
+    - "Más de 960 Wp: en Alemania la norma de producto exige un enchufe de inyección especial en lugar de un Schuko"
     - "No incluye lastre"
     - "El anuncio no indica el modelo del inversor"

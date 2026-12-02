@@ -22,11 +22,14 @@ pros:
     - "Dos módulos bifaciales tipo N de 500 Wp"
 cons:
   en:
+    - "Over 960 Wp: in Germany the product norm requires a special feed-in plug instead of a Schuko plug"
     - "Inverter model not named in the listing"
     - "Only 3 m cable to the socket"
   de:
+    - "Über 960 Wp: In Deutschland verlangt die Produktnorm statt Schuko einen speziellen Einspeise-Stecker"
     - "Wechselrichter-Modell im Angebot nicht genannt"
     - "Nur 3 m Kabel zur Steckdose"
   es:
+    - "Más de 960 Wp: en Alemania la norma de producto exige un enchufe de inyección especial en lugar de un Schuko"
     - "El anuncio no indica el modelo del inversor"
     - "Solo 3 m de cable hasta el enchufe"

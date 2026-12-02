@@ -25,11 +25,14 @@ pros:
     - "Batería ampliable a 16 kWh"
 cons:
   en:
+    - "Over 960 Wp: in Germany the product norm requires a special feed-in plug instead of a Schuko plug"
     - "Mounting for four modules costs about 196 € extra"
     - "Needs a lot of space"
   de:
+    - "Über 960 Wp: In Deutschland verlangt die Produktnorm statt Schuko einen speziellen Einspeise-Stecker"
     - "Halterung für vier Module kostet ca. 196 € extra"
     - "Braucht viel Platz"
   es:
+    - "Más de 960 Wp: en Alemania la norma de producto exige un enchufe de inyección especial en lugar de un Schuko"
     - "El soporte para cuatro módulos cuesta unos 196 € extra"
     - "Necesita mucho espacio"
