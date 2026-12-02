@@ -48,13 +48,13 @@ export async function getAffiliateMerchants(): Promise<Merchant[]> {
 }
 
 /**
- * True if any product has an Amazon offer. The Amazon Associate notice is shown only
- * then: claiming to be an Amazon partner without Amazon links would be inaccurate.
+ * True once an Amazon network (id starting with "amazon") is joined in
+ * data/affiliate-networks.yaml. The Amazon Associate notice is shown only then:
+ * the Associates agreement (cl. 5) requires it on the site, and claiming to be an
+ * Amazon partner without an account would be inaccurate.
  */
-export async function hasAmazonOffers(): Promise<boolean> {
-  return (await getCollection("products")).some((e) =>
-    Object.values(e.data.offers).some((o) => o?.shop === "amazon"),
-  );
+export async function isAmazonAssociate(): Promise<boolean> {
+  return (await getAffiliateNetworks()).some((n) => n.id.startsWith("amazon") && n.joined);
 }
 
 /**

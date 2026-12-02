@@ -11,7 +11,7 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 | Amazon-compliant price display | ✅ Amazon offers show no price; mandatory notice in footer and disclosure |
 | Real product data | 🟡 12 real kits (DE 3, ES 5, CH 4); **AT none**; most shops without affiliate program |
 | Country rules verified | ✅ Verified 2026-12-01 (`docs/RESEARCH.md`), open questions for AT and ES |
-| Affiliate programs | 🟡 Researched; link infrastructure built; application kit in `docs/APPLICATION-KIT.md`; **not applied yet** |
+| Affiliate programs | 🟡 **Amazon.es joined** (`solarbalcon-21`), no amazon.es products yet; Awin/ADCELL not applied |
 | Legal notice and privacy policy | ✅ Live at `/[lang]/legal-notice/` and `/[lang]/privacy/` (texts not yet reviewed by a professional) |
 | SEO guide pages | 🟡 3: German rules (`guides/germany-rules`), Spain rules (`guides/spain-rules`), battery (`guides/battery`) |
 | SEO basics | ✅ Sitemap, `robots.txt`, canonical + `x-default`; sitemap submitted in Google Search Console (Domain property, 2026-12-02) |
@@ -22,7 +22,7 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 
 ## Next steps (ordered)
 
-1. Sign up for Amazon Afiliados (amazon.es) (`docs/APPLICATION-KIT.md` §3b), send the store ID; add amazon.es kits. Optional: Bing Webmaster Tools import from Search Console.
+1. Add kits sold on amazon.es (research running) so the tag earns. Optional: Bing Webmaster Tools import from Search Console.
 1a. Have the legal texts reviewed; ask a gestor about registering the activity in Spain. Then apply to Awin and ADCELL (`docs/APPLICATION-KIT.md`).
 2. Apply to ADCELL and Awin now that there are two guides; optionally one more guide first. Amazon only once there is traffic (180-day sales rule; see `docs/AFFILIATE-PROGRAMS.md`). Research Spanish specialist shops.
 3. Fill product gaps for brands **with** affiliate programs (Anker, Zendure, EcoFlow, Yuma, Solakon) and add Austria; re-check Kleines Kraftwerk prices after 2026-12-07 (`docs/RESEARCH.md`).
@@ -32,6 +32,12 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 7. Later: email list for price-drop alerts; installer lead generation (€50–150/lead, unverified).
 
 ## Sessions
+
+### 2026-12-02 (10): Amazon.es store ID
+
+- User signed up for Amazon Afiliados; store ID `solarbalcon-21`. Network `amazon-es` joined (privacy link `amazon.es/privacidad`), merchant tag set.
+- The Amazon notice is now tied to a joined Amazon network (`isAmazonAssociate()`, replaces `hasAmazonOffers()`): the agreement requires it on the site and it's now true.
+- Verified: build, 7 unit tests, site check; notice in ES/DE footer and ES disclosure; privacy page lists Amazon Afiliados; a temporary amazon.es test offer got `?tag=solarbalcon-21` (removed again).
 
 ### 2026-12-02 (9): Amazon.es preparation
 

@@ -76,7 +76,7 @@ Official sources (verified 2026-12-02):
 | Prices / availability | Only via Amazon-provided links or the Creators API / PA API (Requisitos 2(b)). We show no Amazon prices |
 | Ratings, images, price alerts, Amazon content next to other shops | Same rules as amazon.de per the summary (Licencia 6(t), 6(y), 6(z)); not read verbatim |
 | Payout | ~60 days after month end; bank transfer from 25 €, gift card from 25 € |
-| Tag | Store ID ends in `-21`; set it as `params: { tag: … }` for merchant `amazon-es` in `data/affiliate-merchants.yaml` |
+| Tag | **`solarbalcon-21`** (signed up 2026-12-02), set for merchant `amazon-es` in `data/affiliate-merchants.yaml` |
 
 A Spanish account only earns on amazon.es. amazon.de (DE/AT) needs its own PartnerNet account.
 Spanish specialist shops: still to be researched.
@@ -119,4 +119,4 @@ Overview of 117 PV programs: https://www.affiliate-marketing.de/partnerprogramme
 
 1. **Specialist shops are the main revenue source** (5–10%, 30-day cookies; shops can show their own prices and allow price alerts). Join **ADCELL** and **Awin** first, since they cover several shops with one account.
 2. **Amazon is secondary**: it converts well (people trust it and already have accounts), but pays 2.5–5%, tracks for only 24 hours, and restricts showing prices.
-3. Before the first Amazon link goes live: don't show Amazon prices, ratings or images without the API. The mandatory notice appears automatically in the footer and `/disclosure` once a product has an Amazon offer (`hasAmazonOffers()`); check the amazon.es wording first.
+3. Before the first Amazon link goes live: don't show Amazon prices, ratings or images without the API. The mandatory notice appears in the footer and `/disclosure` while an Amazon network is joined (`isAmazonAssociate()`); the amazon.es wording is verified.

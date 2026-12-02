@@ -8,6 +8,7 @@ adcell:
   joined: false
 amazon-es:
   name: Amazon Afiliados (amazon.es)
-  joined: false
-  # When joined: privacyUrl: https://www.amazon.es/privacidad (redirects to Amazon.es's privacy
-  # notice help page; content not loadable by script on 2026-12-02, check it in a browser)
+  joined: true # store ID solarbalcon-21, signed up 2026-12-02
+  # Redirects to Amazon.es's privacy notice help page; content not loadable by script on
+  # 2026-12-02, check it in a browser.
+  privacyUrl: https://www.amazon.es/privacidad
