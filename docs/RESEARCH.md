@@ -52,8 +52,10 @@ The value in code is a representative pick from the city range. Railing and wall
 | Item | Value in code | Source | Confidence |
 |---|---|---|---|
 | Limit | 800 W in code (**not** a legal cap) | Spain has **no dedicated plug-in regime**. IDAE FAQ v2, 31.03.2023: https://www.idae.es/sites/default/files/documentos/idae/tecnologias/energias_renovables/OFICINA-de-AUTOCONSUMO/2023-03-31-99_preguntas_FAQ_v2.pdf. ≤ 800 VA, no surplus export, existing circuit: no installer or CIE needed, but an anti-export device (antivertido) is required. > 800 VA: dedicated circuit, licensed installer, CIE. Any surplus export: dedicated circuit with type A RCD, installer, CIE | verified |
-| Registration | Via autonomous community to national register (RADNE), linked to the CIE. Whether a no-CIE plug-in kit must register: **not clearly stated** | IDAE FAQ | open |
-| Pending | Reform of RD 244/2019 in draft since Oct 2025, not approved as of Nov 2026 | energias-renovables.com | secondary |
+| Registration | Via autonomous community to national register (RADNE), linked to the CIE. With a (voluntary) dedicated circuit registration is mandatory (FAQ Q39, re-read 2026-12-02). Whether a no-CIE plug-in kit must register: **not clearly stated** | IDAE FAQ | open |
+| Exactly 800 VA | FAQ says "superior a 800 VA" and "menores de 800 VA"; exactly 800 VA not addressed. Most kits have 800 W inverters | IDAE FAQ Q39 | **open** |
+| Other (FAQ, re-read 2026-12-02) | No-export installations exempt from access/connection permits (Q40); ≤ 100 kW LV exempt from prior administrative authorisation (Q22); building permit is municipal, mostly simplified to comunicación previa, fees possible (Q23–24); CE marking (Q32); VAT applies, no producer tax duties without sale (Q92); municipal tax bonuses up to 95 % at council discretion (Q93) | IDAE FAQ | verified |
+| Pending | Reform of RD 244/2019 in draft since Oct 2025, not approved as of Nov 2026. Search 2026-12-02: no approved change found (only commercial sites, contradicting each other) | energias-renovables.com; web search | secondary |
 | Electricity price | €0.25/kWh | Eurostat H1 2026: €0.2509 | verified |
 | Yield | 1,550 kWh/kWp | PVGIS: Bilbao 1,171, Madrid 1,620, Seville 1,672 | verified |
 | Not found | Official rule on Schuko plugs; condominium consent specific to plug-in kits | | open |
