@@ -22,8 +22,7 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 ## Next steps (ordered)
 
 1. Push, then submit `https://solarbalcon.com/sitemap-index.xml` in Google Search Console (and Bing Webmaster Tools). Confirm the first deploy's live check passes.
-2. Apply to ADCELL and Awin now that there are two guides; optionally one more guide first.
-   Recalibrate the self-consumption assumptions in `src/lib/estimate.ts` (60 % / 85 %) against the ADAC/HTW examples (33–51 % without, 73–88 % with a battery for an 880 Wp kit; see `docs/RESEARCH.md`). Needs a decision. Amazon only once there is traffic (180-day sales rule; see `docs/AFFILIATE-PROGRAMS.md`). Research Spanish specialist shops.
+2. Apply to ADCELL and Awin now that there are two guides; optionally one more guide first. Amazon only once there is traffic (180-day sales rule; see `docs/AFFILIATE-PROGRAMS.md`). Research Spanish specialist shops.
 3. Fill product gaps for brands **with** affiliate programs (Anker, Zendure, EcoFlow, Yuma, Solakon) and add Austria; re-check Kleines Kraftwerk prices after 2026-12-07 (`docs/RESEARCH.md`).
 4. Resolve open country questions (AT exactly-800-W, ES registration) and verify the Amazon.es disclosure wording.
 5. Add a `www.solarbalcon.com` → `solarbalcon.com` redirect (Cloudflare redirect rule).
@@ -31,6 +30,14 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 7. Later: email list for price-drop alerts; installer lead generation (€50–150/lead, unverified).
 
 ## Sessions
+
+### 2026-12-02 (3): consumption-based self-consumption
+
+- Replaced the fixed 60 % / 85 % self-consumption in `src/lib/estimate.ts` with `selfUseShare()` (ADAC/HTW points, interpolated by production/consumption ratio). Decision in `docs/DECISIONS.md`.
+- First unit tests (`src/lib/estimate.test.ts`, `node --test`); `pnpm test` now runs them before the site check, so CI runs them too.
+- "How it works" and the battery guide now describe the ranges (33–51 % / 73–88 %), filled from the code.
+- Before/after quiz comparison (south, railing, budget 5,000): results now change with consumption. Example DE 1,200 kWh: Duo ABC 1000 savings 175 → 99 €/yr, payback 1.8 → 3.2 years; Quattro XL with battery 248 → 215 €/yr. DE 2,500 kWh: Duo 175 → 149 €/yr.
+- Verified: `pnpm check` 0 errors, build OK, 4 unit tests pass, site check OK; new logic present in the quiz bundle.
 
 ### 2026-12-02 (2): battery guide
 
