@@ -154,7 +154,8 @@ const es: Record<UiKey, string> = {
   "nav.language": "Idioma",
 
   "footer.affiliate": "Recibimos una comisión por algunos enlaces, sin coste adicional para ti.",
-  // Amazon.es wording — unverified, from training; confirm in Amazon Afiliados terms.
+  // Amazon.es wording verified 2026-12-02: Acuerdo Operativo cláusula 5 (updated 15 Oct 2025),
+  // https://afiliados.amazon.es/help/operating/agreement
   "footer.amazon":
     "En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.",
   "footer.learnMore": "Más información",

@@ -6,3 +6,8 @@ awin:
 adcell:
   name: ADCELL
   joined: false
+amazon-es:
+  name: Amazon Afiliados (amazon.es)
+  joined: false
+  # When joined: privacyUrl: https://www.amazon.es/privacidad (redirects to Amazon.es's privacy
+  # notice help page; content not loadable by script on 2026-12-02, check it in a browser)

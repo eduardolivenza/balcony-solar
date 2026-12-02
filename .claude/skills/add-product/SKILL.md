@@ -20,10 +20,10 @@ offers:
   DE:
     shop: specialist
     shopName: Shop Name
-    url: "https://…"               # affiliate link
+    url: "https://…"               # plain product URL; add merchant: <id> if it has a program
     price: 499
     priceCheckedAt: 2026-12-05
-  ES: { shop: amazon, url: "https://…" }   # no price for Amazon!
+  ES: { shop: amazon, url: "https://www.amazon.es/dp/ASIN", merchant: amazon-es }   # no price for Amazon!
 pros:                              # always quoted block lists (see rule 10)
   en:
     - "Short fact"
@@ -51,7 +51,7 @@ cons:
 4. **Amazon offers** (`shop: "amazon"`) have **no price**: Amazon policy forbids showing prices, ratings or images without its API. The schema rejects a price. Use the right store per country (amazon.de for DE/AT, amazon.es for ES) and the matching partner tag.
 5. **Specialist offers** (`shop: "specialist"`) need `shopName`, `price` in the country's currency (see `data/countries.yaml`), and `priceCheckedAt` (ISO date). The UI shows the date next to the price.
 6. **Inverter limits:** a kit whose `inverterW` is above a country's `maxInverterW` is filtered out for that country automatically. Don't change limits to make a product appear.
-7. **Affiliate link:** use the exact tracking link from the affiliate dashboard. If the user hasn't joined the program yet, leave `"#"` with `# TODO: affiliate link`.
+7. **Affiliate link:** keep the plain product URL in `url` (canonical, e.g. `https://www.amazon.es/dp/<ASIN>`) and set `merchant: <id>` if the shop is in `data/affiliate-merchants.yaml`. The build turns it into the tracked link once the network is joined and the merchant has a `deeplink` or `params` (Amazon tag). Never paste tracking links into product files.
 8. **Pros and cons in every language** (`en`, `de`, `es`, …; the schema requires all). Short, factual, based on specs (e.g. "No battery"). No claims of testing.
 9. **Mounting:** list only types supported by included hardware or a listed official accessory. If none is included, use `mounting: []` and add a con like "No mounting hardware included".
 10. **Quote every pros/cons item** and use block lists (`- "…"`). In `[a, b]` lists, a decimal comma ("2,24 kWh") silently splits one item into two. The schema fails if languages have different item counts.

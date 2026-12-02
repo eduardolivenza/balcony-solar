@@ -14,7 +14,7 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 | Affiliate programs | 🟡 Researched; link infrastructure built; application kit in `docs/APPLICATION-KIT.md`; **not applied yet** |
 | Legal notice and privacy policy | ✅ Live at `/[lang]/legal-notice/` and `/[lang]/privacy/` (texts not yet reviewed by a professional) |
 | SEO guide pages | 🟡 3: German rules (`guides/germany-rules`), Spain rules (`guides/spain-rules`), battery (`guides/battery`) |
-| SEO basics | 🟡 Sitemap, `robots.txt`, canonical + `x-default` done; **Search Console not set up** |
+| SEO basics | ✅ Sitemap, `robots.txt`, canonical + `x-default`; sitemap submitted in Google Search Console (Domain property, 2026-12-02) |
 | Automated checks | ✅ `pnpm test` (internal links, every build), live smoke test after deploy, weekly external-link workflow |
 | Hosting and domain | ✅ **Live at https://solarbalcon.com** (Cloudflare Registrar + Worker custom domain in `wrangler.jsonc`), auto-deploy on push to `main`. `www` not attached yet |
 | Analytics and click tracking | ❌ Not set up |
@@ -22,7 +22,7 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 
 ## Next steps (ordered)
 
-1. Submit `https://solarbalcon.com/sitemap-index.xml` in Google Search Console (and Bing Webmaster Tools).
+1. Sign up for Amazon Afiliados (amazon.es) (`docs/APPLICATION-KIT.md` §3b), send the store ID; add amazon.es kits. Optional: Bing Webmaster Tools import from Search Console.
 1a. Have the legal texts reviewed; ask a gestor about registering the activity in Spain. Then apply to Awin and ADCELL (`docs/APPLICATION-KIT.md`).
 2. Apply to ADCELL and Awin now that there are two guides; optionally one more guide first. Amazon only once there is traffic (180-day sales rule; see `docs/AFFILIATE-PROGRAMS.md`). Research Spanish specialist shops.
 3. Fill product gaps for brands **with** affiliate programs (Anker, Zendure, EcoFlow, Yuma, Solakon) and add Austria; re-check Kleines Kraftwerk prices after 2026-12-07 (`docs/RESEARCH.md`).
@@ -32,6 +32,13 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 7. Later: email list for price-drop alerts; installer lead generation (€50–150/lead, unverified).
 
 ## Sessions
+
+### 2026-12-02 (9): Amazon.es preparation
+
+- User submitted the sitemap in Google Search Console (Domain property needs the full sitemap URL).
+- User chose to start monetization with Amazon Afiliados (amazon.es). Official ES agreement, policies and commission table read: the Spanish disclosure in `ui.ts` matches clause 5 verbatim (now marked verified); 5 % Bricolaje/Hogar, 3 % other; 24 h / 89 days; no "3 sales in 180 days" rule in the official texts; payout from 25 €. Details in `docs/AFFILIATE-PROGRAMS.md`.
+- Merchants can now use `params` (query parameters) instead of a deep-link template, for Amazon's `tag`. Network `amazon-es` and merchant `amazon-es` added (not joined, no tag yet). Unit test added (7 total).
+- `docs/APPLICATION-KIT.md` §3b: Amazon sign-up texts (ES); `add-product` skill: keep plain URLs + `merchant:` instead of tracking links.
 
 ### 2026-12-02 (8): live check no longer misses new pages
 
