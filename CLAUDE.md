@@ -15,7 +15,7 @@ affiliate tags.
 
 - Astro 7 (static output), TypeScript, pnpm. No backend, no runtime AI calls.
 - TypeScript is pinned to **6.x** because `astro check` does not support TS 7.
-- Commands: `pnpm dev` (http://localhost:4321), `pnpm build`, `pnpm check`, `pnpm test` (internal links/sitemap on `dist/`, run after build), `pnpm test:live`, `pnpm test:external`. See the `dev-server` skill.
+- Commands: `pnpm dev` (http://localhost:4321), `pnpm build`, `pnpm check`, `pnpm test` (internal links/sitemap on `dist/`, run after build), `pnpm test:live`, `pnpm test:external`, `pnpm recheck:list` (checklist of all offers and sources). See the `dev-server` skill.
 - **Hosting:** Cloudflare Workers with static assets (`wrangler.jsonc`, serves `dist/`, unknown URLs get `404.html`). Deployed by GitHub Actions (`.github/workflows/deploy.yml`) on every push to `main`; PRs only check and build. Needs repo secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and variable `SITE_URL`.
 - pnpm only runs install scripts for packages in `allowBuilds` (`pnpm-workspace.yaml`): currently `esbuild`, `workerd`.
 
@@ -72,3 +72,4 @@ affiliate tags.
 - `add-product`: add or update a kit in the catalogue safely.
 - `write-guide-page`: create an SEO guide or comparison page following the honesty rules.
 - `session-log`: record what was done in `docs/PROGRESS.md` at the end of a session.
+- `recheck-products`: weekly recheck of every offer (stock, specs, specialist prices, sources) in the built-in browser; opens a PR, never merges. Runs as a weekly scheduled task in the Claude desktop app on this PC; checklist from `pnpm recheck:list` (`scripts/list-offers.mjs`).

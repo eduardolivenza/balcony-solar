@@ -10,7 +10,8 @@
     "check": "astro check",
     "test": "node --test src/lib/*.test.ts && node scripts/check-site.mjs",
     "test:live": "node scripts/check-site.mjs --live https://solarbalcon.com",
-    "test:external": "node scripts/check-site.mjs --external"
+    "test:external": "node scripts/check-site.mjs --external",
+    "recheck:list": "node scripts/list-offers.mjs"
   },
   "packageManager": "pnpm@12.16.1",
   "dependencies": {
@@ -20,6 +21,7 @@
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "typescript": "^6.0.3",
-    "wrangler": "4.170.0"
+    "wrangler": "4.170.0",
+    "yaml": "^2.9.1"
   }
 }
