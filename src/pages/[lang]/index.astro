@@ -1,9 +1,11 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
 import Base from "../../layouts/Base.astro";
+import HeroIllustration from "../../components/HeroIllustration.astro";
 import { getCountries, getProducts } from "../../lib/data";
+import { compass, icons } from "../../lib/icons";
 import { defaultCountry, locales, type Locale } from "../../i18n/locales";
-import { countryName, useTranslations } from "../../i18n/utils";
+import { countryName, formatMoney, formatNumber, useTranslations } from "../../i18n/utils";
 
 export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
@@ -13,62 +15,111 @@ const locale = Astro.params.lang as Locale;
 const t = useTranslations(locale);
 const countries = await getCountries();
 const products = await getProducts();
+
+const startCountry = defaultCountry[locale];
+const defaults = { consumption: 2500, budget: 800 };
+const orientations = ["south", "east-west", "north"] as const;
+const mountings = ["railing", "wall", "ground", "flat-roof"] as const;
 ---
 
 <Base locale={locale} path="" title={t("home.title")} description={t("home.description")}>
-  <h1>{t("home.h1")}</h1>
-  <p class="lead">{t("home.lead")}</p>
-  <p class="new-here"><a href={getRelativeLocaleUrl(locale, "how-it-works")}>{t("home.newHere")}</a></p>
+  <section class="hero">
+    <div class="hero-text">
+      <p class="pill"><span set:html={icons.sun} />{t("hero.badge")}</p>
+      <h1>{t("home.h1")}</h1>
+      <p class="lead">{t("home.lead")}</p>
+      <ul class="points">
+        <li><span set:html={icons.check} />{t("hero.point1")}</li>
+        <li><span set:html={icons.check} />{t("hero.point2")}</li>
+        <li><span set:html={icons.check} />{t("hero.point3")}</li>
+      </ul>
+      <div class="hero-actions">
+        <a class="btn" href="#quiz">{t("hero.cta")}</a>
+        <a class="new-here" href={getRelativeLocaleUrl(locale, "how-it-works")}>{t("home.newHere")}</a>
+      </div>
+    </div>
+    <div class="hero-art-wrap"><HeroIllustration alt={t("hero.imageAlt")} /></div>
+  </section>
 
   <form id="quiz">
-    <label>
-      {t("quiz.country")}
-      <select name="country">
+    <fieldset class="step">
+      <legend><span class="num">1</span>{t("quiz.country")}</legend>
+      <div class="tiles tiles-country">
         {
           Object.keys(countries).map((code) => (
-            <option value={code} selected={code === defaultCountry[locale]}>
-              {countryName(locale, code)}
-            </option>
+            <label class="tile">
+              <input type="radio" name="country" value={code} checked={code === startCountry} />
+              <span class="tile-body">
+                <span class="code">{code}</span>
+                <span>{countryName(locale, code)}</span>
+              </span>
+            </label>
           ))
         }
-      </select>
-    </label>
+      </div>
+    </fieldset>
 
-    <label>
-      {t("quiz.orientation")}
-      <select name="orientation">
-        <option value="south">{t("orientation.south")}</option>
-        <option value="east-west">{t("orientation.east-west")}</option>
-        <option value="north">{t("orientation.north")}</option>
-      </select>
-    </label>
+    <fieldset class="step">
+      <legend><span class="num">2</span>{t("quiz.orientation")}</legend>
+      <div class="tiles tiles-3">
+        {
+          orientations.map((o, i) => (
+            <label class="tile">
+              <input type="radio" name="orientation" value={o} checked={i === 0} />
+              <span class="tile-body tile-col">
+                <span set:html={compass(o)} />
+                <span>{t(`orientation.${o}`)}</span>
+              </span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
 
-    <label>
-      {t("quiz.mounting")}
-      <select name="mounting">
-        <option value="railing">{t("mounting.railing")}</option>
-        <option value="wall">{t("mounting.wall")}</option>
-        <option value="ground">{t("mounting.ground")}</option>
-        <option value="flat-roof">{t("mounting.flat-roof")}</option>
-      </select>
-    </label>
+    <fieldset class="step">
+      <legend><span class="num">3</span>{t("quiz.mounting")}</legend>
+      <div class="tiles tiles-4">
+        {
+          mountings.map((m, i) => (
+            <label class="tile">
+              <input type="radio" name="mounting" value={m} checked={i === 0} />
+              <span class="tile-body tile-col">
+                <span class="big-icon" set:html={icons[m]} />
+                <span>{t(`mounting.${m}`)}</span>
+              </span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
 
-    <label>
-      {t("quiz.consumption")}
-      <input name="consumption" type="number" min="500" max="20000" step="100" value="2500" />
-    </label>
+    <fieldset class="step">
+      <legend><span class="num">4</span>{t("quiz.consumption")}</legend>
+      <div class="range">
+        <input name="consumption" type="range" min="500" max="8000" step="100" value={defaults.consumption} aria-describedby="consumption-hint" />
+        <output id="consumption-out">{formatNumber(locale, defaults.consumption)} kWh</output>
+      </div>
+      <p class="hint" id="consumption-hint">{t("quiz.consumptionHint")}</p>
+    </fieldset>
 
-    <label>
-      {t("quiz.budget")}
-      <input name="budget" type="number" min="100" max="5000" step="50" value="800" />
-    </label>
+    <fieldset class="step">
+      <legend><span class="num">5</span>{t("quiz.budget")}</legend>
+      <div class="range">
+        <input name="budget" type="range" min="100" max="5000" step="50" value={defaults.budget} />
+        <output id="budget-out">{formatMoney(locale, defaults.budget, countries[startCountry].currency)}</output>
+      </div>
+    </fieldset>
 
-    <label class="check">
-      <input name="battery" type="checkbox" />
-      {t("quiz.battery")}
-    </label>
+    <fieldset class="step">
+      <legend><span class="num">6</span>{t("badge.battery")}</legend>
+      <label class="switch">
+        <input name="battery" type="checkbox" />
+        <span class="track" aria-hidden="true"><span class="thumb"></span></span>
+        <span class="switch-text"><span class="big-icon" set:html={icons.battery} />{t("quiz.battery")}</span>
+      </label>
+    </fieldset>
 
-    <button type="submit">{t("quiz.submit")}</button>
+    <button type="submit" class="btn btn-big">{t("quiz.submit")}</button>
   </form>
 
   <section id="results" aria-live="polite"></section>
@@ -79,6 +130,7 @@ const products = await getProducts();
   import { recommend, type Estimate, type QuizAnswers } from "../../lib/estimate";
   import type { Country, CountryCode } from "../../lib/country";
   import type { Product } from "../../lib/product";
+  import { icons } from "../../lib/icons";
   import { isLocale, defaultLocale, type Locale } from "../../i18n/locales";
   import { countryName, formatDate, formatMoney, formatNumber, useTranslations } from "../../i18n/utils";
 
@@ -91,20 +143,43 @@ const products = await getProducts();
   );
   const form = document.querySelector<HTMLFormElement>("#quiz")!;
   const results = document.querySelector<HTMLElement>("#results")!;
+  const consumptionOut = document.querySelector<HTMLOutputElement>("#consumption-out")!;
+  const budgetOut = document.querySelector<HTMLOutputElement>("#budget-out")!;
+
+  /** Payback bar scale in years. */
+  const PAYBACK_SCALE_YEARS = 10;
 
   // Escape text that ends up in innerHTML.
   const esc = (s: string) =>
     s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-  function card(r: Estimate, currency: string): string {
+  const currentCountry = () => countries[new FormData(form).get("country") as CountryCode];
+
+  function updateOutputs() {
+    const d = new FormData(form);
+    consumptionOut.value = `${formatNumber(locale, Number(d.get("consumption")))} kWh`;
+    budgetOut.value = formatMoney(locale, Number(d.get("budget")), currentCountry().currency);
+  }
+  form.addEventListener("input", updateOutputs);
+  updateOutputs();
+
+  function card(r: Estimate, currency: string, badges: string[]): string {
     const p = r.product;
     const o = r.offer;
     const shop = o.shop === "amazon" ? "Amazon" : o.shopName;
-    const specs = [
-      t("card.modules", { wp: formatNumber(locale, p.modulesWp) }),
-      t("card.inverter", { w: formatNumber(locale, p.inverterW) }),
-      ...(p.batteryKwh ? [t("card.battery", { kwh: formatNumber(locale, p.batteryKwh, 1) })] : []),
-    ].join(" · ");
+
+    const chips = [
+      `<span class="chip">${icons.panel}${esc(t("card.modules", { wp: formatNumber(locale, p.modulesWp) }))}</span>`,
+      `<span class="chip">${icons.bolt}${esc(t("card.inverter", { w: formatNumber(locale, p.inverterW) }))}</span>`,
+      ...(p.batteryKwh ? [`<span class="chip">${icons.battery}${esc(t("card.battery", { kwh: formatNumber(locale, p.batteryKwh, 1) }))}</span>`] : []),
+    ].join("");
+    // `mounting` lists types supported by included hardware *or* an official accessory
+    // (see add-product skill), so it's labelled "options", not "included"; cons say what costs extra.
+    const mountingChips = p.mounting.length
+      ? `<span class="chips-label">${esc(t("card.mounting"))}:</span>` +
+        p.mounting.map((m) => `<span class="chip">${icons[m]}${esc(t(`mounting.${m}`))}</span>`).join("")
+      : `<span class="chip chip-muted">${esc(t("card.mountingNone"))}</span>`;
+
     // Amazon prices may only be shown via Amazon's API (docs/AFFILIATE-PROGRAMS.md).
     const price =
       o.shop === "amazon"
@@ -114,25 +189,52 @@ const products = await getProducts();
       o.shop === "specialist"
         ? `<p class="muted small">${esc(t("card.priceNote", { date: formatDate(locale, o.priceCheckedAt) }))}</p>`
         : "";
+
     const payback =
       r.paybackYears === null
-        ? t("card.paybackUnknown")
-        : t("card.paybackValue", { years: formatNumber(locale, r.paybackYears, 1) });
+        ? `<dd>${esc(t("card.paybackUnknown"))}</dd>`
+        : `<dd>${esc(t("card.paybackValue", { years: formatNumber(locale, r.paybackYears, 1) }))}</dd>`;
+    const bar =
+      r.paybackYears === null
+        ? ""
+        : `<div class="payback" role="img" aria-label="${esc(t("card.paybackScale"))}: ${esc(t("card.paybackValue", { years: formatNumber(locale, r.paybackYears, 1) }))}">
+             <div class="payback-fill" style="width:${Math.min(100, (r.paybackYears / PAYBACK_SCALE_YEARS) * 100).toFixed(1)}%"></div>
+             <span class="tick" style="left:50%"></span>
+           </div>
+           <div class="payback-axis" aria-hidden="true"><span>0</span><span>${PAYBACK_SCALE_YEARS / 2}</span><span>${PAYBACK_SCALE_YEARS}</span></div>`;
+
+    const list = (items: string[], cls: string, icon: string) =>
+      `<ul class="${cls}">${items.map((i) => `<li>${icon}<span>${esc(i)}</span></li>`).join("")}</ul>`;
 
     return `
       <article class="card">
+        ${badges.length ? `<div class="badges">${badges.join("")}</div>` : ""}
         <h3>${esc(p.name)}</h3>
-        <p>${esc(specs)}</p>
-        <dl>
-          <div><dt>${esc(t("card.price"))}</dt><dd>${esc(price)}</dd></div>
-          <div><dt>${esc(t("card.yield"))}</dt><dd>${esc(t("card.yieldValue", { kwh: formatNumber(locale, r.annualYieldKwh) }))}</dd></div>
-          <div><dt>${esc(t("card.savings"))}</dt><dd>${esc(t("card.savingsValue", { amount: formatMoney(locale, r.annualSavings, currency) }))}</dd></div>
-          <div><dt>${esc(t("card.payback"))}</dt><dd>${esc(payback)}</dd></div>
+        <div class="chips">${chips}</div>
+        <div class="chips chips-mounting">${mountingChips}</div>
+        <dl class="stats">
+          <div class="stat"><dt>${esc(t("card.price"))}</dt><dd>${esc(price)}</dd></div>
+          <div class="stat"><dt>${esc(t("card.yield"))}</dt><dd>${esc(t("card.yieldValue", { kwh: formatNumber(locale, r.annualYieldKwh) }))}</dd></div>
+          <div class="stat stat-good"><dt>${esc(t("card.savings"))}</dt><dd>${esc(t("card.savingsValue", { amount: formatMoney(locale, r.annualSavings, currency) }))}</dd></div>
+          <div class="stat"><dt>${esc(t("card.payback"))}</dt>${payback}</div>
         </dl>
+        ${bar}
         ${priceNote}
-        <p><strong>${esc(t("card.pros"))}:</strong> ${esc(p.pros[locale].join(", "))}<br/><strong>${esc(t("card.cons"))}:</strong> ${esc(p.cons[locale].join(", "))}</p>
-        <a class="cta" href="${esc(o.url)}" rel="sponsored nofollow noopener" target="_blank">${esc(t("card.cta", { shop }))}</a>
+        <div class="proscons">
+          <div><h4>${esc(t("card.pros"))}</h4>${list(p.pros[locale], "pros", icons.check)}</div>
+          <div><h4>${esc(t("card.cons"))}</h4>${list(p.cons[locale], "cons", icons.minus)}</div>
+        </div>
+        <a class="cta" href="${esc(o.url)}" rel="sponsored nofollow noopener" target="_blank">${esc(t("card.cta", { shop }))}${icons.external}</a>
       </article>`;
+  }
+
+  const badge = (text: string, cls = "") => `<span class="badge ${cls}">${text}</span>`;
+
+  function badgesFor(r: Estimate, isBest: boolean): string[] {
+    return [
+      ...(isBest ? [badge(`${icons.trophy}${esc(t("badge.best"))}`, "badge-best")] : []),
+      ...(r.product.batteryKwh ? [badge(`${icons.battery}${esc(t("badge.battery"))}`)] : []),
+    ];
   }
 
   form.addEventListener("submit", (e) => {
@@ -150,95 +252,537 @@ const products = await getProducts();
     const { top, amazon } = recommend(products, country, answers);
 
     if (top.length === 0) {
-      results.innerHTML = `<p>${esc(t("results.none"))}</p>`;
-      return;
+      results.innerHTML = `<p class="notice">${icons.info}<span>${esc(t("results.none"))}</span></p>`;
+    } else {
+      const rule = t("results.countryRule", {
+        country: countryName(locale, country.code),
+        watts: formatNumber(locale, country.maxInverterW),
+      });
+      // "Best payback" only for a kit with a known payback in first place.
+      const bestIsPriced = top[0].paybackYears !== null;
+      results.innerHTML =
+        `<h2>${esc(t("results.heading"))}</h2>
+         <p class="notice">${icons.info}<span>${esc(rule)} ${esc(country.notes[locale])}</span></p>` +
+        top.map((r, i) => card(r, country.currency, badgesFor(r, i === 0 && bestIsPriced))).join("") +
+        (amazon.length
+          ? `<h2>${esc(t("results.amazonHeading"))}</h2>
+             <p class="muted">${esc(t("results.amazonNote"))}</p>` +
+            amazon.map((r) => card(r, country.currency, badgesFor(r, false))).join("")
+          : "");
     }
-
-    const rule = t("results.countryRule", {
-      country: countryName(locale, country.code),
-      watts: formatNumber(locale, country.maxInverterW),
-    });
-    results.innerHTML =
-      `<h2>${esc(t("results.heading"))}</h2>
-       <p class="muted">${esc(rule)} ${esc(country.notes[locale])}</p>` +
-      top.map((r) => card(r, country.currency)).join("") +
-      (amazon.length
-        ? `<h2>${esc(t("results.amazonHeading"))}</h2>
-           <p class="muted">${esc(t("results.amazonNote"))}</p>` + amazon.map((r) => card(r, country.currency)).join("")
-        : "");
+    results.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 </script>
 
 <style>
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+    align-items: center;
+    margin: 8px 0 28px;
+  }
+  .hero-art-wrap {
+    display: flex;
+    justify-content: center;
+  }
+  @media (max-width: 680px) {
+    .hero {
+      grid-template-columns: 1fr;
+    }
+    .hero-art-wrap {
+      order: -1;
+      width: 100%;
+      max-width: 220px;
+      margin: 0 auto;
+    }
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 4px 12px 4px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .pill :global(.icon) {
+    width: 18px;
+    height: 18px;
+    color: var(--accent-strong);
+  }
+  h1 {
+    font-size: clamp(1.9rem, 5vw, 2.6rem);
+    margin: 12px 0 8px;
+  }
   .lead {
     font-size: 1.1rem;
     color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .points {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px;
+    display: grid;
+    gap: 6px;
+  }
+  .points li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+  }
+  .points :global(.icon) {
+    width: 20px;
+    height: 20px;
+    color: var(--good);
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
   }
   .new-here {
-    margin-top: -4px;
-  }
-  .new-here a {
     color: inherit;
+    font-size: 0.95rem;
   }
-  form {
-    display: grid;
-    gap: 14px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px;
-  }
-  label {
-    display: grid;
-    gap: 4px;
-    font-weight: 600;
-  }
-  label.check {
-    display: flex;
-    gap: 8px;
-    font-weight: 400;
-  }
-  select,
-  input[type="number"] {
-    font: inherit;
-    padding: 8px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--fg);
-  }
-  button,
+
+  /* Buttons */
+  .btn,
   :global(.cta) {
     font: inherit;
     font-weight: 700;
-    background: var(--accent);
-    color: #1d1d1b;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+    color: #fff;
     border: 0;
-    border-radius: 8px;
-    padding: 10px 16px;
+    border-radius: 999px;
+    padding: 12px 22px;
     cursor: pointer;
     text-decoration: none;
-    display: inline-block;
+    box-shadow: 0 4px 14px rgb(232 97 12 / 30%);
+    transition:
+      transform 0.15s,
+      box-shadow 0.15s;
+  }
+  .btn:hover,
+  :global(.cta:hover) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgb(232 97 12 / 40%);
+  }
+  .btn-big {
+    width: 100%;
+    font-size: 1.1rem;
+    padding: 16px;
+  }
+
+  /* Quiz */
+  form {
+    display: grid;
+    gap: 22px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: clamp(16px, 4vw, 28px);
+    scroll-margin-top: 16px;
+  }
+  .step {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  legend {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+    padding: 0;
+  }
+  .num {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    font-size: 0.9rem;
+  }
+  .tiles {
+    display: grid;
+    gap: 10px;
+  }
+  .tiles-country {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  }
+  .tiles-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .tiles-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  @media (max-width: 560px) {
+    .tiles-4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .tile {
+    position: relative;
+    cursor: pointer;
+  }
+  .tile input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+  }
+  .tile-body {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg);
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1.3;
+    transition:
+      border-color 0.15s,
+      background 0.15s;
+  }
+  .tile-col {
+    flex-direction: column;
+    text-align: center;
+    justify-content: flex-start;
+  }
+  .tile:hover .tile-body {
+    border-color: var(--accent);
+  }
+  .tile input:checked + .tile-body {
+    border-color: var(--accent-strong);
+    background: var(--accent-soft);
+    font-weight: 700;
+  }
+  .tile input:focus-visible + .tile-body {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .code {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    font-weight: 800;
+    font-size: 0.8rem;
+  }
+  .big-icon :global(.icon) {
+    width: 36px;
+    height: 36px;
+    color: var(--accent-strong);
+  }
+  .tile-body :global(.compass) {
+    color: var(--muted);
+  }
+  .tile-body :global(.compass .needle) {
+    fill: var(--accent-strong);
+    stroke: none;
+  }
+
+  .range {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .range input {
+    flex: 1;
+    accent-color: var(--accent-strong);
+    height: 28px;
+  }
+  .range output {
+    min-width: 7.5em;
+    text-align: center;
+    font-weight: 800;
+    font-size: 1.1rem;
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+  }
+  .hint {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  .switch {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    position: relative;
+  }
+  .switch input {
+    position: absolute;
+    opacity: 0;
+    width: 52px;
+    height: 30px;
+    margin: 0;
+  }
+  .track {
+    flex: none;
+    width: 52px;
+    height: 30px;
+    border-radius: 999px;
+    background: var(--border);
+    position: relative;
+    transition: background 0.15s;
+  }
+  .thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 25%);
+    transition: transform 0.15s;
+  }
+  .switch input:checked + .track {
+    background: var(--accent-strong);
+  }
+  .switch input:checked + .track .thumb {
+    transform: translateX(22px);
+  }
+  .switch input:focus-visible + .track {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .switch-text {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .switch-text :global(.icon) {
+    width: 28px;
+    height: 28px;
+  }
+
+  /* Results */
+  #results {
+    scroll-margin-top: 16px;
+  }
+  #results :global(h2) {
+    margin-top: 32px;
+  }
+  :global(.notice) {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--sky);
+    font-size: 0.92rem;
+  }
+  :global(.notice .icon) {
+    margin-top: 1px;
   }
   :global(.card) {
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px;
-    margin-top: 16px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: clamp(16px, 3.5vw, 24px);
+    margin-top: 18px;
   }
-  :global(.card dl) {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 8px;
+  :global(.card h3) {
+    margin: 0 0 10px;
+    font-size: 1.2rem;
   }
-  :global(.card dt) {
-    color: var(--muted);
-    font-size: 0.85rem;
+  :global(.badges) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
   }
-  :global(.card dd) {
-    margin: 0;
+  :global(.badge) {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--sky);
+    font-size: 0.8rem;
     font-weight: 700;
+  }
+  :global(.badge .icon) {
+    width: 15px;
+    height: 15px;
+  }
+  :global(.badge-best) {
+    background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+    color: #fff;
+  }
+  :global(.chips) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  :global(.chip) {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    font-size: 0.82rem;
+  }
+  :global(.chip .icon) {
+    width: 16px;
+    height: 16px;
+    color: var(--accent-strong);
+  }
+  :global(.chips-mounting) {
+    margin-top: 6px;
+    align-items: center;
+  }
+  :global(.chips-label) {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  :global(.chip-muted) {
+    color: var(--muted);
+    border-style: dashed;
+  }
+  :global(.stats) {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 16px 0 10px;
+  }
+  @media (max-width: 560px) {
+    :global(.stats) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  :global(.stat) {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--bg-band);
+  }
+  :global(.stat dt) {
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  :global(.stat dd) {
+    margin: 2px 0 0;
+    font-weight: 800;
+    font-size: 1.05rem;
+  }
+  :global(.stat-good dd) {
+    color: var(--good);
+  }
+  :global(.payback) {
+    position: relative;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--bg-band);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  :global(.payback-fill) {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--good), var(--accent));
+  }
+  :global(.payback .tick) {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+  :global(.payback-axis) {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  :global(.proscons) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 20px;
+    margin: 10px 0 16px;
+  }
+  @media (max-width: 560px) {
+    :global(.proscons) {
+      grid-template-columns: 1fr;
+    }
+  }
+  :global(.proscons h4) {
+    margin: 0 0 4px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+  }
+  :global(.proscons ul) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+  }
+  :global(.proscons li) {
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+    font-size: 0.92rem;
+  }
+  :global(.proscons li .icon) {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+  }
+  :global(.pros .icon) {
+    color: var(--good);
+  }
+  :global(.cons .icon) {
+    color: var(--warn);
+  }
+  :global(.cta .icon) {
+    width: 16px;
+    height: 16px;
+  }
+  @media (max-width: 560px) {
+    :global(.cta) {
+      width: 100%;
+      box-sizing: border-box;
+    }
   }
   :global(.muted) {
     color: var(--muted);
