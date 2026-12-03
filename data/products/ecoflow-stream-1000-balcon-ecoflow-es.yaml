@@ -1,0 +1,43 @@
+# Source: https://es.ecoflow.com/products/stream-balcony-kit (EcoFlow ES shop, Shopify product data, checked 2026-12-02)
+# Variant 50286360723803 "Balcón con baranda de enrejado / (1000 Wp) 4 paneles solares rígidos de 250 W +
+# Microinversor STREAM / Soporte - Ligero": EUR 1,099 (regular 1,249), in stock. Free shipping per page.
+# This was the only in-stock variant of this kit on 2026-12-02; recheck availability weekly.
+# Inverter: https://es.ecoflow.com/products/stream-microinverter: "Potencia nominal de salida a la red: 800 VA",
+# output limit settable in the app. Anti-export device not mentioned on either page.
+# Affiliate: EcoFlow ES program (es.ecoflow.com/pages/affiliate-program, live 2026-12-02), via Awin/CJ.
+name: EcoFlow STREAM 1000 Wp, 4 × 250 W + soporte de balcón
+modulesWp: 1000
+inverterW: 800 # STREAM microinverter, 800 VA
+batteryKwh: 0
+mounting: [railing] # "Soporte - Ligero" for a lattice railing balcony
+offers:
+  ES:
+    shop: specialist
+    shopName: EcoFlow
+    url: "https://es.ecoflow.com/products/stream-balcony-kit?variant=50286360723803"
+    merchant: ecoflow-es
+    price: 1099
+    priceCheckedAt: 2026-12-02
+pros:
+  en:
+    - "Sold directly by EcoFlow, balcony mount included"
+    - "Four smaller panels, easier to place"
+    - "Output limit adjustable in the EcoFlow app"
+  de:
+    - "Direkt von EcoFlow, Balkonhalterung enthalten"
+    - "Vier kleinere Module, leichter unterzubringen"
+    - "Ausgangsleistung in der EcoFlow-App begrenzbar"
+  es:
+    - "Vendido directamente por EcoFlow, incluye soporte de balcón"
+    - "Cuatro paneles más pequeños, más fáciles de colocar"
+    - "Límite de potencia ajustable en la app de EcoFlow"
+cons:
+  en:
+    - "Anti-export device not mentioned (needed in Spain without surplus export)"
+    - "Only one railing type in stock when checked (lattice railing)"
+  de:
+    - "Einspeiseschutz nicht erwähnt (in Spanien ohne Einspeisung nötig)"
+    - "Beim Prüfen nur für eine Geländerart lieferbar (Gitter-Geländer)"
+  es:
+    - "No menciona sistema antivertido (necesario en España sin vertido de excedentes)"
+    - "Al comprobarlo solo había stock para un tipo de barandilla (de enrejado)"

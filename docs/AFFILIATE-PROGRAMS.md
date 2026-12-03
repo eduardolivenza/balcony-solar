@@ -94,11 +94,11 @@ All usually pay more than Amazon and often have **30-day cookies** instead of 24
 |---|---|---|---|
 | MyVoltaics | 6% | ADCELL | https://www.affiliate-marketing.de/partnerprogramme/myvoltaics.de |
 | solago | up to 6% | — | https://www.affiliate-marketing.de/partnerprogramme/solago.de |
-| Solakon | 5% | Awin | https://ui.awin.com/merchant-profile/62623 |
+| Solakon | 5% (Awin profile inactive on 2026-12-02) | Awin | https://ui.awin.com/merchant-profile/62623 |
 | Solarscouts | 10% balcony kits / 3% solar systems (claimed) | — | https://www.affiliate-marketing.de/partnerprogramme/solarscouts.de |
 | Tepto | up to 5% | ADCELL | directory listing |
 | Solarway | 3% (another source says up to 10%) | — | https://www.affiliate-marketing.de/partnerprogramme/solarway.shop |
-| balkonkraftwerk-shop.at (AT) | 3%, 30-day cookie | own | https://balkonkraftwerk-shop.at/partnerbereich/affiliate-register/ |
+| balkonkraftwerk-shop.at (AT) | 3%, 30-day cookie (page 404 on 2026-12-02) | own | https://balkonkraftwerk-shop.at/partnerbereich/affiliate-register/ |
 | BalkonSolar Deutschland | ? | goaffpro | https://balkonsolardeutschland.de/pages/affiliate-programm |
 | Sunshare | ? (kits only, not components) | own | https://de.sunsharetek.com/pages/affiliate |
 | PVundSO | 1.35% | — | https://www.affiliate-marketing.de/partnerprogramme/pvundso.de |
@@ -117,6 +117,18 @@ Overview of 117 PV programs: https://www.affiliate-marketing.de/partnerprogramme
 | Solakon | only refer-a-friend; goaffpro program per third party | — | unverified |
 | Kleines Kraftwerk, Autosolar, Teknosolar, voltaikshop.ch, tip-top24, Solarway | none found | — | checked on their sites |
 | MyVoltaics | "Affiliates" in footer, no link; all kits sold out | — | — |
+
+### Status check (2026-12-02)
+
+| Shop | Program status | Usable kits | Result |
+|---|---|---|---|
+| EcoFlow ES | **Live** (es.ecoflow.com/pages/affiliate-program; Awin 59181, CJ, Tradedoubler) | STREAM 4 × 250 W with railing or facade mount, prices shown | **2 ES kits added** (`merchant: ecoflow-es`) |
+| Sunshare (DE) | **Live** (Awin express signup 117777, GoAffPro); 7–10 % on complete kits only (search snippet) | Glory (battery) and Ray kits, prices shown | Not added: ships **only to Germany**; inverter / grid output only in PDF manuals |
+| Indevolt DE | Awin 110350, 3/5/10 % after review (search snippet) | not checked | to do |
+| Zendure | Awin (unverified) | SolarFlow 800 Pro 2 bundles, AT store exists | Not added: specs load client-side; integrated battery and grid output not readable |
+| Solakon | Awin profile 62623 **"not active"**; no program page on solakon.de | — | AT offer stays without a tracked link |
+| balkonkraftwerk-shop.at | affiliate page **404** | — | dropped |
+| ALLPOWERS (ES) | Impact / Awin ES / GoAffPro, 6 % base (search snippet) | portable stations, not balcony kits | not relevant yet |
 
 **Implication:** the kits with the most complete data (Kleines Kraftwerk, Autosolar, the Swiss shops) currently earn nothing. Earning kits need complete data for Anker, Zendure, EcoFlow, Yuma (see gaps in `docs/RESEARCH.md`).
 

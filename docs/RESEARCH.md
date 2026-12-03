@@ -78,7 +78,7 @@ Many sites blocked automated reading (HTTP 403/429), which explains most gaps.
 
 **Inclusion rule:** a kit goes into `data/products/` only if modules Wp, inverter W, battery kWh and price were read on the shop page (Amazon: no price allowed; the listing must be in stock instead). Mounting may be empty (= no hardware included; shown as a con). Everything else is listed under "Not included" for manual follow-up.
 
-### Included (24 kits; the 4 struck-through CH rows were removed 2026-12-02)
+### Included (26 kits; the 4 struck-through CH rows were removed 2026-12-02)
 
 | Country | File | Price | Notes |
 |---|---|---|---|
@@ -110,6 +110,8 @@ Many sites blocked automated reading (HTTP 403/429), which explains most gaps.
 | DE, AT | `haier-880-hmk1p-800` | Amazon | amazon.de B0DJPMD5XF; sold by Amazon; 800 W, mount separate |
 | DE, AT | `beny-430-600-balkon` | Amazon | amazon.de B0DH1YL5PP; third-party seller; 1 × 430 W, 600 W, railing bracket |
 | AT | `solakon-onbasic-1000-balkon` | solakon.de | €419.99 (AT price) + €99.99 shipping; 2 × 500 W, Marstek 800 W, railing |
+| ES | `ecoflow-stream-1000-balcon-ecoflow-es` | EcoFlow ES €1,099 | lattice-railing mount; only in-stock variant; affiliate program |
+| ES | `ecoflow-stream-1000-fachada-ecoflow-es` | EcoFlow ES €799 | 90° facade mount; only in-stock variant; affiliate program |
 
 **amazon.es kits (checked 2026-12-02):** specs come only from the Amazon listings (title, bullets, "Componentes incluidos"); manufacturer pages were blocked (EcoFlow 429) or not found (ESUNRA, Svan). None of the listings mentions an anti-export device (required in Spain without surplus export), so every kit lists that as a con. ESUNRA's NEP BDM-800 inverter: datasheet excerpts in search results give 750–768 W rated vs 800 W on the listing; datasheets not readable, listing value used.
 
@@ -123,6 +125,9 @@ Source URLs are in each YAML file.
 
 | Kit | Shop / price seen | Missing or conflicting |
 |---|---|---|
+| Sunshare Glory (battery) and Ray kits | de.sunsharetek.com, e.g. Glory 2 kWh + 4 × 200 W €735–915, Ray 4 × 200 W €499 (2026-12-02) | ships only to Germany; grid output / microinverter rating only in PDF manuals (not readable here) |
+| Zendure SolarFlow 800 Pro 2 + 2 × 450 W | zendure.de €749, with AB2000L €1,178 (DE and AT) | specs load client-side: integrated battery and grid output not readable |
+| EcoFlow STREAM Ultra X + 4 × 500 W (ES) | es.ecoflow.com €1,899, 3.84 kWh | grid feed-in limit not stated (title says 800 W) |
 | Solakon onBasic on solakon.de for DE, other mounts and battery variants | solakon.de, DE €349.99 Balkon (0 % VAT) + €59.99 shipping | DE already has the Solakon amazon.de kits; AT added only for the Balkon variant |
 | VALE 900 Wp + EcoFlow Stream + Universalhalterung | amazon.de B0GHZ1Z5Y7 | mount type not stated |
 | ARCTECH Harmony 4 × 200 W | amazon.de B0H9WPG5R8 | mounting unclear |
