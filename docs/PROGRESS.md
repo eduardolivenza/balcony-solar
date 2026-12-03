@@ -22,14 +22,17 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 
 ## Next steps (ordered)
 
-1. AT gap: a kit with battery **and** railing mount (quiz returns nothing for that combination); Anker, Zendure, Yuma deliver to AT. Ask Solakon about an affiliate program (solakon.de offer has no tracked link). Re-check unavailable amazon.es kits (EcoFlow 2-panel, Anker, Zendure). Check Associates Central for any first-sales deadline (the "3 sales in 180 days" rule is not in the written terms). Optional: Bing Webmaster Tools import from Search Console.
-1a. Have the legal texts reviewed; ask a gestor about registering the activity in Spain. Then apply to Awin and ADCELL (`docs/APPLICATION-KIT.md`).
-2. Join Awin (EcoFlow ES and Sunshare are live there) and ADCELL now that there are two guides; optionally one more guide first. Amazon only once there is traffic (180-day sales rule; see `docs/AFFILIATE-PROGRAMS.md`). Research Spanish specialist shops. (CH dropped; a Swiss shop with an affiliate program could bring it back later.)
-3. Fill product gaps for brands **with** affiliate programs (Anker, Zendure, EcoFlow, Yuma, Solakon) and add Austria; re-check Kleines Kraftwerk prices after 2026-12-07 (`docs/RESEARCH.md`).
-4. Resolve open country questions (AT exactly-800-W, ES registration) and verify the Amazon.es disclosure wording.
-5. Add a `www.solarbalcon.com` → `solarbalcon.com` redirect (Cloudflare redirect rule).
-6. Add privacy-friendly analytics and affiliate click tracking.
-7. Later: email list for price-drop alerts; installer lead generation (€50–150/lead, unverified).
+1. **Join Awin** (needs the operator details for the legal pages, see 2): apply to EcoFlow ES (merchant 59181) and Sunshare, then paste each deep-link template into `data/affiliate-merchants.yaml` so `ecoflow-es` offers become tracked links. Check Zendure and Indevolt on Awin while there. Also ADCELL (MyVoltaics 6 %, Tepto, Sicatron).
+2. Have the legal texts reviewed; ask a gestor about registering the activity in Spain (`docs/APPLICATION-KIT.md` has the application texts).
+3. **Austria gap:** no kit with battery **and** railing mount, so that quiz combination shows nothing. Candidates: Zendure SolarFlow 800 Pro 2 (zendure.de, AT store; read specs in a rendered page, not the raw HTML), Anker SOLIX, Yuma.
+4. **Product gaps from affiliate shops** (`docs/RESEARCH.md` "Not included"): Sunshare (DE only; read the PDF manuals for grid output, e.g. with `pdftotext`, not installed yet), Zendure, EcoFlow STREAM Ultra X (grid limit), Anker panel bundles, Indevolt. Research Spanish specialist shops with programs.
+5. Watch the two EcoFlow ES kits: only one variant of each was in stock on 2026-12-02 (the weekly recheck covers this).
+6. Re-check Kleines Kraftwerk prices after 2026-12-07; re-check unavailable amazon.es kits (EcoFlow 2-panel, Anker, Zendure).
+7. Confirm with Amazon whether Austrian orders on amazon.de earn commission, and whether there is a first-sales deadline (the "3 sales in 180 days" rule is not in the written terms).
+8. Resolve open country questions (AT exactly-800-W, ES registration) and verify the Amazon.es disclosure wording.
+9. Add a `www.solarbalcon.com` → `solarbalcon.com` redirect (Cloudflare redirect rule). Optional: Bing Webmaster Tools import from Search Console.
+10. Add privacy-friendly analytics and affiliate click tracking.
+11. Later: email list for price-drop alerts (specialist shops only); installer lead generation (€50–150/lead, unverified). Switzerland only with a Swiss shop that has a program.
 
 ## Sessions
 
@@ -38,11 +41,13 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 - Checked programs: **EcoFlow ES** live (Awin/CJ) and **Sunshare** live (Awin/GoAffPro); **Solakon** Awin profile inactive; **balkonkraftwerk-shop.at** affiliate page gone. Table in `docs/AFFILIATE-PROGRAMS.md`.
 - Added 2 ES kits from es.ecoflow.com (STREAM 4 × 250 W, railing €1,099 and facade €799) with new merchant `ecoflow-es` (network Awin, not joined yet, so plain links for now). Only one variant of each was in stock.
 - Not added: Sunshare (ships only to DE, specs in PDFs), Zendure 800 Pro 2 (specs not readable), EcoFlow Ultra X (grid limit not stated).
+- Merged as PR #19; deploy succeeded and both EcoFlow links are on the live `/es/` page (2026-12-03).
 
 ### 2026-12-02 (17): Switzerland dropped
 
 - Focus on DE, AT and ES (decision in `docs/DECISIONS.md`): Amazon, the only earning channel, doesn't serve Switzerland well (shipping, import VAT, 600 W limit, unconfirmed commission), and the Swiss shops had no affiliate program.
 - Removed `CH` from `countryCodes`, its block in `data/countries.yaml` and the four CH-only kits (tip-top24 ×2, voltaikshop ×2). Guide intro text no longer mentions Switzerland. Research kept in `docs/RESEARCH.md`.
+- Merged as PR #18 (by hand; GitHub only started the PR build after the PR was closed and reopened); live site has no CH.
 
 ### 2026-12-02 (16): more Austrian kits
 
@@ -50,6 +55,7 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 - Solakon onBasic Balkon on solakon.de as AT specialist offer: €419.99 Austrian price (Shopify data with `?country=AT`), €99.99 shipping to AT as a con.
 - `recommend()` for AT (south, 2,500 kWh, €1,500): results for every mounting; Solakon onBasic tops railing (≈2.9 years payback). Railing + battery still returns no kit.
 - Left out: VALE + EcoFlow Stream (mount not stated), ARCTECH Harmony (mount unclear); see RESEARCH "Not included".
+- Merged as PR #17; live site checked.
 
 ### 2026-12-02 (15): visual redesign of the quiz page
 
