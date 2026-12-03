@@ -81,3 +81,15 @@ Format: date · decision · why · alternatives considered. Add new entries at t
 **Why:** the only earning channel so far is Amazon (amazon.de, amazon.es). Amazon doesn't serve Switzerland well: many amazon.de sellers don't ship there, Swiss buyers pay import VAT and fees, almost every amazon.de kit has an 800 W inverter (CH limit 600 W), and commission on Swiss sales is unconfirmed. The four Swiss kits came from shops with no affiliate program, so they earned nothing. Removed: `CH` from `countryCodes`, its block in `data/countries.yaml`, the four CH-only kits. The research stays in `docs/RESEARCH.md` for a later return.
 **Alternatives:** keep CH with the non-earning shops (rejected: upkeep in the weekly recheck for no income); a Swiss shop with an affiliate program (Digitec/Galaxus or a specialist via Awin), possible later.
 **To bring CH back:** restore the CH block from git history (this commit's parent) and re-add `CH` to `countryCodes`; the `CHF` currency is still allowed in the schema.
+
+## 2026-12-02 · Austria is served through amazon.de, checked per listing
+**Why:** Amazon has no Austrian store; Austrians buy on amazon.de, and our amazon.de tag (`solarbalcon01-21`) is the same account. Stock differs by delivery country (Solakon's amazon.de listings deliver to DE but not AT), so an amazon.de kit gets an `AT` offer only after its listing showed it in stock with the delivery address set to Austria. The weekly recheck repeats that per country.
+**Unverified:** whether Amazon pays commission on Austrian orders; the agreement doesn't mention visitor countries (see `docs/AFFILIATE-PROGRAMS.md`).
+
+## 2026-12-02 · Specialist prices: the shop's price for that country, without shipping
+**Why:** shops can price per country (solakon.de: €349.99 for Germany at 0 % VAT, €419.99 for Austria). The offer uses the price the shop shows for the offer's country (Shopify: `/products/<handle>.js?country=AT`) and links to that exact variant (`?variant=<id>`). Shipping isn't added to `price`, the same as for the existing specialist offers; when shipping costs extra (Solakon to AT: €99.99), it's listed as a con.
+**Alternatives:** price including shipping (rejected: payback would mix two definitions across shops).
+
+## 2026-12-02 · New kits come from shops with a live affiliate program first
+**Why:** so far only Amazon pays. Specialist programs pay more (5–10 %) with longer cookies, and most of the live ones run on **Awin** (EcoFlow ES, Sunshare; Zendure, Indevolt reportedly). Kits from shops without a program are added only to fill a real gap (e.g. Solakon onBasic for an Austrian railing kit). Program status is checked on the shop or network page before relying on it (status table in `docs/AFFILIATE-PROGRAMS.md`); Solakon's Awin profile and balkonkraftwerk-shop.at's program turned out to be gone.
+**Consequence:** joining Awin is the top revenue task. Until a network is joined, offers with `merchant:` link plainly.
