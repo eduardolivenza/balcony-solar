@@ -10,11 +10,28 @@
 //   (its examples were calculated with the HTW Berlin Stecker-Solar-Simulator)
 // - VZB = Verbraucherzentrale Bundesverband, "Gesetze und Normen für Steckersolar", Stand 21.10.2026
 //   (registration of storage with the grid operator, form F.1.2; storage not covered by the product norm)
+// Austria and Spain sections, sources read 2026-12-10:
+// - ElWG (BGBl. I Nr. 91/2025) § 6 Z 78 (Kleinsterzeugungsanlagen: Maximalkapazität höchstens 0,8 kW) and
+//   Z 105 (Maximalkapazität = max. continuous active power a generating plant can produce)
+//   https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2025_I_91/BGBLA_2025_I_91.html
+// - oesterreich.gv.at "Photovoltaik-Förderaktionen" (updated 21.01.2026): EAG investment grant covers
+//   storage only if built at the same time as a new grid-connected PV plant; 2026 calls 23.4.–11.5.,
+//   16.–30.6., 8.–22.10.2026; 0 % VAT on PV modules ended 31.3.2025.
+//   https://www.oesterreich.gv.at/de/themen/umwelt_und_klima/energie_und_ressourcen_sparen/1/Seite.2430320
+// - E-Control mini-PV FAQ and oesterreich.gv.at self-generation page: no mention of batteries.
+// - IDAE "Preguntas frecuentes sobre autoconsumo" v2 (March 2023), Q89–91
+//   https://www.idae.es/sites/default/files/documentos/idae/tecnologias/energias_renovables/OFICINA-de-AUTOCONSUMO/2023-03-31-99_preguntas_FAQ_v2.pdf
+// - MITECO autoconsumo FAQ (no date): installed PV power = max. inverter power
+//   https://www.miteco.gob.es/es/energia/energia-electrica/electricidad/autoconsumo-electrico/preguntas-frecuentes-autoconsumo.html
+// - IDAE aid page RD 477/2021: programmes ran "hasta el 31 de diciembre de 2023"
+//   https://www.idae.es/ayudas-y-financiacion/para-energias-renovables-en-autoconsumo-almacenamiento-y-termicas-sector
+// Interpretation, worded as such: whether a battery with its own extra AC output counts towards
+// the 0.8 kW (AT) or 800 VA (ES) threshold. No source addresses plug-in batteries directly.
 // Known conflict: VZB says storage must also be registered with the grid operator (F.1.2);
 // ADAC says a separate grid-operator registration is no longer needed since May 2024.
 // The page states both and tells readers to ask their grid operator.
 //
-// Placeholders: {year} (title, description, h1; from src/lib/guides.ts) {maxPerKwp} {noLow} {noHigh} {battLow} {battHigh}
+// Placeholders: {year} (title, description, h1; from src/lib/guides.ts) {priceDE} {priceAT} {priceES} {maxPerKwp} {noLow} {noHigh} {battLow} {battHigh}
 import type { Locale } from "../locales";
 
 /** HTW Berlin rule of thumb, as quoted by ADAC: at most 1.5 kWh storage per kWp of modules. */
@@ -37,7 +54,7 @@ export const adacScenarios = [
   },
 ] as const;
 
-export const sectionIds = ["effect", "when", "size", "cost", "life", "register"] as const;
+export const sectionIds = ["effect", "when", "size", "cost", "life", "register", "austria", "spain"] as const;
 export type SectionId = (typeof sectionIds)[number];
 
 interface GuideText {
@@ -73,14 +90,15 @@ interface GuideText {
   rulesLink: string;
   cta: string;
   sourcesHeading: string;
-  sources: { vz: string; adac: string; htw: string; vzb: string };
+  sources: { vz: string; adac: string; htw: string; vzb: string; elwg: string; oegv: string; idae: string; miteco: string };
+  countryLinks: { austria: string; spain: string };
   updated: string;
 }
 
 const en: GuideText = {
   title: "Balcony solar with battery: is it worth it? ({year})",
   description:
-    "When a battery pays off for a balcony solar kit, what size makes sense, what it costs and how to register it. Based on Verbraucherzentrale and ADAC data.",
+    "When a battery pays off for a balcony solar kit, what size makes sense, what it costs, and the rules in Germany, Austria and Spain.",
   h1: "Balcony solar with a battery: is it worth it?",
   lead:
     "A battery stores the solar power you don't use during the day so you can use it in the evening. According to the ADAC you can usually use about a third more of your solar power with one. It only pays off in some cases: mainly with larger kits (three or four modules), when you are away during the day and use power in the evening. For small two-module kits, the Verbraucherzentrale Niedersachsen calls the economics \"not so attractive\".",
@@ -124,9 +142,25 @@ const en: GuideText = {
       ],
     },
     register: {
-      h: "Registration",
+      h: "Registration in Germany",
       p: [
         "Register the battery in the Marktstammdatenregister, together with the kit if you buy them as a set, within one month. The Verbraucherzentrale Bundesverband says kits with storage must also be registered with the grid operator (form F.1.2); the ADAC says a separate registration with the grid operator is no longer needed since May 2024. Ask your grid operator which applies.",
+      ],
+    },
+    austria: {
+      h: "Austria: no special battery rules, no open grant",
+      p: [
+        "The official Austrian sources we read don't mention batteries for balcony kits. What counts is the limit for very small generators: a total maximum output of at most 800 W per connection point (§ 6 no. 78 ElWG). If the battery delivers its power through the kit's 800 W inverter, the output stays within that limit. A battery with its own additional inverter could add to it; mention the battery when you notify your grid operator and ask.",
+        "The federal investment grant (EAG) covers storage only when it is built together with a new grid-connected PV system, and the 2026 calls ended in October. The 0% VAT on PV modules ended on 31 March 2025.",
+        "With an average price of {priceAT} per kWh (Germany: {priceDE}), each stored kilowatt hour saves a little less, so a battery takes a little longer to pay off.",
+      ],
+    },
+    spain: {
+      h: "Spain: allowed, but the antivertido rule stays",
+      p: [
+        "Batteries are allowed with every self-consumption mode, but not required (IDAE FAQ, question 89). They store the power you don't use at the moment; only when they are full is there surplus (question 90). Without surplus export you still need the anti-export device.",
+        "According to IDAE, storage shares metering and protection equipment with the generation and is charged directly with the power from the installation (question 91). Installed power counts as the maximum inverter power (MITECO), so check the total output of kit and battery against the 800 VA case in our Spain guide.",
+        "The national storage grants (RD 477/2021) ran until 31 December 2023; we found no open national programme. With an average price of {priceES} per kWh (Germany: {priceDE}), each stored kilowatt hour saves less than in Germany, so a battery takes longer to pay off.",
       ],
     },
   },
@@ -164,14 +198,19 @@ const en: GuideText = {
     adac: "ADAC: Battery for balcony solar, costs and when it pays off (17 Sep 2026, German)",
     htw: "HTW Berlin: Stecker-Solar-Simulator (calculate your own case, German)",
     vzb: "Verbraucherzentrale: Laws and norms for plug-in solar (as of 21 Oct 2026, German)",
+    elwg: "Austria: Electricity Act ElWG, Federal Law Gazette I No. 91/2025 (German)",
+    oegv: "oesterreich.gv.at: PV and storage grants (updated 21 Jan 2026, German)",
+    idae: "IDAE: Self-consumption FAQ, v2, March 2023 (Spanish)",
+    miteco: "MITECO: Self-consumption FAQ (Spanish)",
   },
+  countryLinks: { austria: "All rules for Austria", spain: "All rules for Spain" },
   updated: "Last updated: {date}",
 };
 
 const de: GuideText = {
   title: "Balkonkraftwerk mit Speicher: Lohnt sich das? ({year})",
   description:
-    "Wann sich ein Speicher fürs Balkonkraftwerk lohnt, welche Größe passt, was er kostet und wie du ihn anmeldest. Auf Basis von Verbraucherzentrale und ADAC.",
+    "Wann sich ein Speicher fürs Balkonkraftwerk lohnt, welche Größe passt, was er kostet und welche Regeln in Deutschland, Österreich und Spanien gelten.",
   h1: "Balkonkraftwerk mit Speicher: Lohnt sich das?",
   lead:
     "Ein Speicher hebt den Solarstrom auf, den du tagsüber nicht verbrauchst, damit du ihn abends nutzen kannst. Laut ADAC kannst du damit meistens etwa ein Drittel mehr deines Solarstroms selbst nutzen. Wirtschaftlich lohnt er sich aber nur in bestimmten Fällen: vor allem bei größeren Anlagen (drei oder vier Module), wenn du tagsüber unterwegs bist und abends Strom brauchst. Bei kleinen Anlagen mit zwei Modulen nennt die Verbraucherzentrale Niedersachsen die Wirtschaftlichkeit „nicht so attraktiv“.",
@@ -215,9 +254,25 @@ const de: GuideText = {
       ],
     },
     register: {
-      h: "Anmeldung",
+      h: "Anmeldung in Deutschland",
       p: [
         "Melde den Speicher innerhalb eines Monats im Marktstammdatenregister an, bei einem Set zusammen mit dem Balkonkraftwerk. Laut Verbraucherzentrale Bundesverband müssen Geräte mit Speicher zusätzlich beim Netzbetreiber angemeldet werden (Formular F.1.2); laut ADAC ist eine separate Anmeldung beim Netzbetreiber seit Mai 2024 nicht mehr nötig. Frag deinen Netzbetreiber, was gilt.",
+      ],
+    },
+    austria: {
+      h: "Österreich: keine eigenen Speicherregeln, keine offene Förderung",
+      p: [
+        "Die offiziellen österreichischen Quellen, die wir gelesen haben, erwähnen Speicher für Balkonkraftwerke nicht. Entscheidend ist die Grenze für Kleinsterzeugungsanlagen: Maximalkapazität in Summe höchstens 800 W pro Anlage an der Übergabestelle (§ 6 Z 78 ElWG). Gibt der Speicher seinen Strom über den 800-W-Wechselrichter des Sets ab, bleibt die Leistung innerhalb dieser Grenze. Ein Speicher mit eigenem zusätzlichem Wechselrichter könnte sie erhöhen; nenne den Speicher bei der Meldung an den Netzbetreiber und frag nach.",
+        "Die Investitionsförderung des Bundes (EAG) fördert Speicher nur, wenn sie gleichzeitig mit einer neuen netzgekoppelten PV-Anlage errichtet werden, und die Calls für 2026 sind seit Oktober vorbei. Der Nullsteuersatz für PV-Module endete am 31. März 2025.",
+        "Bei einem durchschnittlichen Strompreis von {priceAT} pro kWh (Deutschland: {priceDE}) spart jede gespeicherte Kilowattstunde etwas weniger, ein Speicher amortisiert sich also etwas später.",
+      ],
+    },
+    spain: {
+      h: "Spanien: erlaubt, aber die Einspeisebegrenzung bleibt",
+      p: [
+        "Speicher sind in jeder Eigenverbrauchs-Variante erlaubt, aber nicht vorgeschrieben (IDAE-FAQ, Frage 89). Sie speichern den Strom, den du gerade nicht verbrauchst; erst wenn sie voll sind, entsteht ein Überschuss (Frage 90). Ohne Einspeisung brauchst du weiterhin die Einspeisebegrenzung (antivertido).",
+        "Laut IDAE teilt sich der Speicher Messung und Schutzeinrichtungen mit der Erzeugungsanlage und wird direkt mit dem Strom der Anlage geladen (Frage 91). Als installierte Leistung gilt die maximale Wechselrichterleistung (MITECO); prüfe deshalb die Gesamtleistung von Set und Speicher gegen den 800-VA-Fall in unserem Spanien-Ratgeber.",
+        "Die staatlichen Speicherförderungen (RD 477/2021) liefen bis 31. Dezember 2023; ein offenes staatliches Programm haben wir nicht gefunden. Bei einem durchschnittlichen Strompreis von {priceES} pro kWh (Deutschland: {priceDE}) spart jede gespeicherte Kilowattstunde weniger als in Deutschland, ein Speicher amortisiert sich also später.",
       ],
     },
   },
@@ -255,14 +310,19 @@ const de: GuideText = {
     adac: "ADAC: Speicher für Balkonkraftwerk: Was er 2026 kostet und wann er sich lohnt (17.09.2026)",
     htw: "HTW Berlin: Stecker-Solar-Simulator (eigenen Fall berechnen)",
     vzb: "Verbraucherzentrale: Gesetze und Normen für Steckersolar (Stand 21.10.2026)",
+    elwg: "Österreich: Elektrizitätswirtschaftsgesetz (ElWG), BGBl. I Nr. 91/2025",
+    oegv: "oesterreich.gv.at: Photovoltaik-Förderaktionen (aktualisiert 21.01.2026)",
+    idae: "IDAE: FAQ zum Eigenverbrauch, v2, März 2023 (Spanisch)",
+    miteco: "MITECO: FAQ zum Eigenverbrauch (Spanisch)",
   },
+  countryLinks: { austria: "Alle Regeln für Österreich", spain: "Alle Regeln für Spanien" },
   updated: "Zuletzt aktualisiert: {date}",
 };
 
 const es: GuideText = {
   title: "Kit solar de balcón con batería: ¿merece la pena? ({year})",
   description:
-    "Cuándo compensa una batería en un kit solar de balcón, qué tamaño tiene sentido, cuánto cuesta y cómo registrarla. Con datos de Verbraucherzentrale y ADAC.",
+    "Cuándo compensa una batería en un kit solar de balcón, qué tamaño elegir, cuánto cuesta y qué normas rigen en España, Alemania y Austria.",
   h1: "Kit solar de balcón con batería: ¿merece la pena?",
   lead:
     "Una batería guarda la energía solar que no usas durante el día para que la uses por la noche. Según el ADAC, con ella sueles aprovechar alrededor de un tercio más de tu energía solar. Pero solo compensa en algunos casos: sobre todo con kits más grandes (tres o cuatro módulos), si estás fuera durante el día y consumes por la noche. Para kits pequeños de dos módulos, la Verbraucherzentrale de Baja Sajonia califica la rentabilidad de «no tan atractiva».",
@@ -306,9 +366,25 @@ const es: GuideText = {
       ],
     },
     register: {
-      h: "Registro (Alemania)",
+      h: "Registro en Alemania",
       p: [
         "Registra la batería en el Marktstammdatenregister en el plazo de un mes, junto con el kit si lo compras como conjunto. Según la Verbraucherzentrale federal, los kits con batería deben registrarse además en la distribuidora (formulario F.1.2); según el ADAC, desde mayo de 2024 ya no hace falta un registro aparte en la distribuidora. Pregunta a tu distribuidora qué se aplica.",
+      ],
+    },
+    austria: {
+      h: "Austria: sin normas propias para baterías ni ayudas abiertas",
+      p: [
+        "Las fuentes oficiales austriacas que hemos leído no mencionan baterías para kits de balcón. Lo que cuenta es el límite de los generadores muy pequeños: una potencia máxima total de como mucho 800 W por punto de conexión (§ 6 n.º 78 ElWG). Si la batería entrega su energía a través del inversor de 800 W del kit, la potencia se queda dentro de ese límite. Una batería con su propio inversor adicional podría aumentarla; menciona la batería al avisar a tu distribuidora y pregunta.",
+        "La ayuda federal a la inversión (EAG) solo cubre baterías instaladas a la vez que una nueva instalación fotovoltaica conectada a la red, y las convocatorias de 2026 terminaron en octubre. El IVA del 0 % para módulos fotovoltaicos terminó el 31 de marzo de 2025.",
+        "Con un precio medio de {priceAT} por kWh (Alemania: {priceDE}), cada kilovatio hora almacenado ahorra algo menos, así que la batería tarda algo más en amortizarse.",
+      ],
+    },
+    spain: {
+      h: "España: permitidas, pero el antivertido sigue",
+      p: [
+        "Las baterías están permitidas en todas las modalidades de autoconsumo, pero no son obligatorias (preguntas frecuentes del IDAE, pregunta 89). Guardan la energía que no consumes en ese momento; solo cuando están llenas se generan excedentes (pregunta 90). Sin vertido a la red sigues necesitando el sistema antivertido.",
+        "Según el IDAE, la batería comparte equipo de medida y protecciones con la generación y se carga directamente con la energía de la instalación (pregunta 91). La potencia instalada es la potencia máxima del inversor (MITECO), así que comprueba la potencia total de kit y batería frente al caso de 800 VA de nuestra guía de España.",
+        "Las ayudas estatales al almacenamiento (RD 477/2021) estuvieron vigentes hasta el 31 de diciembre de 2023; no hemos encontrado ningún programa estatal abierto. Con un precio medio de {priceES} por kWh (Alemania: {priceDE}), cada kilovatio hora almacenado ahorra menos que en Alemania, así que la batería tarda más en amortizarse.",
       ],
     },
   },
@@ -346,7 +422,12 @@ const es: GuideText = {
     adac: "ADAC: batería para kits de balcón, costes y cuándo compensa (17/09/2026, en alemán)",
     htw: "HTW Berlin: Stecker-Solar-Simulator (calcula tu caso, en alemán)",
     vzb: "Verbraucherzentrale: leyes y normas para kits enchufables (a 21/10/2026, en alemán)",
+    elwg: "Austria: Ley de Electricidad ElWG, BGBl. I n.º 91/2025 (en alemán)",
+    oegv: "oesterreich.gv.at: ayudas a fotovoltaica y almacenamiento (actualizado el 21/1/2026, en alemán)",
+    idae: "IDAE: preguntas frecuentes sobre autoconsumo, v2, marzo de 2023",
+    miteco: "MITECO: preguntas frecuentes sobre autoconsumo",
   },
+  countryLinks: { austria: "Todas las normas de Austria", spain: "Todas las normas de España" },
   updated: "Última actualización: {date}",
 };
 

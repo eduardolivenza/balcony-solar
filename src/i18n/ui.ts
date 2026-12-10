@@ -14,7 +14,7 @@ const en = {
 
   "footer.affiliate": "We earn a commission from some links, at no extra cost to you.",
   "footer.amazon": "As an Amazon Associate I earn from qualifying purchases.",
-  "footer.learnMore": "Learn more",
+  "footer.learnMore": "How this site earns money",
   "footer.estimates": "Estimates are approximate and not financial advice.",
 
   "home.title": "Which balcony solar kit fits you? | Free quiz & payback calculator",
@@ -113,7 +113,7 @@ const de: Record<UiKey, string> = {
   // amazon.de wording verified 2026-12-02: Teilnahmevereinbarung, "Partner-Status" (updated
   // 15 Oct 2025), https://partnernet.amazon.de/help/operating/agreement
   "footer.amazon": "Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.",
-  "footer.learnMore": "Mehr erfahren",
+  "footer.learnMore": "So verdient diese Seite Geld",
   "footer.estimates": "Alle Werte sind Schätzungen und keine Finanzberatung.",
 
   "home.title": "Welches Balkonkraftwerk passt zu dir? | Gratis-Quiz & Amortisationsrechner",
@@ -212,7 +212,7 @@ const es: Record<UiKey, string> = {
   // https://afiliados.amazon.es/help/operating/agreement
   "footer.amazon":
     "En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.",
-  "footer.learnMore": "Más información",
+  "footer.learnMore": "Cómo gana dinero este sitio",
   "footer.estimates": "Las cifras son estimaciones y no constituyen asesoramiento financiero.",
 
   "home.title": "¿Qué kit solar de balcón te conviene? | Test gratis y calculadora de amortización",

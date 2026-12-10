@@ -27,8 +27,9 @@ DE:
 
 AT:
   currency: EUR
-  # §7(1) Z 32a ElWOG: Engpassleistung *below* 0.8 kW (E-Control FAQ). Open question
-  # whether exactly-800-W kits qualify; see docs/RESEARCH.md.
+  # § 6 Z 78 ElWG (BGBl. I Nr. 91/2025, published 23.12.2025, replaced ElWOG 2010): Maximalkapazität
+  # "in Summe höchstens 0,8 kW" per Übergabestelle, so exactly-800-W kits qualify (read 2026-12-10).
+  # The older E-Control FAQ still says "weniger als 800 W" (ElWOG). See docs/RESEARCH.md.
   maxInverterW: 800
   defaultPricePerKwh: 0.33 # Eurostat H1 2026: 0.3260
   yieldPerKwp: 1150 # PVGIS: Vienna 1177 (Alpine sites higher)

@@ -9,7 +9,7 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 | Site skeleton (quiz, estimate, disclosure) | ✅ Done; visual redesign live (warm palette, hero, picture-tile quiz, richer result cards) |
 | Languages (de, en, es) and countries (DE, AT, ES; CH dropped 2026-12-02) | ✅ Done (Spanish texts and Amazon.es wording need a native/terms check) |
 | Amazon-compliant price display | ✅ Amazon offers show no price; mandatory notice in footer and disclosure |
-| Real product data | 🟡 26 real kits (DE 13 incl. 10 on amazon.de, ES 12 incl. 5 on amazon.es and 2 from EcoFlow ES, AT 7: 6 via amazon.de + Solakon shop) |
+| Real product data | 🟡 27 real kits (DE 13 incl. 10 on amazon.de, ES 12 incl. 5 on amazon.es and 2 from EcoFlow ES, AT 8: 6 via amazon.de + Solakon shop + Anker SOLIX) |
 | Country rules verified | ✅ Verified 2026-12-01 (`docs/RESEARCH.md`), open questions for AT and ES |
 | Affiliate programs | 🟡 **Amazon.es** (`solarbalcon-21`, 5 kits) and **amazon.de** (`solarbalcon01-21`, 10 kits, DE + AT) joined; Awin/ADCELL not applied |
 | Legal notice and privacy policy | ✅ Live at `/[lang]/legal-notice/` and `/[lang]/privacy/` (texts not yet reviewed by a professional) |
@@ -25,17 +25,25 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 0. **SEO (started 2026-12-10):** check Search Console indexing (Pages report, request indexing for home, guides and `/kits/*`) and note real queries; more long-tail guides driven by those queries; Bing Webmaster Tools; shareable quiz results / embeddable calculator; honest forum answers for first backlinks. **January 2027:** recheck each guide's sources and bump its date in `src/lib/guides.ts` (build warns until then).
 1. **Join Awin** (needs the operator details for the legal pages, see 2): apply to EcoFlow ES (merchant 59181) and Sunshare, then paste each deep-link template into `data/affiliate-merchants.yaml` so `ecoflow-es` offers become tracked links. Check Zendure and Indevolt on Awin while there. Also ADCELL (MyVoltaics 6 %, Tepto, Sicatron).
 2. Have the legal texts reviewed; ask a gestor about registering the activity in Spain (`docs/APPLICATION-KIT.md` has the application texts).
-3. **Austria gap:** no kit with battery **and** railing mount, so that quiz combination shows nothing. Candidates: Zendure SolarFlow 800 Pro 2 (zendure.de, AT store; read specs in a rendered page, not the raw HTML), Anker SOLIX, Yuma.
+3. **Austria battery + railing:** one kit now (Anker SOLIX Solarbank 2 E1600 Plus, mount sold separately, backorder on 2026-12-10). More candidates blocked by HTTP 429 (Zendure, Solakon onPower, Yuma prices): retry in the built-in browser.
 4. **Product gaps from affiliate shops** (`docs/RESEARCH.md` "Not included"): Sunshare (DE only; read the PDF manuals for grid output, e.g. with `pdftotext`, not installed yet), Zendure, EcoFlow STREAM Ultra X (grid limit), Anker panel bundles, Indevolt. Research Spanish specialist shops with programs.
 5. Watch the two EcoFlow ES kits: only one variant of each was in stock on 2026-12-02 (the weekly recheck covers this).
 6. Re-check Kleines Kraftwerk prices after 2026-12-07; re-check unavailable amazon.es kits (EcoFlow 2-panel, Anker, Zendure).
 7. Confirm with Amazon whether Austrian orders on amazon.de earn commission, and whether there is a first-sales deadline (the "3 sales in 180 days" rule is not in the written terms).
-8. Resolve open country questions (AT exactly-800-W, ES registration) and verify the Amazon.es disclosure wording.
+8. Resolve open country questions (ES registration; AT exactly-800-W resolved 2026-12-10 by the ElWG) and verify the Amazon.es disclosure wording.
 9. Add a `www.solarbalcon.com` → `solarbalcon.com` redirect (Cloudflare redirect rule). Optional: Bing Webmaster Tools import from Search Console.
 10. Paste the Cloudflare Web Analytics token into `src/lib/analytics.ts` (privacy page switches automatically). Click tracking: revisit once there is traffic (options in DECISIONS).
 11. Later: email list for price-drop alerts (specialist shops only); installer lead generation (€50–150/lead, unverified). Switzerland only with a Swiss shop that has a program.
 
 ## Sessions
+
+### 2026-12-10 (22): Lighthouse fixes, Austria battery kit, battery guide for AT/ES, ElWG
+
+- Lighthouse (de/, es/kits/spain/, en/calculator-widget/): before 92–100, after 99–100 in all four categories. Fixes: link colour `--link` (#b1480a / dark #f0883e) for 4.5:1 contrast, labels for the two range inputs (`aria-labelledby`), favicon `public/favicon.svg` (was a console 404), footer link text "How this site earns money" instead of "Learn more".
+- Austria rules: the new ElWG (BGBl. I Nr. 91/2025, 23.12.2025) replaced the ElWOG 2010; § 6 Z 78 says "höchstens 0,8 kW" at the handover point, so exactly-800-W kits qualify (open question closed). Guide text, `countries.yaml` comment and RESEARCH updated; "no contract" claim (old § 66a) replaced by § 77 (no own metering point).
+- Battery guide: new sections for Austria (no battery-specific rules found, EAG grant only with a new PV plant and 2026 calls over, price per kWh) and Spain (IDAE FAQ Q89–91, antivertido stays, RD 477/2021 aid ended 2023); German registration section renamed; 4 new sources; date 2026-12-10.
+- New kit `anker-solix-solarbank-2-e1600-plus-910` (AT, €1,499): closes the empty AT + battery + railing quiz result. Rejected candidates in RESEARCH "Not included".
+- Verified: check 0 errors, build 53 pages, test pass; headless Chrome quiz `#c=AT&m=railing&b=2000&bat=1` shows the Anker kit (payback ~7.1 years). Not checked: Lighthouse on the battery guide page; the Anker kit's real stock date.
 
 ### 2026-12-10 (21): analytics switch, shareable results, embeddable calculator
 

@@ -1,0 +1,46 @@
+# Source: https://www.ankersolix.com/de/products/b17c33z2 (Anker SOLIX shop, variant
+# "Solarbank 2 E1600 Plus + 920Wp ABC Solarmodul / Österreich (Inkl. MwSt)", SKU B17C33Z9-AT, checked 2026-12-10)
+# Variant spec table: "Solarpanel Leistung: 2× 455W", "Kapazität: 1600Wh", "Nennausgangsleistung (Entladen): 800W",
+# "Ausgangsport: Schuko". The variant name says 920 Wp but the spec table gives 2 × 455 W = 910 Wp: we use 910.
+# Lieferumfang: Solarbank 2 E1600 Plus, 2× RS40P IBC-Solarpanel, 5 m Schuko cable, 4× 3 m extension cables,
+# installation accessories, manual. No balcony mount included.
+# Railing mount: official accessory "Anker SOLIX Balkonhalterungen", https://www.ankersolix.com/de/products/a5651441-3
+# ("U-förmiger Haken, verstellbare Klemmen", 30–45°), AT variant "2 Paar" 149 € (checked 2026-12-10).
+# Delivery to Austria: shop FAQ "Wir versenden nach Deutschland, Frankreich, Österreich, Spanien und die Niederlande".
+# Stock on 2026-12-10: page JSON "currentlyNotInStock: true" (orderable, looks like backorder).
+name: Anker SOLIX Solarbank 2 E1600 Plus + 2 × 455 W
+modulesWp: 910
+inverterW: 800 # rated discharge output 800 W
+batteryKwh: 1.6
+mounting: [railing] # official accessory "Balkonhalterungen", sold separately
+offers:
+  AT:
+    shop: specialist
+    shopName: Anker SOLIX
+    url: "https://www.ankersolix.com/de/products/b17c33z2"
+    merchant: anker-solix
+    price: 1499
+    priceCheckedAt: 2026-12-10
+pros:
+  en:
+    - "1.6 kWh battery, expandable to 9.6 kWh with extra packs"
+    - "800 W output with a Schuko plug"
+    - "Sold directly by the manufacturer with delivery to Austria"
+  de:
+    - "1,6-kWh-Speicher, mit Zusatzakkus auf 9,6 kWh erweiterbar"
+    - "800 W Ausgangsleistung mit Schukostecker"
+    - "Direkt vom Hersteller, Versand nach Österreich"
+  es:
+    - "Batería de 1,6 kWh, ampliable a 9,6 kWh con baterías adicionales"
+    - "Salida de 800 W con enchufe Schuko"
+    - "Vendido por el fabricante con envío a Austria"
+cons:
+  en:
+    - "Railing mount sold separately (Anker accessory, 149 € for 2 pairs)"
+    - "Named 920 Wp, but the spec table lists 2 × 455 W"
+  de:
+    - "Geländerhalterung separat (Anker-Zubehör, 149 € für 2 Paar)"
+    - "Als 920 Wp bezeichnet, laut Datenblatt 2 × 455 W"
+  es:
+    - "Soporte para barandilla aparte (accesorio de Anker, 149 € por 2 pares)"
+    - "Se anuncia como 920 Wp, pero la ficha indica 2 × 455 W"

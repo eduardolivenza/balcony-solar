@@ -96,18 +96,18 @@ const mountings = ["railing", "wall", "ground", "flat-roof"] as const;
     </fieldset>
 
     <fieldset class="step">
-      <legend><span class="num">4</span>{t("quiz.consumption")}</legend>
+      <legend id="consumption-label"><span class="num">4</span>{t("quiz.consumption")}</legend>
       <div class="range">
-        <input name="consumption" type="range" min="500" max="8000" step="100" value={defaults.consumption} aria-describedby="consumption-hint" />
+        <input name="consumption" type="range" min="500" max="8000" step="100" value={defaults.consumption} aria-labelledby="consumption-label" aria-describedby="consumption-hint" />
         <output id="consumption-out">{formatNumber(locale, defaults.consumption)} kWh</output>
       </div>
       <p class="hint" id="consumption-hint">{t("quiz.consumptionHint")}</p>
     </fieldset>
 
     <fieldset class="step">
-      <legend><span class="num">5</span>{t("quiz.budget")}</legend>
+      <legend id="budget-label"><span class="num">5</span>{t("quiz.budget")}</legend>
       <div class="range">
-        <input name="budget" type="range" min="100" max="5000" step="50" value={defaults.budget} />
+        <input name="budget" type="range" min="100" max="5000" step="50" value={defaults.budget} aria-labelledby="budget-label" />
         <output id="budget-out">{formatMoney(locale, defaults.budget, countries[startCountry].currency)}</output>
       </div>
     </fieldset>
@@ -347,7 +347,7 @@ const mountings = ["railing", "wall", "ground", "flat-roof"] as const;
     gap: 6px;
     font: inherit;
     font-weight: 600;
-    color: var(--accent-strong);
+    color: var(--link);
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 999px;
@@ -508,7 +508,7 @@ const mountings = ["railing", "wall", "ground", "flat-roof"] as const;
     height: 28px;
     border-radius: 50%;
     background: var(--accent-soft);
-    color: var(--accent-strong);
+    color: var(--link);
     font-size: 0.9rem;
   }
   .tiles {

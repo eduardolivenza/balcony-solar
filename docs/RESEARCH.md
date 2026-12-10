@@ -30,7 +30,7 @@ The value in code is a representative pick from the city range. Railing and wall
 
 | Item | Value in code | Source | Confidence |
 |---|---|---|---|
-| Limit | 800 W in code | "Kleinsterzeugungsanlage": Engpassleistung **below** 0.8 kW per grid user, §7(1) Z 32a ElWOG 2010. E-Control FAQ (~2022): https://www.e-control.at/documents/1785851/1811582/faq-mini-pv-anlagen.pdf | verified. **Open:** whether exactly-800 W kits qualify, and whether the new ElWG (2026) changes this |
+| Limit | 800 W in code | **Since the ElWG** (BGBl. I Nr. 91/2025, published 23.12.2025; § 188(1) repeals ElWOG 2010 the day after publication): § 6 Z 78 "Maximalkapazität in Summe **höchstens** 0,8 kW pro Anlage an der Übergabestelle"; § 77(1) no own Zählpunkt. https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2025_I_91/BGBLA_2025_I_91.html (read 2026-12-10). Old ElWOG / E-Control FAQ said "weniger als 800 W" | verified; exactly-800-W question **resolved: included** |
 | Registration | Notify grid operator ≥ 2 weeks before commissioning; no permit | oesterreich.gv.at, updated 01.10.2026: https://www.oesterreich.gv.at/de/themen/umwelt_und_klima/energie_und_ressourcen_sparen/selbsterzeugung-von-strom-mit-erneuerbaren-energietraegern | verified |
 | Other | No extra metering point; no extension cords or power strips; socket feed-in only if the manufacturer's risk analysis allows it; condominium: consent assumed if no objection within 2 months (since 1.9.2024) | E-Control FAQ, oesterreich.gv.at | verified. **Conflict:** WKO (13.09.2024) says plug-in connection is not permitted under OVE E 8101: https://www.wko.at/gewerbe-handwerk/elektro-gebaeude-alarm-kommunikation/zulaessigkeit-von-plug-in-photovoltaik-anlagen |
 | Electricity price | €0.33/kWh | Eurostat H1 2026: €0.3260 (H2 2025: €0.3272) | verified |
@@ -114,7 +114,7 @@ Many sites blocked automated reading (HTTP 403/429), which explains most gaps.
 
 **Inclusion rule:** a kit goes into `data/products/` only if modules Wp, inverter W, battery kWh and price were read on the shop page (Amazon: no price allowed; the listing must be in stock instead). Mounting may be empty (= no hardware included; shown as a con). Everything else is listed under "Not included" for manual follow-up.
 
-### Included (26 kits; the 4 struck-through CH rows were removed 2026-12-02)
+### Included (27 kits; the 4 struck-through CH rows were removed 2026-12-02)
 
 | Country | File | Price | Notes |
 |---|---|---|---|
@@ -148,6 +148,7 @@ Many sites blocked automated reading (HTTP 403/429), which explains most gaps.
 | AT | `solakon-onbasic-1000-balkon` | solakon.de | €419.99 (AT price) + €99.99 shipping; 2 × 500 W, Marstek 800 W, railing |
 | ES | `ecoflow-stream-1000-balcon-ecoflow-es` | EcoFlow ES €1,099 | lattice-railing mount; only in-stock variant; affiliate program |
 | ES | `ecoflow-stream-1000-fachada-ecoflow-es` | EcoFlow ES €799 | 90° facade mount; only in-stock variant; affiliate program |
+| AT | `anker-solix-solarbank-2-e1600-plus-910` | Anker SOLIX €1,499 | 2026-12-10. Battery 1.6 kWh + railing via official accessory (€149, separate); name says 920 Wp, spec table 2 × 455 W → 910 used; backorder; affiliate program (Awin) |
 
 **amazon.es kits (checked 2026-12-02):** specs come only from the Amazon listings (title, bullets, "Componentes incluidos"); manufacturer pages were blocked (EcoFlow 429) or not found (ESUNRA, Svan). None of the listings mentions an anti-export device (required in Spain without surplus export), so every kit lists that as a con. ESUNRA's NEP BDM-800 inverter: datasheet excerpts in search results give 750–768 W rated vs 800 W on the listing; datasheets not readable, listing value used.
 
@@ -161,6 +162,11 @@ Source URLs are in each YAML file.
 
 | Kit | Shop / price seen | Missing or conflicting |
 |---|---|---|
+| Yuma x Anker 920 W + Solarbank 3 Pro (AT battery + railing search, 2026-12-10) | yuma.de, delivers to AT (shipping €89); railing option "2x Gitterbalkon" +90 €; DE price €1,159 at 0 % VAT | battery output "max. 1200 W" (above 800 W); AT price not readable (HTTP 429) |
+| Zendure SolarFlow 800 Pro sets (2026-12-10) | zendure.de / zendure.at | every page HTTP 429 / 500; Wp conflict 900 vs 1,170 unresolved. Retry in the built-in browser |
+| Solakon onPower / onPower Plus with storage (2026-12-10) | solakon.de (sitemap only) | HTTP 429 on all product pages; railing mount `halterung-balkon` exists |
+| priwatt (2026-12-10) | priwatt.de FAQ: "Aktuell ist eine Bestellung nach Österreich nicht möglich." | no AT delivery |
+| Anker Solarbank 3 Pro sets (2026-12-10) | ankersolix.com | "max. 1200 W" output |
 | Sunshare Glory (battery) and Ray kits | de.sunsharetek.com, e.g. Glory 2 kWh + 4 × 200 W €735–915, Ray 4 × 200 W €499 (2026-12-02) | ships only to Germany; grid output / microinverter rating only in PDF manuals (not readable here) |
 | Zendure SolarFlow 800 Pro 2 + 2 × 450 W | zendure.de €749, with AB2000L €1,178 (DE and AT) | specs load client-side: integrated battery and grid output not readable |
 | EcoFlow STREAM Ultra X + 4 × 500 W (ES) | es.ecoflow.com €1,899, 3.84 kWh | grid feed-in limit not stated (title says 800 W) |

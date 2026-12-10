@@ -5,7 +5,8 @@
 // Facts come only from these sources, read on 2026-12-10:
 // - E-Control, "Anschluss von Kleinsterzeugungsanlagen" (FAQ PDF, file dated 2024-09-12)
 //   https://www.e-control.at/documents/1785851/1811582/faq-mini-pv-anlagen.pdf
-//   "weniger als 800 W (0,8 kW) pro Anlage eines Netzbenutzers" (§ 7 Abs. 1 Z 32a ElWOG 2010);
+//   "weniger als 800 W (0,8 kW) pro Anlage eines Netzbenutzers" (§ 7 Abs. 1 Z 32a ElWOG 2010;
+//   the FAQ predates the ElWG, see below);
 //   no permit, notify >= 2 weeks before commissioning (TOR Stromerzeugungsanlagen Typ A),
 //   usually via an online portal; >= 800 W needs a Netzzugangsvertrag (simplified up to
 //   20 kW, § 17a ElWOG); automatic disconnection device and conformity certificate from a
@@ -22,6 +23,11 @@
 //   https://www.wko.at/gewerbe-handwerk/elektro-gebaeude-alarm-kommunikation/zulaessigkeit-von-plug-in-photovoltaik-anlagen
 //   plug-and-play via socket not permitted under OVE E 8101:2019; fixed connection by an
 //   electrician; responsibility with the operator; no supply during a blackout.
+// - Elektrizitätswirtschaftsgesetz (ElWG), BGBl. I Nr. 91/2025, published 23.12.2025, read 2026-12-10
+//   https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2025_I_91/BGBLA_2025_I_91.html
+//   § 6 Z 78: Kleinsterzeugungsanlagen = Maximalkapazität "in Summe höchstens 0,8 kW pro Anlage an der
+//   Übergabestelle"; § 77 Abs. 1: no own Zählpunkt; § 188 Abs. 1: ElWOG 2010 außer Kraft (day after
+//   publication, with exceptions not relevant here). This settles the exactly-800-W question.
 // Limit, electricity price and yield are filled in from data/countries.yaml (AT).
 // Not covered by the sources, so left out on purpose: a module (Wp) limit, whether the
 // 800 W refers to the inverter or the modules, payment for surplus power, batteries,
@@ -47,7 +53,7 @@ interface GuideText {
   howItWorksLink: string;
   cta: string;
   sourcesHeading: string;
-  sources: { econtrol: string; oegv: string; wko: string; eurostat: string; pvgis: string };
+  sources: { elwg: string; econtrol: string; oegv: string; wko: string; eurostat: string; pvgis: string };
   updated: string;
 }
 
@@ -57,15 +63,15 @@ const en: GuideText = {
     "800 W limit, notifying the grid operator, socket, meter and owners' consent: the Austrian rules for balcony solar kits in {year}, with official sources.",
   h1: "Balcony solar rules in Austria ({year})",
   lead:
-    "Yes, you can run a balcony solar kit in Austria without a permit. You must notify your grid operator at least two weeks before you switch it on, usually through its online portal. The simple rules apply to small generators below {limit} W; you don't need an extra meter or a contract. Flat owners have it easier since September 2024, but how the kit may be connected to your wiring is disputed, so read the connection section before you buy.",
+    "Yes, you can run a balcony solar kit in Austria without a permit. You must notify your grid operator at least two weeks before you switch it on, usually through its online portal. The simple rules apply to very small generators of up to {limit} W, and you don't get an extra meter. Flat owners have it easier since September 2024, but how the kit may be connected to your wiring is disputed, so read the connection section before you buy.",
   disclaimer:
     "AI-assisted summary of the official sources listed at the end, not legal advice. Rules change, so check the sources or ask your grid operator before you buy.",
   sections: {
     limit: {
-      h: "Power limit: below {limit} W",
+      h: "Power limit: up to {limit} W",
       p: [
-        "Austrian law calls these kits \"Kleinsterzeugungsanlagen\" (very small generators): systems whose total maximum output is less than {limit} W per grid user (§ 7(1) no. 32a ElWOG 2010). The regulator E-Control states it this way; the government portal oesterreich.gv.at says \"the maximum output is 800 watts\".",
-        "From {limit} W upwards, E-Control says you need a grid access contract with your grid operator (a simplified procedure exists for renewable systems up to 20 kW). Many kits on sale have an inverter rated at exactly {limit} W, so ask your grid operator before buying whether the simple notification is enough for your kit.",
+        "Austrian law calls these kits \"Kleinsterzeugungsanlagen\" (very small generators). Since the new Electricity Act (ElWG, published 23 December 2025) replaced the old ElWOG 2010, that means a total maximum output of at most {limit} W per connection point (§ 6 no. 78 ElWG). Kits with an inverter of exactly {limit} W are therefore included.",
+        "Older sources, including E-Control's FAQ, still say \"less than 800 W\" and cite the repealed ElWOG; the government portal oesterreich.gv.at says \"the maximum output is 800 watts\". Above that, E-Control says you need a grid access contract with your grid operator.",
         "The sources we used don't set a separate limit for module power (Wp).",
       ],
     },
@@ -77,9 +83,9 @@ const en: GuideText = {
       ],
     },
     meter: {
-      h: "No extra meter and no contract",
+      h: "No extra meter",
       p: [
-        "A very small generator does not need its own metering point, and you don't have to sign a contract for the electricity it delivers to the grid (§ 66a ElWOG 2010).",
+        "Grid operators may not assign a very small generator its own metering point (§ 77 ElWG), so the kit runs behind your existing meter.",
         "You save mainly with the electricity you use yourself while the modules produce. Our calculator only counts that part.",
       ],
     },
@@ -114,7 +120,7 @@ const en: GuideText = {
   },
   checklistHeading: "Checklist",
   checklist: [
-    "Choose a kit below {limit} W, or ask your grid operator first if the inverter is rated at exactly {limit} W.",
+    "Choose a kit with at most {limit} W of output.",
     "Check for CE marking, TOR Typ A in the data sheet and a conformity certificate.",
     "Have an electrician check your wiring and, ideally, connect the kit. Never use extension cords or power strips.",
     "Inform the other owners (2-month objection period) or ask your landlord.",
@@ -127,6 +133,7 @@ const en: GuideText = {
   cta: "Find the right kit for your balcony",
   sourcesHeading: "Sources",
   sources: {
+    elwg: "Electricity Act ElWG, Federal Law Gazette I No. 91/2025 (German)",
     econtrol: "E-Control: Connecting very small generators (FAQ, German)",
     oegv: "oesterreich.gv.at: Generating your own electricity (updated 1 Oct 2026, German)",
     wko: "WKO electrical trade association: Is plug-in PV permitted? (13 Sep 2024, German)",
@@ -142,15 +149,15 @@ const de: GuideText = {
     "800-W-Grenze, Meldung beim Netzbetreiber, Steckdose, Zähler und Eigentümer: die Regeln für Balkonkraftwerke in Österreich {year}, mit offiziellen Quellen.",
   h1: "Balkonkraftwerk in Österreich: Diese Regeln gelten ({year})",
   lead:
-    "Ja, du darfst in Österreich ein Balkonkraftwerk ohne Genehmigung betreiben. Du musst es aber mindestens zwei Wochen vor der Inbetriebnahme beim Netzbetreiber melden, meist über dessen Online-Portal. Die einfachen Regeln gelten für Kleinsterzeugungsanlagen unter {limit} W; du brauchst keinen eigenen Zähler und keinen Vertrag. Wohnungseigentümer haben es seit September 2024 leichter. Umstritten ist, wie das Gerät an die Hausinstallation angeschlossen werden darf: Lies den Abschnitt zum Anschluss, bevor du kaufst.",
+    "Ja, du darfst in Österreich ein Balkonkraftwerk ohne Genehmigung betreiben. Du musst es aber mindestens zwei Wochen vor der Inbetriebnahme beim Netzbetreiber melden, meist über dessen Online-Portal. Die einfachen Regeln gelten für Kleinsterzeugungsanlagen bis {limit} W, und du bekommst keinen eigenen Zähler. Wohnungseigentümer haben es seit September 2024 leichter. Umstritten ist, wie das Gerät an die Hausinstallation angeschlossen werden darf: Lies den Abschnitt zum Anschluss, bevor du kaufst.",
   disclaimer:
     "KI-gestützte Zusammenfassung der unten genannten offiziellen Quellen, keine Rechtsberatung. Regeln ändern sich: Prüfe die Quellen oder frag deinen Netzbetreiber, bevor du kaufst.",
   sections: {
     limit: {
-      h: "Leistungsgrenze: unter {limit} W",
+      h: "Leistungsgrenze: bis {limit} W",
       p: [
-        "Das Gesetz nennt diese Geräte „Kleinsterzeugungsanlagen“: Anlagen, deren Engpassleistung in Summe weniger als {limit} W pro Anlage eines Netzbenutzers beträgt (§ 7 Abs. 1 Z 32a ElWOG 2010). So formuliert es die E-Control; das Portal oesterreich.gv.at schreibt „Die Maximalleistung beträgt 800 Watt“.",
-        "Ab {limit} W ist laut E-Control ein Netzzugangsvertrag mit dem Netzbetreiber nötig (für erneuerbare Anlagen bis 20 kW gibt es ein vereinfachtes Verfahren). Viele Sets haben einen Wechselrichter mit genau {limit} W. Frag deshalb vor dem Kauf deinen Netzbetreiber, ob für dein Gerät die einfache Meldung reicht.",
+        "Das Gesetz nennt diese Geräte „Kleinsterzeugungsanlagen“. Seit das neue Elektrizitätswirtschaftsgesetz (ElWG, kundgemacht am 23. Dezember 2025) das ElWOG 2010 ersetzt hat, heißt das: Maximalkapazität in Summe höchstens {limit} W pro Anlage an der Übergabestelle (§ 6 Z 78 ElWG). Sets mit einem Wechselrichter von genau {limit} W sind damit erfasst.",
+        "Ältere Quellen, auch die FAQ der E-Control, schreiben noch „weniger als 800 W“ und zitieren das aufgehobene ElWOG; das Portal oesterreich.gv.at schreibt „Die Maximalleistung beträgt 800 Watt“. Darüber ist laut E-Control ein Netzzugangsvertrag mit dem Netzbetreiber nötig.",
         "Eine eigene Grenze für die Modulleistung (Wp) nennen die verwendeten Quellen nicht.",
       ],
     },
@@ -162,9 +169,9 @@ const de: GuideText = {
       ],
     },
     meter: {
-      h: "Kein eigener Zähler, kein Vertrag",
+      h: "Kein eigener Zähler",
       p: [
-        "Eine Kleinsterzeugungsanlage braucht keinen eigenen Zählpunkt, und du musst keinen Vertrag über die Stromabnahme abschließen (§ 66a ElWOG 2010).",
+        "Netzbetreiber dürfen einer Kleinsterzeugungsanlage keinen eigenen Zählpunkt zuordnen (§ 77 ElWG); das Gerät läuft also hinter deinem bestehenden Zähler.",
         "Sparen kannst du vor allem mit dem Strom, den du selbst verbrauchst, während die Module produzieren. Unser Rechner zählt nur diesen Teil.",
       ],
     },
@@ -199,7 +206,7 @@ const de: GuideText = {
   },
   checklistHeading: "Checkliste",
   checklist: [
-    "Ein Set unter {limit} W wählen oder beim Netzbetreiber nachfragen, wenn der Wechselrichter genau {limit} W hat.",
+    "Ein Set mit höchstens {limit} W Leistung wählen.",
     "Auf CE-Kennzeichnung, TOR Typ A im Datenblatt und einen Konformitätsnachweis achten.",
     "Elektroinstallation von einem Elektriker prüfen und am besten anschließen lassen. Nie Verlängerungskabel oder Steckdosenleisten verwenden.",
     "Miteigentümer informieren (zwei Monate Widerspruchsfrist) oder Vermieter fragen.",
@@ -212,6 +219,7 @@ const de: GuideText = {
   cta: "Finde das passende Balkonkraftwerk",
   sourcesHeading: "Quellen",
   sources: {
+    elwg: "Elektrizitätswirtschaftsgesetz (ElWG), BGBl. I Nr. 91/2025",
     econtrol: "E-Control: Anschluss von Kleinsterzeugungsanlagen (FAQ)",
     oegv: "oesterreich.gv.at: Selbsterzeugung von Strom (aktualisiert 01.10.2026)",
     wko: "WKO Bundesinnung Elektrotechnik: Zulässigkeit von Plug-in-PV-Anlagen (13.09.2024)",
@@ -227,15 +235,15 @@ const es: GuideText = {
     "Límite de 800 W, aviso a la distribuidora, enchufe, contador y comunidad de propietarios: normas de Austria para kits solares de balcón en {year}, con fuentes oficiales.",
   h1: "Normas para kits solares de balcón en Austria ({year})",
   lead:
-    "Sí, en Austria puedes usar un kit solar de balcón sin permiso. Debes avisar a tu distribuidora al menos dos semanas antes de ponerlo en marcha, normalmente en su portal online. Las reglas sencillas se aplican a generadores pequeños de menos de {limit} W; no necesitas un contador propio ni un contrato. Los propietarios de pisos lo tienen más fácil desde septiembre de 2024, pero la forma de conectarlo a la instalación eléctrica es discutida: lee el apartado de conexión antes de comprar.",
+    "Sí, en Austria puedes usar un kit solar de balcón sin permiso. Debes avisar a tu distribuidora al menos dos semanas antes de ponerlo en marcha, normalmente en su portal online. Las reglas sencillas se aplican a generadores muy pequeños de hasta {limit} W, y no te ponen un contador propio. Los propietarios de pisos lo tienen más fácil desde septiembre de 2024, pero la forma de conectarlo a la instalación eléctrica es discutida: lee el apartado de conexión antes de comprar.",
   disclaimer:
     "Resumen elaborado con ayuda de IA a partir de las fuentes oficiales citadas al final; no es asesoramiento legal. Las normas cambian: consulta las fuentes o pregunta a tu distribuidora antes de comprar.",
   sections: {
     limit: {
-      h: "Límite de potencia: menos de {limit} W",
+      h: "Límite de potencia: hasta {limit} W",
       p: [
-        "La ley austriaca llama a estos kits «Kleinsterzeugungsanlagen» (generadores muy pequeños): instalaciones cuya potencia máxima total es inferior a {limit} W por usuario de la red (§ 7.1 n.º 32a ElWOG 2010). Así lo dice el regulador E-Control; el portal del Gobierno oesterreich.gv.at indica que «la potencia máxima es de 800 vatios».",
-        "Según E-Control, a partir de {limit} W hace falta un contrato de acceso a la red con la distribuidora (hay un procedimiento simplificado para renovables de hasta 20 kW). Muchos kits tienen un inversor de exactamente {limit} W, así que pregunta a tu distribuidora antes de comprar si te basta con el aviso.",
+        "La ley austriaca llama a estos kits «Kleinsterzeugungsanlagen» (generadores muy pequeños). Desde que la nueva Ley de Electricidad (ElWG, publicada el 23 de diciembre de 2025) sustituyó a la antigua ElWOG 2010, eso significa una potencia máxima total de como mucho {limit} W por punto de conexión (§ 6 n.º 78 ElWG). Los kits con un inversor de exactamente {limit} W quedan incluidos.",
+        "Fuentes más antiguas, como las preguntas frecuentes de E-Control, aún dicen «menos de 800 W» y citan la ElWOG derogada; el portal oesterreich.gv.at indica que «la potencia máxima es de 800 vatios». Por encima, según E-Control, hace falta un contrato de acceso a la red con la distribuidora.",
         "Las fuentes consultadas no fijan un límite aparte para la potencia de los módulos (Wp).",
       ],
     },
@@ -247,9 +255,9 @@ const es: GuideText = {
       ],
     },
     meter: {
-      h: "Sin contador propio ni contrato",
+      h: "Sin contador propio",
       p: [
-        "Un generador muy pequeño no necesita un punto de medida propio, y no tienes que firmar un contrato por la electricidad que entrega a la red (§ 66a ElWOG 2010).",
+        "Las distribuidoras no pueden asignar un punto de medida propio a un generador muy pequeño (§ 77 ElWG), así que el kit funciona detrás de tu contador actual.",
         "El ahorro viene sobre todo de la electricidad que consumes mientras los módulos producen. Nuestra calculadora solo cuenta esa parte.",
       ],
     },
@@ -284,7 +292,7 @@ const es: GuideText = {
   },
   checklistHeading: "Lista de comprobación",
   checklist: [
-    "Elige un kit de menos de {limit} W o pregunta antes a tu distribuidora si el inversor es de exactamente {limit} W.",
+    "Elige un kit de como mucho {limit} W de potencia.",
     "Comprueba el marcado CE, TOR Typ A en la ficha técnica y un certificado de conformidad.",
     "Pide a un electricista que revise la instalación y, mejor aún, que conecte el kit. Nunca uses alargadores ni regletas.",
     "Informa a los demás propietarios (dos meses para oponerse) o pregunta al casero.",
@@ -297,6 +305,7 @@ const es: GuideText = {
   cta: "Encuentra el kit adecuado para tu balcón",
   sourcesHeading: "Fuentes",
   sources: {
+    elwg: "Ley de Electricidad ElWG, BGBl. I n.º 91/2025 (en alemán)",
     econtrol: "E-Control: conexión de generadores muy pequeños (FAQ, en alemán)",
     oegv: "oesterreich.gv.at: autoproducción de electricidad (actualizado el 1/10/2026, en alemán)",
     wko: "WKO, asociación de electricistas: ¿está permitida la FV enchufable? (13/9/2024, en alemán)",
