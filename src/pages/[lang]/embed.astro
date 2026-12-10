@@ -1,0 +1,215 @@
+---
+// Embeddable calculator, shown in an <iframe> on other websites (code on /[lang]/calculator-widget/).
+// Self-contained page: no site header, no analytics, no affiliate links, noindex.
+// Estimates use estimate() with a typical kit, the same maths as the quiz.
+import { getAbsoluteLocaleUrl } from "astro:i18n";
+import { locales, defaultCountry, type Locale } from "../../i18n/locales";
+import { countryName, useTranslations } from "../../i18n/utils";
+import { useEmbed } from "../../i18n/embed";
+import { getCountries } from "../../lib/data";
+import { MOUNTINGS, ORIENTATIONS } from "../../lib/share";
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const t = useTranslations(locale);
+const e = useEmbed(locale);
+const countries = await getCountries();
+const quizUrl = getAbsoluteLocaleUrl(locale);
+const site = t("site.name");
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{e("w.title")} | {site}</title>
+    <meta name="description" content={e("p.description")} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={getAbsoluteLocaleUrl(locale, "calculator-widget")} />
+  </head>
+  <body>
+    <form id="calc">
+      <h1>{e("w.title")}</h1>
+      <label>
+        <span>{e("w.country")}</span>
+        <select name="country">
+          {
+            Object.keys(countries).map((c) => (
+              <option value={c} selected={c === defaultCountry[locale]}>
+                {countryName(locale, c)}
+              </option>
+            ))
+          }
+        </select>
+      </label>
+      <label>
+        <span>{e("w.orientation")}</span>
+        <select name="orientation">
+          {ORIENTATIONS.map((o) => <option value={o}>{t(`orientation.${o}`)}</option>)}
+        </select>
+      </label>
+      <label>
+        <span>{e("w.mounting")}</span>
+        <select name="mounting">
+          {MOUNTINGS.map((m) => <option value={m}>{t(`mounting.${m}`)}</option>)}
+        </select>
+      </label>
+      <label>
+        <span>{e("w.consumption")}</span>
+        <input name="consumption" type="number" min="500" max="8000" step="100" value="2500" inputmode="numeric" />
+      </label>
+
+      <dl class="out" aria-live="polite">
+        <div><dt>{e("w.yield")}</dt><dd id="yield">–</dd></div>
+        <div><dt>{e("w.savings")}</dt><dd id="savings">–</dd></div>
+      </dl>
+      <p class="note" id="note"></p>
+      <a class="cta" id="cta" href={quizUrl} target="_blank" rel="noopener">{e("w.cta")} →</a>
+      <p class="credit">
+        <a href={quizUrl} target="_blank" rel="noopener">{e("w.credit", { site })}</a>
+      </p>
+    </form>
+    <script
+      type="application/json"
+      id="embed-data"
+      set:html={JSON.stringify({ countries, quizUrl, text: { perYear: e("w.perYear"), note: e("w.note") } }).replace(/</g, "\\u003c")}
+    />
+  </body>
+</html>
+
+<script>
+  import { estimate, type QuizAnswers } from "../../lib/estimate";
+  import { encodeAnswers, LIMITS } from "../../lib/share";
+  import type { Country, CountryCode } from "../../lib/country";
+  import type { Product } from "../../lib/product";
+  import { isLocale, defaultLocale, type Locale } from "../../i18n/locales";
+  import { fill, formatMoney, formatNumber } from "../../i18n/utils";
+
+  const lang = document.documentElement.lang;
+  const locale: Locale = isLocale(lang) ? lang : defaultLocale;
+  const data: { countries: Record<CountryCode, Country>; quizUrl: string; text: { perYear: string; note: string } } =
+    JSON.parse(document.getElementById("embed-data")!.textContent!);
+  const form = document.querySelector<HTMLFormElement>("#calc")!;
+
+  // A typical kit: 800 Wp of modules, 800 W inverter, no battery.
+  const KIT_WP = 800;
+  const kit = { id: "typical", name: "", modulesWp: KIT_WP, inverterW: 800, batteryKwh: 0, mounting: [], offers: {}, pros: {}, cons: {} } as unknown as Product;
+  const offer = { shop: "amazon", url: "" } as const;
+
+  function update() {
+    const d = new FormData(form);
+    const kwh = Number(d.get("consumption"));
+    const a: QuizAnswers = {
+      country: d.get("country") as CountryCode,
+      orientation: d.get("orientation") as QuizAnswers["orientation"],
+      mounting: d.get("mounting") as QuizAnswers["mounting"],
+      annualConsumptionKwh: Number.isFinite(kwh)
+        ? Math.min(LIMITS.consumption.max, Math.max(LIMITS.consumption.min, kwh))
+        : 2500,
+      budget: 800,
+      wantsBattery: false,
+    };
+    const c = data.countries[a.country];
+    const r = estimate(kit, offer, c, a);
+    document.querySelector("#yield")!.textContent = `${formatNumber(locale, r.annualYieldKwh)} kWh`;
+    document.querySelector("#savings")!.textContent = fill(data.text.perYear, {
+      value: formatMoney(locale, r.annualSavings, c.currency),
+    });
+    document.querySelector<HTMLAnchorElement>("#cta")!.href = `${data.quizUrl}#${encodeAnswers(a)}`;
+  }
+  document.querySelector("#note")!.textContent = fill(data.text.note, { wp: formatNumber(locale, KIT_WP) });
+  form.addEventListener("input", update);
+  form.addEventListener("submit", (ev) => ev.preventDefault());
+  update();
+</script>
+
+<style is:global>
+  :root {
+    color-scheme: light;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  body {
+    margin: 0;
+    background: #fff8ec;
+    color: #2b2116;
+    line-height: 1.4;
+  }
+  form {
+    box-sizing: border-box;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 16px;
+    display: grid;
+    gap: 10px;
+    border: 1px solid #f0dfbf;
+    border-radius: 14px;
+    background: #ffffff;
+  }
+  h1 {
+    font-size: 1.15rem;
+    margin: 0 0 4px;
+  }
+  label {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.92rem;
+  }
+  select,
+  input {
+    font: inherit;
+    padding: 6px 8px;
+    border: 1px solid #e3cfa6;
+    border-radius: 8px;
+    background: #fffdf8;
+    color: inherit;
+    min-width: 0;
+  }
+  .out {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 6px 0 0;
+  }
+  .out div {
+    background: #fff0d4;
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+  .out dt {
+    font-size: 0.8rem;
+    color: #76675a;
+  }
+  .out dd {
+    margin: 2px 0 0;
+    font-size: 1.2rem;
+    font-weight: 800;
+  }
+  .note {
+    margin: 0;
+    font-size: 0.78rem;
+    color: #76675a;
+  }
+  .cta {
+    text-align: center;
+    font-weight: 700;
+    background: #f5a400;
+    color: #2b1904;
+    border-radius: 999px;
+    padding: 9px 14px;
+    text-decoration: none;
+  }
+  .credit {
+    margin: 0;
+    text-align: center;
+    font-size: 0.78rem;
+  }
+  .credit a {
+    color: #b1480a;
+  }
+</style>

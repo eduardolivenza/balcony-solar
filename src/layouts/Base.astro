@@ -5,6 +5,7 @@ import { useTranslations } from "../i18n/utils";
 import { legal } from "../i18n/legal";
 import { getOperator, isAmazonAssociate } from "../lib/data";
 import { icons } from "../lib/icons";
+import { analyticsEnabled, CLOUDFLARE_ANALYTICS_TOKEN } from "../lib/analytics";
 
 interface Props {
   locale: Locale;
@@ -42,6 +43,16 @@ const showAmazonNotice = await isAmazonAssociate();
     <meta property="og:description" content={description} />
     <meta property="og:url" content={getAbsoluteLocaleUrl(locale, path)} />
     <meta property="og:locale" content={ogLocale[locale]} />
+    {
+      analyticsEnabled && (
+        <script
+          is:inline
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: CLOUDFLARE_ANALYTICS_TOKEN })}
+        />
+      )
+    }
     {
       jsonLd.map((data) => (
         <script type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, "\\u003c")} />

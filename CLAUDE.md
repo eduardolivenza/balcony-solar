@@ -47,6 +47,9 @@ affiliate tags.
 | `src/components/SimpleGuide.astro`, `src/i18n/guides/simple.ts` | Layout and text type for text-only guides (sections, checklist, sources); e.g. `germany-tenants`, `spain-community` |
 | `src/pages/[lang]/kits/[country].astro` | Kit comparison per country (`/de/kits/austria/` etc.), generated from the product YAML with `estimate()`; text in `src/i18n/kits.ts`. Amazon rows show no price |
 | `src/lib/pvgis.ts` | PVGIS yield per city, tilt and direction (source of `YIELD_FACTOR` and the orientation guide) |
+| `src/lib/analytics.ts` | Cloudflare Web Analytics token. Empty = no beacon and the privacy page says "no analytics"; set = beacon in `Base` and the privacy page's analytics section |
+| `src/lib/share.ts` | Quiz answers in the URL fragment (`#c=DE&o=south…`) for shared result links and the widget. Fragment only, never query: keeps "answers are not sent" true |
+| `src/pages/[lang]/embed.astro`, `calculator-widget.astro` | Embeddable calculator (iframe, noindex, not in sitemap, no analytics or affiliate links) and the page with the embed code; text in `src/i18n/embed.ts` |
 | `src/lib/seo.ts` | JSON-LD structured data passed to `Base` as `jsonLd` (WebSite/WebApplication, Article + BreadcrumbList). Never add ratings or reviews |
 | `src/lib/affiliate.ts`, `data/affiliate-networks.yaml`, `data/affiliate-merchants.yaml` | Affiliate setup: offers with `merchant:` get tracked links at build time (`getProducts()`); plain URL until the network is joined and the deep-link template is set |
 | `src/lib/operator.ts`, `data/operator.yaml` | Site operator for the legal notice and privacy pages; pages and footer links are built only when `ready: true` |

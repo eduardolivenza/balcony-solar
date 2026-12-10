@@ -42,6 +42,10 @@ const en = {
 
   "results.none": "No kit matches all your answers. Try a higher budget or a different mounting option.",
   "results.heading": "Your top matches",
+  "share.button": "Share this result",
+  "share.copied": "Link copied. It contains only your quiz answers.",
+  "share.failed": "Copy this link:",
+  "share.title": "My balcony solar estimate",
   "results.amazonHeading": "Also available on Amazon",
   "results.amazonNote":
     "These kits also match your answers. We can't show Amazon prices, so they have no payback estimate and aren't ranked against the kits above.",
@@ -138,6 +142,10 @@ const de: Record<UiKey, string> = {
   "results.none":
     "Kein Set passt zu allen Antworten. Versuche ein höheres Budget oder eine andere Montageart.",
   "results.heading": "Deine besten Treffer",
+  "share.button": "Ergebnis teilen",
+  "share.copied": "Link kopiert. Er enthält nur deine Quiz-Antworten.",
+  "share.failed": "Kopiere diesen Link:",
+  "share.title": "Meine Balkonkraftwerk-Schätzung",
   "results.amazonHeading": "Auch bei Amazon erhältlich",
   "results.amazonNote":
     "Diese Sets passen ebenfalls zu deinen Antworten. Amazon-Preise dürfen wir nicht anzeigen, daher gibt es keine Amortisationsschätzung und keinen Vergleich mit den Sets oben.",
@@ -233,6 +241,10 @@ const es: Record<UiKey, string> = {
   "results.none":
     "Ningún kit cumple todas tus respuestas. Prueba con un presupuesto mayor o con otro tipo de montaje.",
   "results.heading": "Tus mejores opciones",
+  "share.button": "Compartir resultado",
+  "share.copied": "Enlace copiado. Solo contiene tus respuestas del test.",
+  "share.failed": "Copia este enlace:",
+  "share.title": "Mi estimación de kit solar de balcón",
   "results.amazonHeading": "También disponibles en Amazon",
   "results.amazonNote":
     "Estos kits también encajan con tus respuestas. No podemos mostrar los precios de Amazon, así que no tienen estimación de amortización ni se comparan con los kits de arriba.",
