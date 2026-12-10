@@ -12,8 +12,11 @@ interface Props {
   path: string;
   title: string;
   description: string;
+  /** Structured data (schema.org), see src/lib/seo.ts. */
+  jsonLd?: Record<string, unknown>[];
 }
-const { locale, path, title, description } = Astro.props;
+const { locale, path, title, description, jsonLd = [] } = Astro.props;
+const ogLocale: Record<Locale, string> = { de: "de_DE", en: "en_GB", es: "es_ES" };
 const t = useTranslations(locale);
 const languageNames: Record<Locale, string> = { de: "Deutsch", en: "English", es: "Español" };
 // Legal notice and privacy pages exist only once data/operator.yaml is ready.
@@ -33,6 +36,17 @@ const showAmazonNotice = await isAmazonAssociate();
     {locales.map((l) => <link rel="alternate" hreflang={l} href={getAbsoluteLocaleUrl(l, path)} />)}
     <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl(defaultLocale, path)} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content={path === "" ? "website" : "article"} />
+    <meta property="og:site_name" content={t("site.name")} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={getAbsoluteLocaleUrl(locale, path)} />
+    <meta property="og:locale" content={ogLocale[locale]} />
+    {
+      jsonLd.map((data) => (
+        <script type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, "\\u003c")} />
+      ))
+    }
   </head>
   <body>
     <header>

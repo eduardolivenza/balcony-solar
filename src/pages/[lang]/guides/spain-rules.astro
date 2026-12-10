@@ -3,8 +3,11 @@
 // Price and yield come from data/countries.yaml so the page stays in sync with the quiz.
 import { getRelativeLocaleUrl } from "astro:i18n";
 import Base from "../../../layouts/Base.astro";
+import GuideList from "../../../components/GuideList.astro";
+import { guides } from "../../../lib/guides";
+import { articleLd } from "../../../lib/seo";
 import { locales, type Locale } from "../../../i18n/locales";
-import { fill, formatDate, formatMoney, formatNumber } from "../../../i18n/utils";
+import { fill, formatDate, formatMoney, formatNumber, useTranslations } from "../../../i18n/utils";
 import { caseRows, sectionIds, spainRules, THRESHOLD_VA } from "../../../i18n/guides/spain-rules";
 import { getCountries } from "../../../lib/data";
 
@@ -16,8 +19,8 @@ const locale = Astro.params.lang as Locale;
 const g = spainRules[locale];
 const es = (await getCountries()).ES;
 
-// Date the sources were last read. Update together with the text.
-const UPDATED = "2026-12-02";
+// Date the sources were last read: set in src/lib/guides.ts, update together with the text.
+const UPDATED = guides["spain-rules"].updated;
 
 const vars = {
   va: formatNumber(locale, THRESHOLD_VA),
@@ -37,7 +40,13 @@ const sources = [
 ];
 ---
 
-<Base locale={locale} path="guides/spain-rules" title={g.title} description={g.description}>
+<Base
+  locale={locale}
+  path="guides/spain-rules"
+  title={g.title}
+  description={g.description}
+  jsonLd={articleLd(locale, "guides/spain-rules", { headline: g.h1, description: g.description, updated: UPDATED })}
+>
   <article>
     <h1>{g.h1}</h1>
     <p class="lead">{f(g.lead)}</p>
@@ -91,6 +100,8 @@ const sources = [
     <p class="cta-wrap">
       <a class="cta" href={getRelativeLocaleUrl(locale)}>{g.cta}</a>
     </p>
+
+    <GuideList locale={locale} current="spain-rules" heading={useTranslations(locale)("guides.more")} />
 
     <h2>{g.sourcesHeading}</h2>
     <ul class="sources">

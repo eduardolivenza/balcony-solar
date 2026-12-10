@@ -1,0 +1,50 @@
+---
+// List of guide pages with links (home page and the end of each guide).
+import { getRelativeLocaleUrl } from "astro:i18n";
+import type { Locale } from "../i18n/locales";
+import { useTranslations } from "../i18n/utils";
+import { guideInfo, guidePath, guideSlugs, type GuideSlug } from "../lib/guides";
+import { useGuide } from "../i18n/guide";
+
+interface Props {
+  locale: Locale;
+  /** Guide to leave out (the current page). */
+  current?: GuideSlug;
+  heading: string;
+  lead?: string;
+}
+const { locale, current, heading, lead } = Astro.props;
+const t = useTranslations(locale);
+const items = [
+  ...guideSlugs
+    .filter((s) => s !== current)
+    .map((s) => ({ href: getRelativeLocaleUrl(locale, guidePath(s)), title: guideInfo(locale, s).h1 })),
+  { href: getRelativeLocaleUrl(locale, "how-it-works"), title: useGuide(locale)("h1") },
+];
+---
+
+<nav class="guide-list" aria-label={t("guides.heading")}>
+  <h2>{heading}</h2>
+  {lead && <p class="muted">{lead}</p>}
+  <ul>
+    {
+      items.map((i) => (
+        <li>
+          <a href={i.href}>{i.title} →</a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .guide-list ul {
+    padding-left: 1.2rem;
+  }
+  .guide-list li {
+    margin-bottom: 6px;
+  }
+  .muted {
+    color: var(--muted);
+  }
+</style>

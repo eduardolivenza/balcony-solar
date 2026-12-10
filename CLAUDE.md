@@ -43,7 +43,8 @@ affiliate tags.
 | `src/layouts/Base.astro` | Shared layout: header with language switcher, `hreflang` links, footer with affiliate + Amazon notice, dark mode |
 | `src/pages/index.astro` | `/` redirects to the browser language (fallback `/de/`) |
 | `src/pages/[lang]/index.astro` | Quiz page per language. Loads products and countries at build time and embeds them as JSON; the client-side script calls `recommend(products, country, answers)` |
-| `src/pages/[lang]/guides/*.astro` | SEO guide pages; text in `src/i18n/guides/<slug>.ts` (`{placeholders}` filled from `data/countries.yaml`) |
+| `src/pages/[lang]/guides/*.astro` | SEO guide pages; text in `src/i18n/guides/<slug>.ts` (`{placeholders}` filled from `data/countries.yaml`). Register every guide (and its last-updated date) in `src/lib/guides.ts` so it shows in the guide lists |
+| `src/lib/seo.ts` | JSON-LD structured data passed to `Base` as `jsonLd` (WebSite/WebApplication, Article + BreadcrumbList). Never add ratings or reviews |
 | `src/lib/affiliate.ts`, `data/affiliate-networks.yaml`, `data/affiliate-merchants.yaml` | Affiliate setup: offers with `merchant:` get tracked links at build time (`getProducts()`); plain URL until the network is joined and the deep-link template is set |
 | `src/lib/operator.ts`, `data/operator.yaml` | Site operator for the legal notice and privacy pages; pages and footer links are built only when `ready: true` |
 | `src/pages/[lang]/legal-notice.astro`, `privacy.astro` | Impressum / Aviso legal and privacy policy (text in `src/i18n/legal.ts`; keep the privacy text in sync with what the site actually does) |

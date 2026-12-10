@@ -1,0 +1,144 @@
+---
+// Guide: balcony solar rules in Austria. Text and sources: src/i18n/guides/austria-rules.ts.
+// Limit, price and yield come from data/countries.yaml so the page stays in sync with the quiz.
+import { getRelativeLocaleUrl } from "astro:i18n";
+import Base from "../../../layouts/Base.astro";
+import GuideList from "../../../components/GuideList.astro";
+import { guides } from "../../../lib/guides";
+import { articleLd } from "../../../lib/seo";
+import { locales, type Locale } from "../../../i18n/locales";
+import { fill, formatDate, formatMoney, formatNumber, useTranslations } from "../../../i18n/utils";
+import { austriaRules, sectionIds } from "../../../i18n/guides/austria-rules";
+import { getCountries } from "../../../lib/data";
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const g = austriaRules[locale];
+const at = (await getCountries()).AT;
+
+// Date the sources were last read: set in src/lib/guides.ts, update together with the text.
+const UPDATED = guides["austria-rules"].updated;
+
+const vars = {
+  limit: formatNumber(locale, at.maxInverterW),
+  price: formatMoney(locale, at.defaultPricePerKwh, at.currency, 2),
+  yield: formatNumber(locale, at.yieldPerKwp),
+};
+const f = (text: string) => fill(text, vars);
+
+const sources = [
+  { href: "https://www.e-control.at/documents/1785851/1811582/faq-mini-pv-anlagen.pdf", label: g.sources.econtrol },
+  {
+    href: "https://www.oesterreich.gv.at/de/themen/umwelt_und_klima/energie_und_ressourcen_sparen/selbsterzeugung-von-strom-mit-erneuerbaren-energietraegern",
+    label: g.sources.oegv,
+  },
+  {
+    href: "https://www.wko.at/gewerbe-handwerk/elektro-gebaeude-alarm-kommunikation/zulaessigkeit-von-plug-in-photovoltaik-anlagen",
+    label: g.sources.wko,
+  },
+  { href: "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table", label: g.sources.eurostat },
+  { href: "https://re.jrc.ec.europa.eu/pvg_tools/en/", label: g.sources.pvgis },
+];
+---
+
+<Base
+  locale={locale}
+  path="guides/austria-rules"
+  title={g.title}
+  description={g.description}
+  jsonLd={articleLd(locale, "guides/austria-rules", { headline: g.h1, description: g.description, updated: UPDATED })}
+>
+  <article>
+    <h1>{g.h1}</h1>
+    <p class="lead">{f(g.lead)}</p>
+    <p class="note">{g.disclaimer}</p>
+
+    {
+      sectionIds.map((id) => (
+        <section id={id}>
+          <h2>{f(g.sections[id].h)}</h2>
+          {g.sections[id].p.map((p) => (
+            <p>{f(p)}</p>
+          ))}
+        </section>
+      ))
+    }
+
+    <h2>{g.checklistHeading}</h2>
+    <ol class="checklist">
+      {g.checklist.map((item) => <li>{f(item)}</li>)}
+    </ol>
+
+    <h2>{g.yieldHeading}</h2>
+    <p>{f(g.yieldText)}</p>
+    <p><a href={getRelativeLocaleUrl(locale, "how-it-works")}>{g.howItWorksLink} →</a></p>
+
+    <p class="cta-wrap">
+      <a class="cta" href={getRelativeLocaleUrl(locale)}>{g.cta}</a>
+    </p>
+
+    <GuideList locale={locale} current="austria-rules" heading={useTranslations(locale)("guides.more")} />
+
+    <h2>{g.sourcesHeading}</h2>
+    <ul class="sources">
+      {
+        sources.map((s) => (
+          <li>
+            <a href={s.href} rel="noopener" target="_blank">
+              {s.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="muted">{fill(g.updated, { date: formatDate(locale, UPDATED) })}</p>
+  </article>
+</Base>
+
+<style>
+  h1,
+  h2 {
+    hyphens: auto;
+  }
+  .lead {
+    font-size: 1.1rem;
+  }
+  .note {
+    color: var(--muted);
+    font-size: 0.9rem;
+    border-left: 3px solid var(--accent);
+    padding-left: 10px;
+  }
+  .muted {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .checklist {
+    padding-left: 1.4rem;
+  }
+  .checklist li {
+    margin-bottom: 6px;
+  }
+  .sources {
+    padding-left: 1.2rem;
+    font-size: 0.92rem;
+  }
+  .sources a {
+    overflow-wrap: anywhere;
+  }
+  .cta-wrap {
+    margin: 32px 0;
+  }
+  .cta {
+    font-weight: 700;
+    background: var(--accent);
+    color: #1d1d1b;
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-decoration: none;
+    display: inline-block;
+  }
+</style>

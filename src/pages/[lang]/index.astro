@@ -2,6 +2,8 @@
 import { getRelativeLocaleUrl } from "astro:i18n";
 import Base from "../../layouts/Base.astro";
 import HeroIllustration from "../../components/HeroIllustration.astro";
+import GuideList from "../../components/GuideList.astro";
+import { homeLd } from "../../lib/seo";
 import { getCountries, getProducts } from "../../lib/data";
 import { compass, icons } from "../../lib/icons";
 import { defaultCountry, locales, type Locale } from "../../i18n/locales";
@@ -22,7 +24,7 @@ const orientations = ["south", "east-west", "north"] as const;
 const mountings = ["railing", "wall", "ground", "flat-roof"] as const;
 ---
 
-<Base locale={locale} path="" title={t("home.title")} description={t("home.description")}>
+<Base locale={locale} path="" title={t("home.title")} description={t("home.description")} jsonLd={homeLd(locale)}>
   <section class="hero">
     <div class="hero-text">
       <p class="pill"><span set:html={icons.sun} />{t("hero.badge")}</p>
@@ -123,6 +125,9 @@ const mountings = ["railing", "wall", "ground", "flat-roof"] as const;
   </form>
 
   <section id="results" aria-live="polite"></section>
+  <section class="guides">
+    <GuideList locale={locale} heading={t("guides.heading")} lead={t("guides.lead")} />
+  </section>
   <script type="application/json" id="quiz-data" set:html={JSON.stringify({ products, countries }).replace(/</g, "\\u003c")} />
 </Base>
 
@@ -275,6 +280,9 @@ const mountings = ["railing", "wall", "ground", "flat-roof"] as const;
 </script>
 
 <style>
+  .guides {
+    margin-top: 40px;
+  }
   /* Hero */
   .hero {
     display: grid;
