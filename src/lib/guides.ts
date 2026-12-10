@@ -6,6 +6,7 @@ import { austriaRules } from "../i18n/guides/austria-rules";
 import { battery } from "../i18n/guides/battery";
 import { germanyRules } from "../i18n/guides/germany-rules";
 import { germanyTenants } from "../i18n/guides/germany-tenants";
+import { germanyGrants } from "../i18n/guides/germany-grants";
 import { spainCommunity } from "../i18n/guides/spain-community";
 import { orientation } from "../i18n/guides/orientation";
 import { monthlyYieldGuide } from "../i18n/guides/monthly-yield";
@@ -14,6 +15,7 @@ import { spainRules } from "../i18n/guides/spain-rules";
 export const guides = {
   "germany-rules": { text: germanyRules, updated: "2026-12-02" },
   "germany-tenants": { text: germanyTenants, updated: "2026-12-10" },
+  "germany-grants": { text: germanyGrants, updated: "2026-12-10" },
   "austria-rules": { text: austriaRules, updated: "2026-12-10" },
   "spain-rules": { text: spainRules, updated: "2026-12-02" },
   "spain-community": { text: spainCommunity, updated: "2026-12-10" },

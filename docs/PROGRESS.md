@@ -13,7 +13,7 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 | Country rules verified | ✅ Verified 2026-12-01 (`docs/RESEARCH.md`), open questions for AT and ES |
 | Affiliate programs | 🟡 **Amazon.es** (`solarbalcon-21`, 5 kits) and **amazon.de** (`solarbalcon01-21`, 10 kits, DE + AT) joined; Awin/ADCELL not applied |
 | Legal notice and privacy policy | ✅ Live at `/[lang]/legal-notice/` and `/[lang]/privacy/` (texts not yet reviewed by a professional) |
-| SEO guide pages | 🟡 81 kit pages (`/[lang]/kit/<id>/`), share images for all main pages, battery calculator; 8 guides (DE rules, DE tenants/WEG, AT rules, ES rules, ES comunidad/alquiler, battery, orientation, monthly yield), each with a house banner to the quiz and kits, + 3 kit comparison pages (`/[lang]/kits/germany|austria|spain/`); registry in `src/lib/guides.ts` |
+| SEO guide pages | 🟡 105 city yield pages + city list, German grants guide, 81 kit pages (`/[lang]/kit/<id>/`), share images for all main pages, battery calculator; 8 guides (DE rules, DE tenants/WEG, AT rules, ES rules, ES comunidad/alquiler, battery, orientation, monthly yield), each with a house banner to the quiz and kits, + 3 kit comparison pages (`/[lang]/kits/germany|austria|spain/`); registry in `src/lib/guides.ts` |
 | SEO basics | ✅ Sitemap, `robots.txt`, canonical + `x-default`, Open Graph tags, JSON-LD (WebSite/WebApplication on home, Article + BreadcrumbList on guides), guide list on home and under each guide; sitemap submitted in Google Search Console (Domain property, 2026-12-02). Few impressions, no clicks as of 2026-12-10 (site ~8 days old) |
 | Automated checks | ✅ `pnpm test` (internal links, every build), live smoke test after deploy, weekly external-link workflow; weekly AI product recheck (`recheck-products` skill, desktop scheduled task, opens PRs) |
 | Hosting and domain | ✅ **Live at https://solarbalcon.com** (Cloudflare Registrar + Worker custom domain in `wrangler.jsonc`), auto-deploy on push to `main`. `www` and `http` redirect to `https://solarbalcon.com` (one 301) |
@@ -23,6 +23,7 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 ## Next steps (ordered)
 
 0. **SEO (started 2026-12-10):** check Search Console indexing (Pages report, request indexing for home, guides and `/kits/*`) and note real queries; more long-tail guides driven by those queries; Bing Webmaster Tools; shareable quiz results / embeddable calculator; forum answers and blogger outreach for first backlinks: texts in `docs/PROMOTION.md`, posted by the operator (log at the end of that file). **January 2027:** recheck each guide's sources and bump its date in `src/lib/guides.ts` (build warns until then).
+0b. **Grants guide:** recheck the programmes monthly (first: early January 2027: Munich new applications? Leipzig 2027 budget? M-V tenants' quota) and update `germany-grants.ts` + RESEARCH.
 1. **Join Awin** (needs the operator details for the legal pages, see 2): apply to EcoFlow ES (merchant 59181) and Sunshare, then paste each deep-link template into `data/affiliate-merchants.yaml` so `ecoflow-es` offers become tracked links. Check Zendure and Indevolt on Awin while there. Also ADCELL (MyVoltaics 6 %, Tepto, Sicatron).
 2. Have the legal texts reviewed; ask a gestor about registering the activity in Spain (`docs/APPLICATION-KIT.md` has the application texts).
 3. **More battery kits (AT/DE):** Zendure, Solakon and Yuma product pages only open in a real browser (bot block, see RESEARCH "Not included"); check them by hand or in the desktop app's built-in browser. Leads: Zendure 800 Pro 2 sets (sold out on 2026-12-10), Solakon onPower (module details missing), Yuma x Hoymiles 1000 W + HiBattery 1920 AC.
@@ -35,6 +36,14 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 10. Later: email list for price-drop alerts (specialist shops only); installer lead generation (€50–150/lead, unverified). Switzerland only with a Swiss shop that has a program.
 
 ## Sessions
+
+### 2026-12-10 (26): live check of #29, city yield pages, German grants guide
+
+- PR #29 live: deploy OK; `pnpm test:live` 133 URLs OK; kit pages 200, 81 in the sitemap; share images served as PNG (the CI-built ES monthly-yield card matches the local one); battery calculator live.
+- **City yield pages:** `scripts/fetch-city-yields.mjs` (PVGIS, 35 cities, ~300 requests, retries) → `src/lib/city-yields.ts`; `src/lib/city.ts`; pages `/[lang]/yield/` (list by country) and `/[lang]/yield/<slug>/` (lead with vertical/tilted/east-west kWh and savings for 800 Wp, direction × mounting table, paired monthly charts, comparison with the quiz's country figure, links to kits, rules, orientation and monthly guides, other cities). Text `src/i18n/city.ts`; share cards for all; city list linked in every guide list. 108 new pages.
+- **German grants guide** `guides/germany-grants` (SimpleGuide, `src/i18n/guides/germany-grants.ts`): no federal grant, 0 % VAT; open: M-V tenants (500 €, apply after buying), Hamburg low-income (up to 90 %); unclear: Munich; paused: Leipzig 2027; ended list. 17 official sources (all return 200). Linked from the battery guide's cost section. Research table in RESEARCH "Grants in Germany".
+- Shared guide layout: more space between source links (Lighthouse target-size on the grants guide).
+- Verified: `pnpm check` 0 errors; build 248 pages; `pnpm test` OK (7,921 internal links, 243 sitemap URLs); screenshots DE Munich (desktop), ES Seville (phone), EN city list, DE grants guide (phone), city share card; Lighthouse mobile 100/100/100/100 on `/es/yield/sevilla/`, `/en/yield/`, `/de/guides/germany-grants/` (local server).
 
 ### 2026-12-10 (25): kit pages, share images, battery calculator
 

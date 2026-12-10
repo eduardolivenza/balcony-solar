@@ -229,3 +229,31 @@ Source URLs are in each YAML file.
 
 **Impact on code (2026-12-02):** the fixed 60 % / 85 % self-consumption in `src/lib/estimate.ts` was replaced by `selfUseShare()`, interpolated from the four ADAC points by production/consumption ratio (`SELF_USE_POINTS`), held constant outside the range. Limitations: one source scenario (880 Wp, south, 60°, 2 kWh battery); battery size and daytime presence are ignored; large kits in small households stay somewhat optimistic.
 
+## City yields (PVGIS, 2026-12-10)
+
+`scripts/fetch-city-yields.mjs` queries PVGIS 5.3 `PVcalc` (1 kWp, `loss=14`, PVGIS-SARAH3 2005–2023, terrain horizon on, free-standing) for 35 city centres (16 DE, 6 AT, 13 ES; coordinates in the script): optimum angle, 90° and 35° for south/east/west/north, and monthly values for south. Output: `src/lib/city-yields.ts` (generated), used by `/[lang]/yield/` pages (800 Wp kit = values × 0.8). The script fails if PVGIS answers with another radiation database.
+
+Re-queried values match the earlier `src/lib/pvgis.ts` exactly for Vienna, Graz, Madrid, Barcelona, Valencia, Seville and Bilbao, but some German cities came out about 1 % lower (Berlin optimum 1,053 vs 1,061 kWh/kWp, vertical south 758 vs 766; Hamburg 980 vs 990). Same coordinates and settings as far as recorded; the cause is unknown. `YIELD_FACTOR` (ratios) is not affected in any meaningful way; `pvgis.ts` and `monthly.ts` were left as they are.
+
+City vs quiz: each city page compares the city's optimum with the country's `yieldPerKwp`, e.g. Munich +9 %, Hamburg −7 %, Innsbruck +19 %, Las Palmas +4 %, A Coruña −17 %.
+
+## Grants in Germany (2026-12-10)
+
+Official pages read on 2026-12-10 (research by a sub-agent, Munich, Mecklenburg-Vorpommern and Hamburg re-read separately). Used in `src/i18n/guides/germany-grants.ts`; source URLs there.
+
+| Level | Programme | Status 2026-12-10 | Key facts |
+|---|---|---|---|
+| Federal | none | – | "Für die Mini-Solaranlagen gibt es keine Bundesförderung" (Hannover info sheet 2026) |
+| Federal | 0 % VAT, § 12 Abs. 3 UStG | in force | BMF FAQ (Stand 23.06.2023): covers "Balkonkraftwerke mit einer Leistung von 300 Watt und mehr", "nicht zeitlich befristet"; a shop blog claims "bis Ende 2026", contradicted by BMF |
+| State | Mecklenburg-Vorpommern (LFI) | tenants open, owners exhausted | max. 500 € per kit and flat; apply after purchase and installation; bought after 07.11.2022; Erstwohnsitz M-V. End date "bis Ende 2027" seen only in a search snippet: not used |
+| State | Hamburg (BUKEA + Caritas) | open since Oct 2025, no end/budget stated | up to 90 % of purchase price; low-income households (benefit list or income below Pfändungsfreibetrag); Caritas phone pre-check; proof: invoice, payment, MaStR extract; TÜV-tested modules, max. 800 W with two modules; no euro cap stated |
+| State | Sachsen (SAB) | ended (deadline 30.06.2026) | was 300 € |
+| State | Berlin (SolarPLUS) | ended for plug-in devices (press release 16.12.2025) | |
+| City | München (FKG) | unclear | 0.40 €/Wp to 800 Wp per flat, max. 50 %; München-Pass 95 %; apply before order or purchase; banner refers to applications made by 10.11.2026, nothing on new ones |
+| City | Leipzig | no new 2027 applications for now | Leipzig-Pass only, max. 500 €, apply before buying |
+| City | Köln, Stuttgart, Düsseldorf, Bochum, Bonn, Freiburg, Kiel, Essen, Dortmund | ended / exhausted / paused | dates in the guide |
+| City | Hannover | none | no city, regional or state grant |
+| City | Bremen, Dresden, Nürnberg, Heidelberg | none found | |
+
+Not used (no official page read): Frankfurt and Mannheim (HTTP 403), Augsburg (PDF not readable), Schleswig-Holstein, Thüringen, Köln amounts, Bremen "SolidarStrom", Wuppertal. Recheck monthly: programmes open and close at short notice.
+

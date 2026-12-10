@@ -148,6 +148,11 @@ const sources = [
             </div>
           )}
           {id === "cost" && (
+            <p>
+              <a href={getRelativeLocaleUrl(locale, "guides/germany-grants")}>{guideHead(locale, "germany-grants").h1} →</a>
+            </p>
+          )}
+          {id === "cost" && (
             <div id="calculator">
               <h2>{g.calculator.h}</h2>
               <p>{g.calculator.intro}</p>

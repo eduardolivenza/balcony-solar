@@ -7,11 +7,14 @@ import { resolve } from "node:path";
 import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
 import type { Locale } from "../i18n/locales";
-import { countryName, useTranslations } from "../i18n/utils";
+import { countryName, formatNumber, useTranslations } from "../i18n/utils";
+import { useCity } from "../i18n/city";
+import { CITY_YIELDS } from "./city-yields";
+import { cityFigures, cityPath } from "./city";
 import { useGuide } from "../i18n/guide";
 import { kitsSlug, useKits } from "../i18n/kits";
 import { countryCodes } from "./country";
-import { getProducts } from "./data";
+import { getCountries, getProducts } from "./data";
 import { guideHead, guidePath, guideSlugs } from "./guides";
 import { kitCountries, kitPath, kitSpecs } from "./kit";
 
@@ -36,6 +39,8 @@ async function build(locale: Locale): Promise<OgCard[]> {
   const k = useKits(locale);
   const g = useGuide(locale);
   const products = await getProducts();
+  const countries = await getCountries();
+  const c = useCity(locale);
   const year = new Date().getFullYear();
   return [
     { path: "", tag: t("hero.badge"), title: t("home.h1"), sub: t("home.description") },
@@ -47,6 +52,17 @@ async function build(locale: Locale): Promise<OgCard[]> {
     ...countryCodes.map((c) => {
       const vars = { count: products.filter((p) => p.offers[c]).length, country: countryName(locale, c), year };
       return { path: `kits/${kitsSlug[c]}`, tag: t("og.compare"), title: k("h1", vars), sub: k("description", vars) };
+    }),
+    {
+      path: "yield",
+      tag: t("og.guide"),
+      title: c("indexH1"),
+      sub: c("indexDescription", { count: CITY_YIELDS.length }),
+    },
+    ...CITY_YIELDS.map((city) => {
+      const f = cityFigures(city, countries[city.country]);
+      const vars = { city: city.names[locale], v: formatNumber(locale, f.v), t: formatNumber(locale, f.t) };
+      return { path: cityPath(city), tag: `${t("og.guide")} · ${countryName(locale, city.country)}`, title: c("h1", vars), sub: c("description", vars) };
     }),
     ...products.map((p) => ({
       path: kitPath(p),

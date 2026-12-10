@@ -8,6 +8,7 @@ import { useGuide } from "../i18n/guide";
 import { kitsSlug, useKits } from "../i18n/kits";
 import { countryName } from "../i18n/utils";
 import { useEmbed } from "../i18n/embed";
+import { useCity } from "../i18n/city";
 import { countryCodes } from "../lib/country";
 
 interface Props {
@@ -24,6 +25,7 @@ const items = [
     .filter((s) => s !== current)
     .map((s) => ({ href: getRelativeLocaleUrl(locale, guidePath(s)), title: guideHead(locale, s).h1 })),
   { href: getRelativeLocaleUrl(locale, "how-it-works"), title: useGuide(locale)("h1") },
+  { href: getRelativeLocaleUrl(locale, "yield"), title: useCity(locale)("linkLabel") },
   ...countryCodes.map((c) => ({
     href: getRelativeLocaleUrl(locale, `kits/${kitsSlug[c]}`),
     title: useKits(locale)("linkLabel", { country: countryName(locale, c) }),
