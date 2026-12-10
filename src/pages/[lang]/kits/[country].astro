@@ -10,7 +10,8 @@ import { countryName, formatDate, formatMoney, formatNumber, useTranslations } f
 import { kitsSlug, useKits } from "../../../i18n/kits";
 import { countryCodes, type CountryCode } from "../../../lib/country";
 import { getCountries, getProducts } from "../../../lib/data";
-import { estimate, type Mounting } from "../../../lib/estimate";
+import { estimate } from "../../../lib/estimate";
+import { designMount, kitPath } from "../../../lib/kit";
 import { articleLd } from "../../../lib/seo";
 import { icons } from "../../../lib/icons";
 
@@ -30,8 +31,6 @@ const path = `kits/${kitsSlug[code]}`;
 const today = new Date().toISOString().slice(0, 10);
 
 const CONSUMPTION = 2500;
-// Mount the kit the way it is designed: railing if offered (or no mount included), else its first mount.
-const mountFor = (m: Mounting[]): Mounting => (m.length === 0 || m.includes("railing") ? "railing" : m[0]);
 
 const allProducts = await getProducts();
 const rows = allProducts
@@ -41,7 +40,7 @@ const rows = allProducts
     const e = estimate(p, offer, country, {
       country: code,
       orientation: "south",
-      mounting: mountFor(p.mounting),
+      mounting: designMount(p.mounting),
       annualConsumptionKwh: CONSUMPTION,
       budget: Infinity,
       wantsBattery: p.batteryKwh > 0,
@@ -106,7 +105,7 @@ const shopOf = (o: (typeof rows)[number]["offer"]) => (o.shop === "amazon" ? "Am
             rows.map(({ p, offer, e }) => (
               <tr>
                 <td>
-                  <a href={`#${p.id}`}>{p.name}</a>
+                  <a href={getRelativeLocaleUrl(locale, kitPath(p))}>{p.name}</a>
                   <br />
                   <span class="sub">{shopOf(offer)}</span>
                 </td>
@@ -142,7 +141,9 @@ const shopOf = (o: (typeof rows)[number]["offer"]) => (o.shop === "amazon" ? "Am
     {
       rows.map(({ p, offer }) => (
         <section class="kit" id={p.id}>
-          <h3>{p.name}</h3>
+          <h3>
+            <a href={getRelativeLocaleUrl(locale, kitPath(p))}>{p.name}</a>
+          </h3>
           <p class="specs">
             {t("card.modules", { wp: n(p.modulesWp) })} · {t("card.inverter", { w: n(p.inverterW) })}
             {p.batteryKwh > 0 && <> · {t("card.battery", { kwh: n(p.batteryKwh, 2) })}</>}

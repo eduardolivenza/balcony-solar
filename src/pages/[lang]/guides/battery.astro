@@ -5,6 +5,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import Base from "../../../layouts/Base.astro";
 import GuideList from "../../../components/GuideList.astro";
 import PromoBanner from "../../../components/PromoBanner.astro";
+import BatteryCalculator from "../../../components/BatteryCalculator.astro";
 import { guideHead } from "../../../lib/guides";
 import { articleLd } from "../../../lib/seo";
 import { locales, type Locale } from "../../../i18n/locales";
@@ -146,6 +147,15 @@ const sources = [
               </table>
             </div>
           )}
+          {id === "cost" && (
+            <div id="calculator">
+              <h2>{g.calculator.h}</h2>
+              <p>{g.calculator.intro}</p>
+              <BatteryCalculator locale={locale} />
+              <h3>{g.calculator.howH}</h3>
+              <p>{f(g.calculator.text)}</p>
+            </div>
+          )}
           {id === "register" && (
             <p>
               <a href={getRelativeLocaleUrl(locale, "guides/germany-rules") + "#battery"}>{g.rulesLink} →</a>
@@ -219,10 +229,6 @@ const sources = [
       <p class="muted">⚠ {g.kits.overRule}. {g.kits.priceNote}</p>
     </section>
 
-    <section id="calculator">
-      <h2>{g.calculator.h}</h2>
-      <p>{f(g.calculator.text)}</p>
-    </section>
 
     <p class="cta-wrap">
       <a class="cta" href={getRelativeLocaleUrl(locale)}>{g.cta}</a>

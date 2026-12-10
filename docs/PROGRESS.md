@@ -13,7 +13,7 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 | Country rules verified | ✅ Verified 2026-12-01 (`docs/RESEARCH.md`), open questions for AT and ES |
 | Affiliate programs | 🟡 **Amazon.es** (`solarbalcon-21`, 5 kits) and **amazon.de** (`solarbalcon01-21`, 10 kits, DE + AT) joined; Awin/ADCELL not applied |
 | Legal notice and privacy policy | ✅ Live at `/[lang]/legal-notice/` and `/[lang]/privacy/` (texts not yet reviewed by a professional) |
-| SEO guide pages | 🟡 8 guides (DE rules, DE tenants/WEG, AT rules, ES rules, ES comunidad/alquiler, battery, orientation, monthly yield), each with a house banner to the quiz and kits, + 3 kit comparison pages (`/[lang]/kits/germany|austria|spain/`); registry in `src/lib/guides.ts` |
+| SEO guide pages | 🟡 81 kit pages (`/[lang]/kit/<id>/`), share images for all main pages, battery calculator; 8 guides (DE rules, DE tenants/WEG, AT rules, ES rules, ES comunidad/alquiler, battery, orientation, monthly yield), each with a house banner to the quiz and kits, + 3 kit comparison pages (`/[lang]/kits/germany|austria|spain/`); registry in `src/lib/guides.ts` |
 | SEO basics | ✅ Sitemap, `robots.txt`, canonical + `x-default`, Open Graph tags, JSON-LD (WebSite/WebApplication on home, Article + BreadcrumbList on guides), guide list on home and under each guide; sitemap submitted in Google Search Console (Domain property, 2026-12-02). Few impressions, no clicks as of 2026-12-10 (site ~8 days old) |
 | Automated checks | ✅ `pnpm test` (internal links, every build), live smoke test after deploy, weekly external-link workflow; weekly AI product recheck (`recheck-products` skill, desktop scheduled task, opens PRs) |
 | Hosting and domain | ✅ **Live at https://solarbalcon.com** (Cloudflare Registrar + Worker custom domain in `wrangler.jsonc`), auto-deploy on push to `main`. `www` and `http` redirect to `https://solarbalcon.com` (one 301) |
@@ -35,6 +35,13 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 10. Later: email list for price-drop alerts (specialist shops only); installer lead generation (€50–150/lead, unverified). Switzerland only with a Swiss shop that has a program.
 
 ## Sessions
+
+### 2026-12-10 (25): kit pages, share images, battery calculator
+
+- **Kit pages** (`src/pages/[lang]/kit/[id].astro`, text `src/i18n/kit.ts`, helpers `src/lib/kit.ts`): 27 kits × 3 languages = 81 pages. Specs table, offers per country (Amazon without price), estimated yield/savings/payback for south, east/west and north at the kit's designed mounting (2,500 kWh household), monthly chart, pros/cons, link to the country comparison and (battery kits) the battery calculator. Linked from the kits tables (names) and the quiz cards ("Specs, monthly yield and details").
+- **Share images** (`src/lib/og.ts`, endpoint `src/pages/og/[lang]/[...slug].png.ts`): 1200×630 PNG per home, how-it-works, guide, kit comparison and kit page and language (120 images, 5.8 MB); other pages use the home card. `og:image` (+ size, alt) and `twitter:card` in `Base`. Deps `satori` 0.64.3 and `@resvg/resvg-js` 2.6.2 (dev); fonts bundled. `scripts/check-site.mjs` now fails if an indexed page has no `og:image` or the file is missing (tested by removing one).
+- **Battery calculator** (`src/components/BatteryCalculator.astro`) inside the battery guide after "What it costs": country, Wp, direction, vertical/tilted, consumption, price per kWh, extra price of the battery → production, used at home, savings with and without, extra savings, payback, lifetime note above 10 years, and a quiz link with these answers and "battery" ticked. Defaults (880 Wp, 2,400 kWh, 600 €) follow the ADAC example. The old text section became "How the calculator works".
+- Verified: `pnpm check` 0 errors; build 137 pages (~30 s); `pnpm test` OK (2,719 internal links, 132 sitemap URLs); share images viewed (home EN, guides DE/ES, kit DE/ES, comparison DE); screenshots kit page DE desktop and ES/DE phone (estimate table fits after header changes), calculator DE phone (defaults: 87 € more per year, ~6.9 years); quiz card details link in the DOM; Lighthouse mobile 100/100/100/100 on `/es/kit/autosolar-balcon-1020-ecoflow-stream/` and `/de/guides/battery/` (local server).
 
 ### 2026-12-10 (24): live check of #26, house banner on guides, promotion texts
 

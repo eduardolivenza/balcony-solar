@@ -13,6 +13,7 @@
 //
 // Exits 1 on any error, so CI fails.
 import { readdir, readFile, stat } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { join, posix } from "node:path";
 
 const DIST = "dist";
@@ -77,6 +78,11 @@ async function checkInternal() {
       if (!/<meta name="description" content="[^"]+"/.test(html))
         errors.push(`${here}: missing meta description`);
       if (!/<link rel="canonical"/.test(html)) errors.push(`${here}: missing canonical link`);
+      // Share image (src/lib/og.ts): absolute URL on this site, built into dist/og/.
+      const og = /<meta property="og:image" content="([^"]+)"/.exec(html)?.[1];
+      const noindex = /<meta name="robots" content="[^"]*noindex/.test(html);
+      if (!og && !noindex) errors.push(`${here}: missing og:image`);
+      else if (og && !existsSync(join(DIST, new URL(og).pathname))) errors.push(`${here}: og:image ${og} is not in dist/`);
     }
 
     const refs = [

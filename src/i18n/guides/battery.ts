@@ -86,7 +86,32 @@ interface GuideText {
     overRule: string;
     priceNote: string;
   };
-  calculator: { h: string; text: string };
+  calculator: {
+    h: string;
+    intro: string;
+    country: string;
+    modules: string;
+    direction: string;
+    mounting: string;
+    vertical: string;
+    tilted: string;
+    consumption: string;
+    price: string;
+    extra: string;
+    caption: string;
+    without: string;
+    with: string;
+    production: string;
+    used: string;
+    savings: string;
+    gain: string;
+    payback: string;
+    lifetime: string;
+    noGain: string;
+    quizLink: string;
+    howH: string;
+    text: string;
+  };
   rulesLink: string;
   cta: string;
   sourcesHeading: string;
@@ -187,7 +212,30 @@ const en: GuideText = {
     priceNote: "Prices from the shop on the date shown; they change often.",
   },
   calculator: {
-    h: "How our calculator handles batteries",
+    h: "Calculator: is a battery worth it for you?",
+    intro:
+      "Compare the same kit with and without a battery for your home. What matters is how much more the battery costs: we start with the ADAC example (350 € without, 950 € with a 2 kWh battery, so 600 € more). Change it to the price difference of the kits you're looking at.",
+    country: "Country",
+    modules: "Module power (Wp)",
+    direction: "Direction",
+    mounting: "Mounting",
+    vertical: "Vertical (railing, wall)",
+    tilted: "Tilted 35° (stand, flat roof)",
+    consumption: "Annual electricity use (kWh)",
+    price: "Electricity price per kWh",
+    extra: "Extra price of the battery",
+    caption: "Estimate for one year",
+    without: "Without battery",
+    with: "With battery",
+    production: "Production",
+    used: "Used at home",
+    savings: "Savings",
+    gain: "The battery saves about {amount} more per year.",
+    payback: "Its extra price of {extra} pays back in about {years} years.",
+    lifetime: "For comparison: the ADAC expects a battery to last 10 to 15 years.",
+    noGain: "With these numbers the battery saves almost nothing extra.",
+    quizLink: "Show kits with a battery for these answers",
+    howH: "How the calculator works",
     text: "Our calculator uses the ADAC example above: depending on how big the kit is compared with your consumption, it assumes that {noLow}% to {noHigh}% of the production is used at home without a battery and {battLow}% to {battHigh}% with one. It doesn't go beyond these values and ignores the battery size, so treat the results as a rough comparison.",
   },
   rulesLink: "All rules for balcony solar in Germany",
@@ -299,7 +347,30 @@ const de: GuideText = {
     priceNote: "Preise laut Shop am angegebenen Datum; sie ändern sich oft.",
   },
   calculator: {
-    h: "So rechnet unser Rechner mit Speicher",
+    h: "Rechner: Lohnt sich ein Speicher für dich?",
+    intro:
+      "Vergleiche dasselbe Set mit und ohne Speicher für deinen Haushalt. Entscheidend ist, wie viel mehr der Speicher kostet: Wir starten mit dem ADAC-Beispiel (350 € ohne, 950 € mit 2-kWh-Speicher, also 600 € mehr). Trag stattdessen den Preisunterschied der Sets ein, die dich interessieren.",
+    country: "Land",
+    modules: "Modulleistung (Wp)",
+    direction: "Ausrichtung",
+    mounting: "Montage",
+    vertical: "Senkrecht (Geländer, Wand)",
+    tilted: "35° geneigt (Aufständerung, Flachdach)",
+    consumption: "Jährlicher Stromverbrauch (kWh)",
+    price: "Strompreis pro kWh",
+    extra: "Aufpreis für den Speicher",
+    caption: "Schätzung für ein Jahr",
+    without: "Ohne Speicher",
+    with: "Mit Speicher",
+    production: "Erzeugung",
+    used: "Selbst genutzt",
+    savings: "Ersparnis",
+    gain: "Mit Speicher sparst du etwa {amount} mehr pro Jahr.",
+    payback: "Der Aufpreis von {extra} hat sich nach etwa {years} Jahren bezahlt gemacht.",
+    lifetime: "Zum Vergleich: Der ADAC rechnet bei Speichern mit einer Lebensdauer von 10 bis 15 Jahren.",
+    noGain: "Mit diesen Werten bringt der Speicher kaum zusätzliche Ersparnis.",
+    quizLink: "Sets mit Speicher für diese Angaben anzeigen",
+    howH: "So rechnet der Rechner",
     text: "Unser Rechner nutzt das ADAC-Beispiel oben: Je nachdem, wie groß die Anlage im Verhältnis zu deinem Verbrauch ist, nimmt er an, dass ohne Speicher {noLow} bis {noHigh} % und mit Speicher {battLow} bis {battHigh} % der Produktion selbst genutzt werden. Über diese Werte hinaus rechnet er nicht, und die Speichergröße berücksichtigt er nicht. Sieh die Ergebnisse daher als groben Vergleich.",
   },
   rulesLink: "Alle Regeln für Balkonkraftwerke in Deutschland",
@@ -411,7 +482,30 @@ const es: GuideText = {
     priceNote: "Precios de la tienda en la fecha indicada; cambian a menudo.",
   },
   calculator: {
-    h: "Cómo trata las baterías nuestra calculadora",
+    h: "Calculadora: ¿te merece la pena una batería?",
+    intro:
+      "Compara el mismo kit con y sin batería para tu hogar. Lo que cuenta es cuánto más cuesta la batería: partimos del ejemplo del ADAC (350 € sin batería, 950 € con una de 2 kWh, es decir, 600 € más). Cámbialo por la diferencia de precio de los kits que te interesan.",
+    country: "País",
+    modules: "Potencia de módulos (Wp)",
+    direction: "Orientación",
+    mounting: "Montaje",
+    vertical: "Vertical (barandilla, pared)",
+    tilted: "Inclinado 35° (soporte, azotea)",
+    consumption: "Consumo eléctrico anual (kWh)",
+    price: "Precio de la electricidad por kWh",
+    extra: "Sobrecoste de la batería",
+    caption: "Estimación para un año",
+    without: "Sin batería",
+    with: "Con batería",
+    production: "Producción",
+    used: "Aprovechado en casa",
+    savings: "Ahorro",
+    gain: "Con batería ahorras unos {amount} más al año.",
+    payback: "Su sobrecoste de {extra} se amortiza en unos {years} años.",
+    lifetime: "Para comparar: el ADAC calcula una vida útil de 10 a 15 años para una batería.",
+    noGain: "Con estos datos la batería apenas ahorra más.",
+    quizLink: "Ver kits con batería para estas respuestas",
+    howH: "Cómo calcula la calculadora",
     text: "Nuestra calculadora usa el ejemplo del ADAC de arriba: según el tamaño del kit en relación con tu consumo, supone que sin batería se aprovecha en casa entre el {noLow} % y el {noHigh} % de la producción y, con batería, entre el {battLow} % y el {battHigh} %. No va más allá de estos valores ni tiene en cuenta el tamaño de la batería, así que toma los resultados como una comparación aproximada.",
   },
   rulesLink: "Todas las normas para kits solares de balcón en Alemania",

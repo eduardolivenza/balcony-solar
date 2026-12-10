@@ -144,3 +144,9 @@ Format: date · decision · why · alternatives considered. Add new entries at t
 - **Decision (user):** GitHub allows only "Rebase and merge" (merge commits and squash off; "Update branch" button on). Branch protection no longer requires the branch to be up to date before merging (`strict: false`); the `build` check stays required, admins included.
 - **Why:** linear history with the original commits, without forced branch updates when `main` moved but nothing conflicts. Conflicting PRs can't be merged anyway, so they get rebased then.
 - **Trade-off:** the PR's CI ran against an older `main`, so a combination could break without a conflict. The deploy workflow on `main` runs check, build and test again before deploying, so a broken combination fails to deploy instead of going live.
+
+### 2026-12-10 · Kit pages, share images, battery calculator
+
+- **Kit pages** live at `/[lang]/kit/<product id>/` (singular), because `/[lang]/kits/<country>/` already uses that level and two dynamic routes there would clash. No `Product` structured data: Google's product snippets expect ratings or prices, and Amazon offers may show neither.
+- **Share images** are rendered at build time with satori + resvg and a font file in the repo (DejaVu Sans, Bitstream Vera licence in `src/assets/fonts`), not with system fonts, so local and CI builds produce the same images. Cost: the build takes about 30 s instead of 3 s (about 120 images).
+- **Battery calculator** reuses the quiz model (PVGIS factors, 800 W inverter cap, ADAC/HTW self-use points); battery size is not modelled. The default extra price (600 €) is the ADAC example's difference (950 € vs 350 €); readers change it to the kits they compare. Above 10 years' payback it quotes the ADAC's 10–15-year battery lifetime.

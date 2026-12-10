@@ -6,6 +6,7 @@ import { useTranslations } from "../i18n/utils";
 import { legal } from "../i18n/legal";
 import { getOperator, isAmazonAssociate } from "../lib/data";
 import { icons } from "../lib/icons";
+import { ogImagePath } from "../lib/og";
 import { analyticsEnabled, CLOUDFLARE_ANALYTICS_TOKEN } from "../lib/analytics";
 
 interface Props {
@@ -25,6 +26,8 @@ const languageNames: Record<Locale, string> = { de: "Deutsch", en: "English", es
 const hasLegalPages = (await getOperator()) !== null;
 // The Amazon Associate notice only appears once an Amazon network is joined.
 const showAmazonNotice = await isAmazonAssociate();
+// Share image for this page (or the home card), see src/lib/og.ts.
+const ogImage = new URL(await ogImagePath(locale, path), Astro.site).href;
 ---
 
 <!doctype html>
@@ -45,6 +48,11 @@ const showAmazonNotice = await isAmazonAssociate();
     <meta property="og:description" content={description} />
     <meta property="og:url" content={getAbsoluteLocaleUrl(locale, path)} />
     <meta property="og:locale" content={ogLocale[locale]} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
     {
       analyticsEnabled && (
         <script
