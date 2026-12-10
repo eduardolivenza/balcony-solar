@@ -11,7 +11,7 @@
 // Not covered by the sources, so left out on purpose: consequences of exceeding the
 // limits, whether an electrician is required, who pays for the meter swap, taxes.
 //
-// Placeholders: {inverter} {modules} {schuko} {price} {yield}
+// Placeholders: {year} (title, description, h1; from src/lib/guides.ts) {inverter} {modules} {schuko} {price} {yield}
 import type { Locale } from "../locales";
 
 /** Module power up to which a Schuko plug is allowed (Verbraucherzentrale, Stand 21.10.2026). */
@@ -50,10 +50,10 @@ interface GuideText {
 }
 
 const en: GuideText = {
-  title: "Balcony solar rules in Germany 2026: what applies",
+  title: "Balcony solar rules in Germany {year}: what applies",
   description:
-    "800 W inverter, 2,000 Wp modules, registration, plug, meter, landlord: the German rules for balcony solar kits in 2026, with official sources.",
-  h1: "Balcony solar rules in Germany (2026)",
+    "800 W inverter, 2,000 Wp modules, registration, plug, meter, landlord: the German rules for balcony solar kits in {year}, with official sources.",
+  h1: "Balcony solar rules in Germany ({year})",
   lead:
     "Yes, you can run a balcony solar kit in Germany without a permit. The inverter may deliver up to {inverter} W and the modules may have up to {modules} Wp in total. You register the kit online in the Marktstammdatenregister within one month of switching it on; you no longer need to notify your grid operator unless you add a battery. Landlords and owners' associations can only refuse if the installation would be unreasonable for them.",
   disclaimer:
@@ -147,10 +147,10 @@ const en: GuideText = {
 };
 
 const de: GuideText = {
-  title: "Balkonkraftwerk Regeln 2026: Was in Deutschland gilt",
+  title: "Balkonkraftwerk Regeln {year}: Was in Deutschland gilt",
   description:
-    "800 W Wechselrichter, 2.000 Wp Module, Anmeldung, Stecker, Zähler, Vermieter: die Regeln für Balkonkraftwerke in Deutschland 2026, mit offiziellen Quellen.",
-  h1: "Balkonkraftwerk: Diese Regeln gelten in Deutschland (2026)",
+    "800 W Wechselrichter, 2.000 Wp Module, Anmeldung, Stecker, Zähler, Vermieter: die Regeln für Balkonkraftwerke in Deutschland {year}, mit offiziellen Quellen.",
+  h1: "Balkonkraftwerk: Diese Regeln gelten in Deutschland ({year})",
   lead:
     "Ja, du darfst in Deutschland ein Balkonkraftwerk ohne Genehmigung betreiben. Der Wechselrichter darf bis zu {inverter} W liefern, die Module dürfen zusammen bis zu {modules} Wp haben. Du meldest das Gerät innerhalb eines Monats nach der Inbetriebnahme online im Marktstammdatenregister an; den Netzbetreiber musst du nur noch informieren, wenn ein Speicher dazukommt. Vermieter und Eigentümergemeinschaften dürfen nur ablehnen, wenn es für sie unzumutbar wäre.",
   disclaimer:
@@ -244,10 +244,10 @@ const de: GuideText = {
 };
 
 const es: GuideText = {
-  title: "Normas de kits solares de balcón en Alemania (2026)",
+  title: "Normas de kits solares de balcón en Alemania ({year})",
   description:
-    "Inversor de 800 W, 2000 Wp de módulos, registro, enchufe, contador y casero: normas de Alemania para kits solares de balcón en 2026, con fuentes oficiales.",
-  h1: "Normas para kits solares de balcón en Alemania (2026)",
+    "Inversor de 800 W, 2000 Wp de módulos, registro, enchufe, contador y casero: normas de Alemania para kits solares de balcón en {year}, con fuentes oficiales.",
+  h1: "Normas para kits solares de balcón en Alemania ({year})",
   lead:
     "Sí, en Alemania puedes usar un kit solar de balcón sin licencia. El inversor puede entregar hasta {inverter} W y los módulos pueden sumar hasta {modules} Wp. Registras el kit en línea en el Marktstammdatenregister en el plazo de un mes desde su puesta en marcha; ya no tienes que avisar a la distribuidora, salvo que añadas una batería. El casero o la comunidad de propietarios solo pueden negarse si la instalación les resulta irrazonable.",
   disclaimer:

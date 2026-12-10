@@ -8,7 +8,7 @@ const en = {
   "nav.disclosure": "Disclosure",
   "nav.language": "Language",
   "guides.heading": "Guides",
-  "guides.lead": "Rules per country, batteries and how a kit works, summarised from official sources.",
+  "guides.lead": "Rules per country, yield by direction, batteries and kit comparisons, with sources on every page.",
   "guides.more": "More guides",
   "seo.appDescription": "Free quiz that recommends balcony solar kits and estimates yield, savings and payback for Germany, Austria and Spain.",
 
@@ -101,7 +101,7 @@ const de: Record<UiKey, string> = {
   "nav.disclosure": "Transparenz",
   "nav.language": "Sprache",
   "guides.heading": "Ratgeber",
-  "guides.lead": "Regeln je Land, Speicher und wie ein Balkonkraftwerk funktioniert, zusammengefasst aus offiziellen Quellen.",
+  "guides.lead": "Regeln je Land, Ertrag nach Himmelsrichtung, Speicher und Set-Vergleiche, mit Quellen auf jeder Seite.",
   "guides.more": "Weitere Ratgeber",
   "seo.appDescription": "Kostenloses Quiz, das Balkonkraftwerke empfiehlt und Ertrag, Ersparnis und Amortisation für Deutschland, Österreich und Spanien schätzt.",
 
@@ -195,7 +195,7 @@ const es: Record<UiKey, string> = {
   "nav.disclosure": "Transparencia",
   "nav.language": "Idioma",
   "guides.heading": "Guías",
-  "guides.lead": "Normas por país, baterías y cómo funciona un kit, resumidas a partir de fuentes oficiales.",
+  "guides.lead": "Normas por país, producción según la orientación, baterías y comparativas de kits, con fuentes en cada página.",
   "guides.more": "Más guías",
   "seo.appDescription": "Test gratuito que recomienda kits solares de balcón y estima producción, ahorro y amortización en Alemania, Austria y España.",
 

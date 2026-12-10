@@ -99,3 +99,15 @@ Format: date · decision · why · alternatives considered. Add new entries at t
 - **Decision:** JSON-LD only describes what is on the page (WebSite, free WebApplication, Article, BreadcrumbList). No `Review`, `AggregateRating` or `Product` markup. The Austria guide presents the E-Control and WKO positions on socket vs fixed connection side by side and recommends an electrician, instead of picking one.
 - **Why:** we haven't tested anything and Amazon forbids showing ratings (hard rules 2 and 6); fake review markup also risks a Google manual action. On the connection question, the official sources disagree.
 - **Alternatives:** FAQPage markup (Google shows FAQ rich results almost only for government/health sites since 2023, so it isn't worth it, unverified, from training); stating "plug-in is allowed" (contradicts WKO).
+
+### 2026-12-10 · Yield factors from PVGIS instead of guesses
+
+- **Decision:** replace `ORIENTATION_FACTOR` × `MOUNTING_FACTOR` (unverified) with `YIELD_FACTOR[vertical|tilted][direction]`, averaged from PVGIS for 11 DE/AT/ES cities (`src/lib/pvgis.ts`). Railing and wall count as vertical (90°), ground and flat roof as tilted (35°).
+- **Why:** the old factors overstated east/west and especially north balconies (vertical north 38 % vs PVGIS 15 %), so the quiz and the new orientation guide would have contradicted each other.
+- **Effect:** lower estimates for east/west and north railings; slightly lower for vertical south; slightly higher for tilted south.
+- **Alternatives:** per-country factors (spread between cities is small, ±0.05); modelling railing tilt brackets (no data on which kits allow it).
+
+### 2026-12-10 · Guide titles carry the year of their last check
+
+- **Decision:** guide titles use `{year}`, filled from the guide's `updated` date in `src/lib/guides.ts`, not from the build date. The build prints a warning once that year is behind.
+- **Why:** "2027" in a title should mean someone rechecked the sources in 2027, not just that the site was rebuilt. Kit comparison pages use the build year, because their data comes from the weekly product recheck.

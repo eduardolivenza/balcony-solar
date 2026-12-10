@@ -47,7 +47,8 @@ const en = {
     "Your savings come from the electricity you use yourself. How much of the production that is depends mostly on how big the kit is compared with your consumption. Our calculator uses an ADAC example calculated with the HTW Berlin simulator: without a battery, {noLow}% to {noHigh}% of the production is used at home; with a battery, {battLow}% to {battHigh}%. The bigger the kit compared with your consumption, the lower the share. These are simplified planning values, not measurements.",
   orientHeading: "Direction and mounting",
   orientText:
-    "Production depends on the direction and angle of the modules. Compared with an ideally tilted, south-facing module, our calculator assumes {eastWest}% for east or west, {north}% for north, and {vertical}% for modules hanging almost vertically on a railing or wall. Real values vary with location and shade.",
+    "Production depends on the direction and angle of the modules. Compared with an ideally tilted, south-facing module, modules hanging vertically on a railing or wall produce about {vSouth}% facing south, {vEastWest}% facing east or west and only {vNorth}% facing north (PVGIS averages for 11 cities). Tilted on a stand or flat roof, east or west gives about {tEastWest}% and north {tNorth}%. Real values vary with location and shade.",
+  orientGuideLink: "Yield by balcony direction: tables for German, Austrian and Spanish cities",
   rulesHeading: "Rules by country",
   rulesIntro:
     "Summary checked on {date}. Rules change, so always confirm with your grid operator before installing.",
@@ -108,7 +109,8 @@ const de: Record<GuideKey, string> = {
     "Du sparst durch den Strom, den du selbst verbrauchst. Wie viel der Erzeugung das ist, hängt vor allem davon ab, wie groß die Anlage im Verhältnis zu deinem Verbrauch ist. Unser Rechner nutzt ein ADAC-Beispiel, berechnet mit dem Simulator der HTW Berlin: Ohne Speicher werden {noLow} bis {noHigh} % der Erzeugung in der Wohnung genutzt, mit Speicher {battLow} bis {battHigh} %. Je größer die Anlage im Verhältnis zum Verbrauch, desto kleiner der Anteil. Das sind vereinfachte Planungswerte, keine Messwerte.",
   orientHeading: "Ausrichtung und Montage",
   orientText:
-    "Der Ertrag hängt von Richtung und Neigung der Module ab. Verglichen mit einem ideal geneigten Südmodul rechnet unser Rechner mit {eastWest} % für Ost oder West, {north} % für Nord und {vertical} % für fast senkrecht am Geländer oder an der Wand hängende Module. Echte Werte hängen von Standort und Verschattung ab.",
+    "Der Ertrag hängt von Richtung und Neigung der Module ab. Verglichen mit einem ideal geneigten Südmodul bringen senkrecht am Geländer oder an der Wand hängende Module nach Süden etwa {vSouth} %, nach Osten oder Westen {vEastWest} % und nach Norden nur {vNorth} % (PVGIS-Mittelwerte für 11 Städte). Schräg auf einer Aufständerung oder dem Flachdach sind es nach Osten oder Westen etwa {tEastWest} % und nach Norden {tNorth} %. Echte Werte hängen von Standort und Verschattung ab.",
+  orientGuideLink: "Ertrag nach Balkonrichtung: Tabellen für deutsche, österreichische und spanische Städte",
   rulesHeading: "Regeln nach Land",
   rulesIntro:
     "Zusammenfassung, Stand {date}. Regeln ändern sich, kläre die Installation deshalb immer vorher mit deinem Netzbetreiber.",
@@ -167,7 +169,8 @@ const es: Record<GuideKey, string> = {
     "Ahorras con la electricidad que consumes tú mismo. Qué parte de la producción es depende sobre todo del tamaño del kit en relación con tu consumo. Nuestra calculadora usa un ejemplo del ADAC calculado con el simulador de HTW Berlin: sin batería se aprovecha en casa entre el {noLow} % y el {noHigh} % de la producción; con batería, entre el {battLow} % y el {battHigh} %. Cuanto mayor es el kit en relación con tu consumo, menor es la parte. Son valores simplificados de planificación, no mediciones.",
   orientHeading: "Orientación y montaje",
   orientText:
-    "La producción depende de la orientación y la inclinación de los módulos. En comparación con un módulo orientado al sur con la inclinación ideal, nuestra calculadora supone un {eastWest} % para este u oeste, un {north} % para norte y un {vertical} % para módulos casi verticales en una barandilla o pared. Los valores reales dependen de la ubicación y las sombras.",
+    "La producción depende de la orientación y la inclinación de los módulos. En comparación con un módulo orientado al sur con la inclinación ideal, los módulos verticales en una barandilla o pared producen alrededor del {vSouth} % mirando al sur, el {vEastWest} % al este u oeste y solo el {vNorth} % al norte (medias de PVGIS para 11 ciudades). Inclinados sobre un soporte o una azotea, al este u oeste dan cerca del {tEastWest} % y al norte el {tNorth} %. Los valores reales dependen de la ubicación y las sombras.",
+  orientGuideLink: "Producción según la orientación del balcón: tablas para ciudades de Alemania, Austria y España",
   rulesHeading: "Normas por país",
   rulesIntro:
     "Resumen revisado el {date}. Las normas cambian: confirma siempre con tu distribuidora antes de instalar.",

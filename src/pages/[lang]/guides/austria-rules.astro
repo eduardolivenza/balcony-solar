@@ -4,7 +4,7 @@
 import { getRelativeLocaleUrl } from "astro:i18n";
 import Base from "../../../layouts/Base.astro";
 import GuideList from "../../../components/GuideList.astro";
-import { guides } from "../../../lib/guides";
+import { guideHead } from "../../../lib/guides";
 import { articleLd } from "../../../lib/seo";
 import { locales, type Locale } from "../../../i18n/locales";
 import { fill, formatDate, formatMoney, formatNumber, useTranslations } from "../../../i18n/utils";
@@ -20,7 +20,8 @@ const g = austriaRules[locale];
 const at = (await getCountries()).AT;
 
 // Date the sources were last read: set in src/lib/guides.ts, update together with the text.
-const UPDATED = guides["austria-rules"].updated;
+const head = guideHead(locale, "austria-rules");
+const UPDATED = head.updated;
 
 const vars = {
   limit: formatNumber(locale, at.maxInverterW),
@@ -47,12 +48,12 @@ const sources = [
 <Base
   locale={locale}
   path="guides/austria-rules"
-  title={g.title}
-  description={g.description}
-  jsonLd={articleLd(locale, "guides/austria-rules", { headline: g.h1, description: g.description, updated: UPDATED })}
+  title={head.title}
+  description={head.description}
+  jsonLd={articleLd(locale, "guides/austria-rules", { headline: head.h1, description: head.description, updated: UPDATED })}
 >
   <article>
-    <h1>{g.h1}</h1>
+    <h1>{head.h1}</h1>
     <p class="lead">{f(g.lead)}</p>
     <p class="note">{g.disclaimer}</p>
 

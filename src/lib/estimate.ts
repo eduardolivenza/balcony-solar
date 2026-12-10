@@ -14,18 +14,35 @@ export interface QuizAnswers {
   pricePerKwh?: number;
 }
 
-// Rough planning assumptions — unverified, from training. Tune with real data.
-export const ORIENTATION_FACTOR: Record<Orientation, number> = {
-  south: 1,
-  "east-west": 0.8,
-  north: 0.5,
+/**
+ * Yield relative to an ideally tilted, south-facing module (= the country's `yieldPerKwp`),
+ * by how the modules are mounted and which way they face.
+ *
+ * Source: PVGIS 5.3 (EU JRC, SARAH3, 14 % system loss), queried 2026-12-10 for 11 cities
+ * (Hamburg, Berlin, Munich, Vienna, Graz, Innsbruck, Madrid, Barcelona, Seville, Valencia,
+ * Bilbao), each divided by that city's optimum yield, then averaged. "east-west" = average
+ * of east and west. Per-city values are in docs/RESEARCH.md ("Orientation and tilt").
+ * - vertical (90°, railing or wall): south 0.69 (0.64–0.73), east/west 0.48 (0.45–0.50),
+ *   north 0.15 (0.12–0.19)
+ * - tilted (35°, ground stand or flat roof): south 1.00, east/west 0.78 (0.74–0.79),
+ *   north 0.50 (0.45–0.54)
+ * Not modelled: shade, railings tilted with brackets (e.g. 60°: south 0.95, east/west 0.67,
+ * north 0.30), local horizon beyond what PVGIS includes.
+ */
+export const YIELD_FACTOR: Record<"vertical" | "tilted", Record<Orientation, number>> = {
+  vertical: { south: 0.69, "east-west": 0.48, north: 0.15 },
+  tilted: { south: 1, "east-west": 0.78, north: 0.5 },
 };
-export const MOUNTING_FACTOR: Record<Mounting, number> = {
-  railing: 0.75, // near-vertical modules
-  wall: 0.75,
-  ground: 0.95,
-  "flat-roof": 0.95,
+export const MOUNTING_TILT: Record<Mounting, keyof typeof YIELD_FACTOR> = {
+  railing: "vertical",
+  wall: "vertical",
+  ground: "tilted",
+  "flat-roof": "tilted",
 };
+
+/** Share of the ideal yield for a mounting and direction (see YIELD_FACTOR). */
+export const yieldFactor = (mounting: Mounting, orientation: Orientation) =>
+  YIELD_FACTOR[MOUNTING_TILT[mounting]][orientation];
 
 /**
  * Share of the kit's production used at home, as a function of
@@ -80,8 +97,7 @@ export interface Estimate {
 
 export function estimate(product: Product, offer: Offer, c: Country, a: QuizAnswers): Estimate {
   const effectiveKwp = Math.min(product.modulesWp, product.inverterW * 1.25) / 1000;
-  const rawYield =
-    effectiveKwp * c.yieldPerKwp * ORIENTATION_FACTOR[a.orientation] * MOUNTING_FACTOR[a.mounting];
+  const rawYield = effectiveKwp * c.yieldPerKwp * yieldFactor(a.mounting, a.orientation);
   const selfShare = selfUseShare(rawYield, a.annualConsumptionKwh, product.batteryKwh > 0);
   const usedKwh = Math.min(rawYield * selfShare, a.annualConsumptionKwh);
   const annualSavings = usedKwh * (a.pricePerKwh ?? c.defaultPricePerKwh);

@@ -72,6 +72,41 @@ The value in code is a representative pick from the city range. Railing and wall
 | ES price / yield | €0.18 / 1,400 | €0.25 / 1,550 |
 | ES rules | "800 W limit, register with autonomous community" | no plug-in regime; 800 VA no-export threshold; installer + CIE otherwise |
 
+## Orientation and tilt (PVGIS, 2026-12-10)
+
+Source: PVGIS 5.3 API (EU JRC), `PVcalc`, `peakpower=1`, `loss=14`, SARAH3 2005–2023, terrain horizon on; aspect 0 = south, −90 = east, 90 = west, 180 = north. kWh per kWp per year. Data in `src/lib/pvgis.ts`.
+
+| City | Ideal (tilt) | 90° S / E / W / N | 60° S / E / W / N | 35° S / E / W / N |
+|---|---|---|---|---|
+| Hamburg | 990 (40°) | 713 / 506 / 491 / 188 | 943 / 698 / 681 / 325 | 987 / 787 / 773 / 511 |
+| Berlin | 1061 (40°) | 766 / 533 / 520 / 193 | 1013 / 742 / 718 / 335 | 1058 / 838 / 816 / 536 |
+| Munich | 1141 (39°) | 812 / 557 / 556 / 198 | 1085 / 780 / 779 / 358 | 1139 / 893 / 890 / 583 |
+| Vienna | 1177 (39°) | 822 / 562 / 568 / 194 | 1114 / 800 / 795 / 354 | 1175 / 920 / 915 / 596 |
+| Graz | 1226 (40°) | 880 / 586 / 569 / 195 | 1171 / 830 / 799 / 360 | 1222 / 950 / 924 / 600 |
+| Innsbruck | 1363 (42°) | 1000 / 626 / 603 / 197 | 1311 / 884 / 860 / 364 | 1355 / 1018 / 999 / 618 |
+| Madrid | 1620 (37°) | 1078 / 795 / 741 / 200 | 1517 / 1116 / 1062 / 436 | 1619 / 1283 / 1239 / 792 |
+| Barcelona | 1571 (38°) | 1058 / 698 / 742 / 201 | 1476 / 1011 / 1058 / 422 | 1569 / 1187 / 1225 / 758 |
+| Seville | 1672 (35°) | 1069 / 795 / 793 / 206 | 1545 / 1134 / 1139 / 476 | 1672 / 1321 / 1326 / 849 |
+| Valencia | 1632 (37°) | 1081 / 727 / 772 / 201 | 1527 / 1058 / 1103 / 440 | 1631 / 1243 / 1281 / 794 |
+| Bilbao | 1171 (36°) | 804 / 560 / 559 / 206 | 1099 / 800 / 802 / 394 | 1170 / 929 / 930 / 631 |
+
+Averages relative to each city's optimum: 90° south 0.69 (0.64–0.73), east/west 0.48 (0.45–0.50), north 0.15 (0.12–0.19); 60° 0.95 / 0.67 / 0.30; 35° 1.00 / 0.78 / 0.50. These replace the old unverified factors (south 1 / east-west 0.8 / north 0.5 × railing 0.75 / ground 0.95) as `YIELD_FACTOR` in `src/lib/estimate.ts`. Effect: vertical east/west estimates drop from 60 % to 48 % of ideal, vertical north from 38 % to 15 %, vertical south from 75 % to 69 %; tilted south rises from 95 % to 100 %. Not modelled: shade, tilt brackets on railings.
+
+## Ownership and tenancy law (read 2026-12-10)
+
+| Country | Rule | Source | Confidence |
+|---|---|---|---|
+| DE | Tenant can demand permission for Steckersolargeräte; no claim if "nicht zugemutet"; optional extra deposit (§ 551(3) applies); clauses to the tenant's disadvantage void | BGB § 554, § 551 (gesetze-im-internet.de) | verified |
+| DE | WEG owner can demand "angemessene" changes for Steckersolar; WEG decides the Durchführung by resolution; no fundamental redesign / unfair disadvantage (§ 20(4)); requesting owner pays and keeps the benefit (§ 21(1)) | WEG §§ 20, 21 | verified |
+| DE | In force 17.10.2024 (BGBl. 2024 I Nr. 306 of 16.10.2024; Art. 4: day after publication, per Bundesrat Drs. 419/24) | recht.bund.de, BR-Drs. 419/24 | verified (final BGBl PDF not opened) |
+| DE | Refusal without reason or only for looks no longer allowed; tell insurers | Verbraucherzentrale FAQ (Stand 30.11.2026), VZ Gesetze und Normen (Stand 21.10.2026) | secondary |
+| DE | Not covered: removal at move-out, landlord response time, written form, mounting requirements | — | open |
+| ES | Owner may change own flat if it doesn't alter "configuración o estado exteriores", must inform the comunidad first (LPH art. 7.1) | BOE consolidated LPH (version 03/10/2026) | verified |
+| ES | Private renewable systems: approved at any owner's request by 1/3 of owners holding 1/3 of cuotas; non-voters don't pay (LPH art. 17.1, as amended by RDL 7/2026, 20.3.2026) | BOE LPH; BOE-A-2026-6544 | verified |
+| ES | Tenant needs landlord's written consent for works changing the dwelling's configuration; else restoration at the end (LAU art. 23) | BOE consolidated LAU | verified |
+| ES | EU Recommendation 2026/1007 (30.4.2026) asks to remove obstacles for balcony PV up to 800 W (non-binding) | DOUE-L-2026-80665 | verified |
+| ES | Open: whether a removable railing kit "alters the exterior" or uses a common element (no case law checked); building statutes may be stricter | — | open |
+
 ## Products
 
 Research 2026-12-01: specs and prices read on the shop or manufacturer page (not search snippets).

@@ -1,0 +1,223 @@
+---
+// Guide: yield by balcony direction and tilt. Text: src/i18n/guides/orientation.ts.
+// Numbers: PVGIS city data (src/lib/pvgis.ts) and YIELD_FACTOR (src/lib/estimate.ts).
+import { getRelativeLocaleUrl } from "astro:i18n";
+import Base from "../../../layouts/Base.astro";
+import GuideList from "../../../components/GuideList.astro";
+import { guideHead } from "../../../lib/guides";
+import { articleLd } from "../../../lib/seo";
+import { locales, type Locale } from "../../../i18n/locales";
+import { countryName, fill, formatDate, formatNumber, useTranslations } from "../../../i18n/utils";
+import { orientation, sectionIds } from "../../../i18n/guides/orientation";
+import { cityYields } from "../../../lib/pvgis";
+import { countryCodes } from "../../../lib/country";
+import { YIELD_FACTOR } from "../../../lib/estimate";
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const g = orientation[locale];
+const head = guideHead(locale, "orientation");
+const UPDATED = head.updated;
+
+const n = (v: number) => formatNumber(locale, v);
+const pct = (v: number) => n(Math.round(v * 100));
+// Averages over all cities, divided by each city's optimum (same as YIELD_FACTOR for 90° and 35°).
+const avg = (pick: (c: (typeof cityYields)[number]) => number) =>
+  cityYields.reduce((s, c) => s + pick(c) / c.optimum, 0) / cityYields.length;
+
+// Example city: Spanish readers get Madrid, everyone else Berlin.
+const ex = cityYields.find((c) => c.city === (locale === "es" ? "Madrid" : "Berlin"))!;
+const EX_KWP = 0.8;
+const vars = {
+  vS: pct(YIELD_FACTOR.vertical.south),
+  vEW: pct(YIELD_FACTOR.vertical["east-west"]),
+  vN: pct(YIELD_FACTOR.vertical.north),
+  t35S: pct(YIELD_FACTOR.tilted.south),
+  t35EW: pct(YIELD_FACTOR.tilted["east-west"]),
+  t35N: pct(YIELD_FACTOR.tilted.north),
+  t60S: pct(avg((c) => c.tilted60.south)),
+  t60EW: pct(avg((c) => (c.tilted60.east + c.tilted60.west) / 2)),
+  t60N: pct(avg((c) => c.tilted60.north)),
+  exCity: g.cities[ex.city],
+  exWp: n(EX_KWP * 1000),
+  exS: n(Math.round(ex.vertical.south * EX_KWP)),
+  exE: n(Math.round(ex.vertical.east * EX_KWP)),
+  exW: n(Math.round(ex.vertical.west * EX_KWP)),
+  exN: n(Math.round(ex.vertical.north * EX_KWP)),
+};
+const f = (text: string) => fill(text, vars);
+
+// Spanish readers see Spain first.
+const order = locale === "es" ? (["ES", "DE", "AT"] as const) : countryCodes;
+const groups = order.map((code) => ({ code, rows: cityYields.filter((c) => c.country === code) }));
+const tables = [
+  { caption: g.table.verticalCaption, key: "vertical" as const },
+  { caption: g.table.tiltedCaption, key: "tilted35" as const },
+];
+---
+
+<Base
+  locale={locale}
+  path="guides/orientation"
+  title={head.title}
+  description={head.description}
+  jsonLd={articleLd(locale, "guides/orientation", { headline: head.h1, description: head.description, updated: UPDATED })}
+>
+  <article>
+    <h1>{head.h1}</h1>
+    <p class="lead">{f(g.lead)}</p>
+    <p class="note">{g.disclaimer}</p>
+
+    {
+      sectionIds.map((id) => (
+        <section id={id}>
+          <h2>{f(g.sections[id].h)}</h2>
+          {g.sections[id].p.map((p) => (
+            <p>{f(p)}</p>
+          ))}
+        </section>
+      ))
+    }
+
+    <section id="example">
+      <h2>{f(g.example.h)}</h2>
+      <p>{f(g.example.text)}</p>
+    </section>
+
+    <section id="cities">
+      <h2>{g.table.h}</h2>
+      <p>{g.table.intro}</p>
+      {
+        tables.map((tb) => (
+          <div class="table-wrap">
+            <table>
+              <caption>{tb.caption}</caption>
+              <thead>
+                <tr>
+                  <th>{g.table.city}</th>
+                  <th class="num">{g.table.south}</th>
+                  <th class="num">{g.table.east}</th>
+                  <th class="num">{g.table.west}</th>
+                  <th class="num">{g.table.north}</th>
+                  <th class="num">{g.table.optimum}</th>
+                </tr>
+              </thead>
+              {groups.map((grp) => (
+                <tbody>
+                  <tr class="group">
+                    <th colspan="6">{countryName(locale, grp.code)}</th>
+                  </tr>
+                  {grp.rows.map((c) => (
+                    <tr>
+                      <td>{g.cities[c.city]}</td>
+                      <td class="num">{n(c[tb.key].south)}</td>
+                      <td class="num">{n(c[tb.key].east)}</td>
+                      <td class="num">{n(c[tb.key].west)}</td>
+                      <td class="num">{n(c[tb.key].north)}</td>
+                      <td class="num muted-cell">{n(c.optimum)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              ))}
+            </table>
+          </div>
+        ))
+      }
+    </section>
+
+    <p><a href={getRelativeLocaleUrl(locale, "how-it-works")}>{g.howItWorksLink} →</a></p>
+
+    <p class="cta-wrap">
+      <a class="cta" href={getRelativeLocaleUrl(locale)}>{g.cta}</a>
+    </p>
+
+    <GuideList locale={locale} current="orientation" heading={useTranslations(locale)("guides.more")} />
+
+    <h2>{g.sourcesHeading}</h2>
+    <ul class="sources">
+      <li>
+        <a href="https://re.jrc.ec.europa.eu/pvg_tools/en/" rel="noopener" target="_blank">{g.sources.pvgis}</a>
+      </li>
+    </ul>
+    <p class="muted">{fill(g.updated, { date: formatDate(locale, UPDATED) })}</p>
+  </article>
+</Base>
+
+<style>
+  h1,
+  h2 {
+    hyphens: auto;
+  }
+  .lead {
+    font-size: 1.1rem;
+  }
+  .note {
+    color: var(--muted);
+    font-size: 0.9rem;
+    border-left: 3px solid var(--accent);
+    padding-left: 10px;
+  }
+  .muted {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .checklist {
+    padding-left: 1.4rem;
+  }
+  .checklist li {
+    margin-bottom: 6px;
+  }
+  .sources {
+    padding-left: 1.2rem;
+    font-size: 0.92rem;
+  }
+  .sources a {
+    overflow-wrap: anywhere;
+  }
+  .cta-wrap {
+    margin: 32px 0;
+  }
+  .cta {
+    font-weight: 700;
+    background: var(--accent);
+    color: #1d1d1b;
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    margin: 16px 0;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.95rem;
+  }
+  caption {
+    text-align: left;
+    font-weight: 700;
+    padding-bottom: 6px;
+  }
+  th,
+  td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .group th {
+    background: var(--bg-band);
+    font-size: 0.85rem;
+  }
+  .muted-cell {
+    color: var(--muted);
+  }
+</style>

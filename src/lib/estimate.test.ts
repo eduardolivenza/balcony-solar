@@ -1,7 +1,7 @@
 // Unit tests for the estimate maths. Run with `pnpm test` (node --test, Node 24 strips types).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { SELF_USE_POINTS, recommend, selfUseShare, type QuizAnswers } from "./estimate.ts";
+import { SELF_USE_POINTS, recommend, selfUseShare, yieldFactor, type QuizAnswers } from "./estimate.ts";
 
 const close = (a: number, b: number) => assert.ok(Math.abs(a - b) < 1e-9, `${a} ≉ ${b}`);
 
@@ -57,4 +57,16 @@ test("in the Amazon block, kits with the chosen mounting come before kits withou
   const railing = { ...amazon("a-railing", 600), mounting: ["railing"] };
   const products = [priced("p1", 300), priced("p2", 400), priced("p3", 500), amazon("a-none", 900), railing];
   assert.deepEqual(recommend(products, country, answers).amazon.map((e) => e.product.id), ["a-railing", "a-none"]);
+});
+
+test("yield factors: vertical below tilted, south > east/west > north (PVGIS ordering)", () => {
+  for (const o of ["south", "east-west", "north"] as const) {
+    assert.ok(yieldFactor("railing", o) < yieldFactor("ground", o), o);
+    assert.equal(yieldFactor("railing", o), yieldFactor("wall", o));
+    assert.equal(yieldFactor("ground", o), yieldFactor("flat-roof", o));
+  }
+  for (const m of ["railing", "ground"] as const) {
+    assert.ok(yieldFactor(m, "south") > yieldFactor(m, "east-west"));
+    assert.ok(yieldFactor(m, "east-west") > yieldFactor(m, "north"));
+  }
 });
