@@ -42,6 +42,8 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 - **House banner** (`src/components/PromoBanner.astro`, texts `promo.*` in `ui.ts`) under the disclaimer of all 8 guides: "Which kit fits your balcony?", quiz button and "Compare all N kits for {country}". Country = the guide's country (AT/DE/ES rules, tenants, comunidad), else the language's default. No third-party scripts or images.
 - Quiz preselects the country from a country-only fragment (`/en/#c=AT`), without showing results. `scripts/check-site.mjs` skips fragments containing `=` (quiz answers, not ids).
 - No ad network yet (decision below). `docs/PROMOTION.md`: posting rules, candidate communities (unverified), forum answers DE/ES/EN, blogger emails for the widget DE/ES/EN, social posts, a posting log. All numbers taken from the built guides.
+- Live after merge (#27): deploy OK, `pnpm test:live` 52 URLs OK; banner live on DE Austria (`/de/#c=AT`, 8 Sets), ES comunidad (`/es/#c=ES`, 12 kits), EN monthly yield (`/en/#c=DE`, 13 kits); quiz bundle has the country preselect.
+- GitHub: only "Rebase and merge" allowed, "Update branch" button on, branch no longer has to be up to date (`strict: false`); `build` still required. #27 itself was squash-merged before the switch.
 - Verified: `pnpm check` 0 errors, build 56 pages, `pnpm test` OK (1,351 links); screenshots EN Austria guide (desktop), DE battery and ES comunidad guides (phone), `/en/#c=AT` shows Austria selected; Lighthouse mobile on `/de/guides/battery/` 100/100/100/100 (local server).
 
 ### 2026-12-10 (23): monthly yield, kits in the menu, Lighthouse on guides
