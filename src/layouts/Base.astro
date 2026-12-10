@@ -37,6 +37,7 @@ const showAmazonNotice = await isAmazonAssociate();
     {locales.map((l) => <link rel="alternate" hreflang={l} href={getAbsoluteLocaleUrl(l, path)} />)}
     <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl(defaultLocale, path)} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content={path === "" ? "website" : "article"} />
     <meta property="og:site_name" content={t("site.name")} />
     <meta property="og:title" content={title} />
@@ -111,6 +112,8 @@ const showAmazonNotice = await isAmazonAssociate();
     --muted: #76675a;
     --accent: #f5a400;
     --accent-strong: #e8610c;
+    /* Text links: --accent-strong is only 3.2:1 on --bg; this is ≥ 4.9:1 on bg, band and card. */
+    --link: #b1480a;
     --accent-soft: #ffe7b3;
     --on-accent: #2b1904;
     --card: #ffffff;
@@ -130,6 +133,7 @@ const showAmazonNotice = await isAmazonAssociate();
       --fg: #f7efe3;
       --muted: #bcab95;
       --accent-soft: #4a3510;
+      --link: #f0883e;
       --card: #231c15;
       --border: #3d3125;
       --good: #7bd389;
@@ -151,7 +155,7 @@ const showAmazonNotice = await isAmazonAssociate();
     letter-spacing: -0.01em;
   }
   a {
-    color: var(--accent-strong);
+    color: var(--link);
   }
   .icon {
     flex: none;
@@ -186,7 +190,7 @@ const showAmazonNotice = await isAmazonAssociate();
     font-weight: 500;
   }
   nav a:hover {
-    color: var(--accent-strong);
+    color: var(--link);
   }
   .brand {
     display: inline-flex;

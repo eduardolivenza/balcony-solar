@@ -26,7 +26,12 @@ const head = guideHead(locale, "battery");
 const UPDATED = head.updated;
 
 const n = (v: number, digits = 0) => formatNumber(locale, v, digits);
+const price = (c: keyof typeof countries) =>
+  formatMoney(locale, countries[c].defaultPricePerKwh, countries[c].currency, 2);
 const vars = {
+  priceDE: price("DE"),
+  priceAT: price("AT"),
+  priceES: price("ES"),
   maxPerKwp: n(MAX_KWH_PER_KWP, 1),
   ...selfUseRanges(),
 };
@@ -73,6 +78,19 @@ const sources = [
   {
     href: "https://www.verbraucherzentrale.de/wissen/energie/erneuerbare-energien/gesetze-und-normen-fuer-steckersolar-was-gilt-was-gilt-noch-nicht-90740",
     label: g.sources.vzb,
+  },
+  { href: "https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2025_I_91/BGBLA_2025_I_91.html", label: g.sources.elwg },
+  {
+    href: "https://www.oesterreich.gv.at/de/themen/umwelt_und_klima/energie_und_ressourcen_sparen/1/Seite.2430320",
+    label: g.sources.oegv,
+  },
+  {
+    href: "https://www.idae.es/sites/default/files/documentos/idae/tecnologias/energias_renovables/OFICINA-de-AUTOCONSUMO/2023-03-31-99_preguntas_FAQ_v2.pdf",
+    label: g.sources.idae,
+  },
+  {
+    href: "https://www.miteco.gob.es/es/energia/energia-electrica/electricidad/autoconsumo-electrico/preguntas-frecuentes-autoconsumo.html",
+    label: g.sources.miteco,
   },
 ];
 ---
@@ -129,6 +147,16 @@ const sources = [
           {id === "register" && (
             <p>
               <a href={getRelativeLocaleUrl(locale, "guides/germany-rules") + "#battery"}>{g.rulesLink} →</a>
+            </p>
+          )}
+          {id === "austria" && (
+            <p>
+              <a href={getRelativeLocaleUrl(locale, "guides/austria-rules")}>{g.countryLinks.austria} →</a>
+            </p>
+          )}
+          {id === "spain" && (
+            <p>
+              <a href={getRelativeLocaleUrl(locale, "guides/spain-rules")}>{g.countryLinks.spain} →</a>
             </p>
           )}
         </section>

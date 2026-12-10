@@ -127,3 +127,8 @@ Format: date · decision · why · alternatives considered. Add new entries at t
 
 - **Decision:** `/[lang]/embed/` shows yield and savings for a typical 800 Wp kit, no products, no prices, no affiliate links, no analytics; its button opens our quiz with the answers prefilled. The embed code includes a plain text link under the iframe.
 - **Why:** bloggers can embed it without having to disclose affiliate links; the text link is what earns a backlink (links inside an iframe don't count for the host page).
+
+### 2026-12-10 · Link colour `--link` for contrast
+
+- **Decision:** text links use `--link` (#b1480a light, #f0883e dark) instead of `--accent-strong` (#e8610c), which is only 3.2:1 on the cream background. `--accent-strong` stays for icons, gradients and borders.
+- **Why:** Lighthouse/WCAG AA needs 4.5:1 for normal text; the new colour is ≥ 4.9:1 on bg, band and card.

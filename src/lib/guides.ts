@@ -16,7 +16,7 @@ export const guides = {
   "austria-rules": { text: austriaRules, updated: "2026-12-10" },
   "spain-rules": { text: spainRules, updated: "2026-12-02" },
   "spain-community": { text: spainCommunity, updated: "2026-12-10" },
-  battery: { text: battery, updated: "2026-12-02" },
+  battery: { text: battery, updated: "2026-12-10" },
   orientation: { text: orientation, updated: "2026-12-10" },
 } as const;
 
