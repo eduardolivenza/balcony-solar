@@ -1,0 +1,64 @@
+---
+// House banner near the top of each guide: links to the quiz (with the guide's country
+// preselected via #c=) and to that country's kit comparison. No third-party scripts or images.
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { defaultCountry, type Locale } from "../i18n/locales";
+import { countryName, useTranslations } from "../i18n/utils";
+import { kitsSlug } from "../i18n/kits";
+import type { CountryCode } from "../lib/country";
+import { getProducts } from "../lib/data";
+
+interface Props {
+  locale: Locale;
+  /** Country the guide is about; defaults to the language's quiz country. */
+  country?: CountryCode;
+}
+const { locale } = Astro.props;
+const country = Astro.props.country ?? defaultCountry[locale];
+const t = useTranslations(locale);
+const count = (await getProducts()).filter((p) => p.offers[country]).length;
+const name = countryName(locale, country);
+---
+
+<aside class="promo" aria-label={t("promo.label")}>
+  <p class="promo-title">{t("promo.title")}</p>
+  <p class="promo-text">{t("promo.text", { country: name })}</p>
+  <p class="promo-actions">
+    <a class="promo-btn" href={`${getRelativeLocaleUrl(locale)}#c=${country}`}>{t("hero.cta")}</a>
+    <a href={getRelativeLocaleUrl(locale, `kits/${kitsSlug[country]}`)}>{t("promo.kits", { country: name, count })} →</a>
+  </p>
+</aside>
+
+<style>
+  .promo {
+    margin: 20px 0 28px;
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-strong);
+    border-radius: 10px;
+    background: var(--card);
+  }
+  .promo p {
+    margin: 0 0 8px;
+  }
+  .promo-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .promo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    margin: 12px 0 0 !important;
+  }
+  .promo-btn {
+    font-weight: 700;
+    background: var(--accent);
+    color: #1d1d1b;
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-decoration: none;
+    display: inline-block;
+  }
+</style>

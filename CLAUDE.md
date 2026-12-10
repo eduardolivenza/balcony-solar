@@ -48,6 +48,7 @@ affiliate tags.
 | `src/pages/[lang]/kits/[country].astro` | Kit comparison per country (`/de/kits/austria/` etc.), generated from the product YAML with `estimate()`; text in `src/i18n/kits.ts`. Amazon rows show no price. Header link "Kits" opens the language's default country; country tabs at the top |
 | `src/lib/pvgis.ts` | PVGIS yield per city, tilt and direction (source of `YIELD_FACTOR` and the orientation guide) |
 | `src/lib/monthly.ts`, `src/lib/month-chart.ts` | PVGIS monthly split per country/tilt/direction and city monthly kWh; HTML bar chart (styles `.mchart` in `Base`) used by the quiz's first result and the `monthly-yield` guide |
+| `src/components/PromoBanner.astro` | House banner under each guide's disclaimer: quiz (country preselected via `#c=XX`) and that country's kits. No ad network (DECISIONS 2026-12-10); promotion texts for other sites in `docs/PROMOTION.md` |
 | `src/lib/analytics.ts` | Cloudflare Web Analytics token. Empty = no beacon and the privacy page says "no analytics"; set = beacon in `Base` and the privacy page's analytics section |
 | `src/lib/share.ts` | Quiz answers in the URL fragment (`#c=DE&o=south…`) for shared result links and the widget. Fragment only, never query: keeps "answers are not sent" true |
 | `src/pages/[lang]/embed.astro`, `calculator-widget.astro` | Embeddable calculator (iframe, noindex, not in sitemap, no analytics or affiliate links) and the page with the embed code; text in `src/i18n/embed.ts` |

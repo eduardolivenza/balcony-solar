@@ -93,7 +93,9 @@ async function checkInternal() {
         errors.push(`${here}: broken link "${ref}"`);
         continue;
       }
-      if (anchor && targetFile.endsWith(".html") && !ids(await read(targetFile)).has(anchor)) {
+      // "#c=AT" etc. are quiz answers read by the page script (src/lib/share.ts), not element ids.
+      const isAnswers = anchor?.includes("=");
+      if (anchor && !isAnswers && targetFile.endsWith(".html") && !ids(await read(targetFile)).has(anchor)) {
         errors.push(`${here}: link "${ref}" points to a missing #${anchor}`);
       }
     }

@@ -347,6 +347,13 @@ const mountings = ["railing", "wall", "ground", "flat-roof"] as const;
   if (shared) {
     fillForm(shared);
     form.requestSubmit();
+  } else {
+    // Opened from a guide's banner with only a country (#c=AT): preselect it, show no results.
+    const c = new URLSearchParams(location.hash.slice(1)).get("c") as CountryCode | null;
+    if (c && c in countries) {
+      form.querySelector<HTMLInputElement>(`input[name="country"][value="${c}"]`)!.checked = true;
+      updateOutputs();
+    }
   }
 </script>
 
