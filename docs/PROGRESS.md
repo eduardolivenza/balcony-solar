@@ -25,7 +25,7 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 0. **SEO (started 2026-12-10):** check Search Console indexing (Pages report, request indexing for home, guides and `/kits/*`) and note real queries; more long-tail guides driven by those queries; Bing Webmaster Tools; shareable quiz results / embeddable calculator; honest forum answers for first backlinks. **January 2027:** recheck each guide's sources and bump its date in `src/lib/guides.ts` (build warns until then).
 1. **Join Awin** (needs the operator details for the legal pages, see 2): apply to EcoFlow ES (merchant 59181) and Sunshare, then paste each deep-link template into `data/affiliate-merchants.yaml` so `ecoflow-es` offers become tracked links. Check Zendure and Indevolt on Awin while there. Also ADCELL (MyVoltaics 6 %, Tepto, Sicatron).
 2. Have the legal texts reviewed; ask a gestor about registering the activity in Spain (`docs/APPLICATION-KIT.md` has the application texts).
-3. **Austria battery + railing:** one kit now (Anker SOLIX Solarbank 2 E1600 Plus, mount sold separately, backorder on 2026-12-10). More candidates blocked by HTTP 429 (Zendure, Solakon onPower, Yuma prices): retry in the built-in browser.
+3. **More battery kits (AT/DE):** Zendure, Solakon and Yuma product pages only open in a real browser (bot block, see RESEARCH "Not included"); check them by hand or in the desktop app's built-in browser. Leads: Zendure 800 Pro 2 sets (sold out on 2026-12-10), Solakon onPower (module details missing), Yuma x Hoymiles 1000 W + HiBattery 1920 AC.
 4. **Product gaps from affiliate shops** (`docs/RESEARCH.md` "Not included"): Sunshare (DE only; read the PDF manuals for grid output, e.g. with `pdftotext`, not installed yet), Zendure, EcoFlow STREAM Ultra X (grid limit), Anker panel bundles, Indevolt. Research Spanish specialist shops with programs.
 5. Watch the two EcoFlow ES kits: only one variant of each was in stock on 2026-12-02 (the weekly recheck covers this).
 6. Re-check Kleines Kraftwerk prices after 2026-12-07; re-check unavailable amazon.es kits (EcoFlow 2-panel, Anker, Zendure).
@@ -35,6 +35,14 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 10. Later: email list for price-drop alerts (specialist shops only); installer lead generation (€50–150/lead, unverified). Switzerland only with a Swiss shop that has a program.
 
 ## Sessions
+
+### 2026-12-10 (23): monthly yield, kits in the menu, Lighthouse on guides
+
+- Monthly yield: PVGIS monthly data for the 11 cities (`src/lib/monthly.ts`, RESEARCH "Monthly yield"); bar chart component `src/lib/month-chart.ts` (one series, accent-strong ≥ 3:1, hover/focus values, min/max labels, table view, one-letter months on phones). Quiz: chart under the first result. New guide `/[lang]/guides/monthly-yield/` (charts for Berlin, Vienna, Madrid; Dec/Jun table for 11 cities). Finding: vertical south modules spread the year evenly, in Spain more in winter than summer.
+- Kits in the header ("Kits"/"Sets", opens the language's default country) and country tabs with kit counts at the top of each kits page (replace the bottom "other countries" list), requested by the user.
+- Lighthouse (mobile) on battery, orientation, germany-rules, spain-community, how-it-works, kits/austria, monthly-yield: all 100/100/100/100 after fixing `role="img"` on chart bars and trimming the DOM (888 → 744 elements). Remaining flags (text compression, cache headers) are from the local test server only.
+- Shop retry (Zendure, Solakon, Yuma): no kit added; product pages blocked for bots. Findings in RESEARCH.
+- Verified: check 0 errors, build 56 pages, test 15 unit + links OK; screenshots of the guide (desktop, phone), quiz chart (phone), kits tabs (phone), header (desktop).
 
 ### 2026-12-10 (22): Lighthouse fixes, Austria battery kit, battery guide for AT/ES, ElWG
 

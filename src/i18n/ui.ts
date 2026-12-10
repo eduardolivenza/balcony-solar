@@ -4,6 +4,7 @@ import type { Locale } from "./locales";
 const en = {
   "site.name": "Balcony Solar Guide",
   "nav.quiz": "Quiz",
+  "nav.kits": "Kits",
   "nav.guide": "How it works",
   "nav.disclosure": "Disclosure",
   "nav.language": "Language",
@@ -42,6 +43,10 @@ const en = {
 
   "results.none": "No kit matches all your answers. Try a higher budget or a different mounting option.",
   "results.heading": "Your top matches",
+  "chart.monthlyCaption": "Estimated yield per month (kWh)",
+  "chart.monthlyNote": "Split of the yearly estimate by month for your direction and mounting, from PVGIS data. Winter months produce much less with tilted or east/west modules.",
+  "chart.table": "Show as table",
+  "chart.month": "Month",
   "share.button": "Share this result",
   "share.copied": "Link copied. It contains only your quiz answers.",
   "share.failed": "Copy this link:",
@@ -101,6 +106,7 @@ export type UiKey = keyof typeof en;
 const de: Record<UiKey, string> = {
   "site.name": "Balkonkraftwerk-Ratgeber",
   "nav.quiz": "Quiz",
+  "nav.kits": "Sets",
   "nav.guide": "So funktioniert's",
   "nav.disclosure": "Transparenz",
   "nav.language": "Sprache",
@@ -142,6 +148,10 @@ const de: Record<UiKey, string> = {
   "results.none":
     "Kein Set passt zu allen Antworten. Versuche ein höheres Budget oder eine andere Montageart.",
   "results.heading": "Deine besten Treffer",
+  "chart.monthlyCaption": "Geschätzter Ertrag pro Monat (kWh)",
+  "chart.monthlyNote": "Die Jahresschätzung nach Monaten aufgeteilt, für deine Ausrichtung und Montage, auf Basis von PVGIS-Daten. Im Winter liefern geneigte oder Ost/West-Module deutlich weniger.",
+  "chart.table": "Als Tabelle anzeigen",
+  "chart.month": "Monat",
   "share.button": "Ergebnis teilen",
   "share.copied": "Link kopiert. Er enthält nur deine Quiz-Antworten.",
   "share.failed": "Kopiere diesen Link:",
@@ -199,6 +209,7 @@ const de: Record<UiKey, string> = {
 const es: Record<UiKey, string> = {
   "site.name": "Guía Solar de Balcón",
   "nav.quiz": "Test",
+  "nav.kits": "Kits",
   "nav.guide": "Cómo funciona",
   "nav.disclosure": "Transparencia",
   "nav.language": "Idioma",
@@ -241,6 +252,10 @@ const es: Record<UiKey, string> = {
   "results.none":
     "Ningún kit cumple todas tus respuestas. Prueba con un presupuesto mayor o con otro tipo de montaje.",
   "results.heading": "Tus mejores opciones",
+  "chart.monthlyCaption": "Producción estimada por mes (kWh)",
+  "chart.monthlyNote": "La estimación anual repartida por meses para tu orientación y montaje, según datos de PVGIS. En invierno, los módulos inclinados o al este/oeste producen mucho menos.",
+  "chart.table": "Ver como tabla",
+  "chart.month": "Mes",
   "share.button": "Compartir resultado",
   "share.copied": "Enlace copiado. Solo contiene tus respuestas del test.",
   "share.failed": "Copia este enlace:",

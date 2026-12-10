@@ -8,6 +8,7 @@ import { germanyRules } from "../i18n/guides/germany-rules";
 import { germanyTenants } from "../i18n/guides/germany-tenants";
 import { spainCommunity } from "../i18n/guides/spain-community";
 import { orientation } from "../i18n/guides/orientation";
+import { monthlyYieldGuide } from "../i18n/guides/monthly-yield";
 import { spainRules } from "../i18n/guides/spain-rules";
 
 export const guides = {
@@ -18,6 +19,7 @@ export const guides = {
   "spain-community": { text: spainCommunity, updated: "2026-12-10" },
   battery: { text: battery, updated: "2026-12-10" },
   orientation: { text: orientation, updated: "2026-12-10" },
+  "monthly-yield": { text: monthlyYieldGuide, updated: "2026-12-10" },
 } as const;
 
 export type GuideSlug = keyof typeof guides;

@@ -70,3 +70,12 @@ test("yield factors: vertical below tilted, south > east/west > north (PVGIS ord
     assert.ok(yieldFactor(m, "east-west") > yieldFactor(m, "north"));
   }
 });
+
+test("monthly shares sum to the annual yield", async () => {
+  const { monthlyYield, MONTHLY_SHARE } = await import("./monthly.ts");
+  for (const c of Object.values(MONTHLY_SHARE))
+    for (const tilt of Object.values(c))
+      for (const months of Object.values(tilt)) assert.equal(months.length, 12);
+  const m = monthlyYield(600, "DE", "vertical", "south");
+  assert.ok(Math.abs(m.reduce((s, v) => s + v, 0) - 600) < 1e-9);
+});

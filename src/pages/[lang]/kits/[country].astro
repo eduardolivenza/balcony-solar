@@ -33,7 +33,8 @@ const CONSUMPTION = 2500;
 // Mount the kit the way it is designed: railing if offered (or no mount included), else its first mount.
 const mountFor = (m: Mounting[]): Mounting => (m.length === 0 || m.includes("railing") ? "railing" : m[0]);
 
-const rows = (await getProducts())
+const allProducts = await getProducts();
+const rows = allProducts
   .flatMap((p) => {
     const offer = p.offers[code];
     if (!offer) return [];
@@ -50,6 +51,8 @@ const rows = (await getProducts())
   .sort((a, b) => b.e.annualSavings - a.e.annualSavings);
 
 const count = rows.length;
+// Kits per country, for the country tabs at the top.
+const countFor = (c: CountryCode) => allProducts.filter((p) => p.offers[c]).length;
 const vars = { count, country: cName, year: today.slice(0, 4) };
 const title = k("title", vars);
 const description = k("description", vars);
@@ -67,6 +70,18 @@ const shopOf = (o: (typeof rows)[number]["offer"]) => (o.shop === "amazon" ? "Am
   jsonLd={articleLd(locale, path, { headline: h1, description, updated: today })}
 >
   <article>
+    <nav class="country-tabs" aria-label={k("countryNav")}>
+      {
+        countryCodes.map((c) => (
+          <a
+            href={getRelativeLocaleUrl(locale, `kits/${kitsSlug[c]}`)}
+            aria-current={c === code ? "page" : undefined}
+          >
+            {countryName(locale, c)} <span class="tab-count">{countFor(c)}</span>
+          </a>
+        ))
+      }
+    </nav>
     <h1>{h1}</h1>
     <p class="lead">{k("lead", vars)}</p>
     <p class="note">
@@ -173,26 +188,34 @@ const shopOf = (o: (typeof rows)[number]["offer"]) => (o.shop === "amazon" ? "Am
       <a class="cta" href={getRelativeLocaleUrl(locale)}>{k("cta")}</a>
     </p>
 
-    <h2>{k("otherCountries")}</h2>
-    <ul>
-      {
-        countryCodes
-          .filter((c) => c !== code)
-          .map((c) => (
-            <li>
-              <a href={getRelativeLocaleUrl(locale, `kits/${kitsSlug[c]}`)}>
-                {k("linkLabel", { country: countryName(locale, c) })} →
-              </a>
-            </li>
-          ))
-      }
-    </ul>
 
     <GuideList locale={locale} heading={t("guides.heading")} />
   </article>
 </Base>
 
 <style>
+  .country-tabs {
+    gap: 8px;
+    margin: 4px 0 8px;
+  }
+  .country-tabs a {
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 14px;
+    text-decoration: none;
+    background: var(--card);
+  }
+  .country-tabs a[aria-current="page"] {
+    border-color: var(--accent);
+    background: var(--bg-band);
+    font-weight: 700;
+    color: inherit;
+  }
+  .tab-count {
+    color: var(--muted);
+    font-size: 0.85em;
+    font-variant-numeric: tabular-nums;
+  }
   h1,
   h2 {
     hyphens: auto;
