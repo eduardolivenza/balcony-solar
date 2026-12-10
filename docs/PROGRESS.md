@@ -31,9 +31,8 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 6. Re-check Kleines Kraftwerk prices after 2026-12-07; re-check unavailable amazon.es kits (EcoFlow 2-panel, Anker, Zendure).
 7. Confirm with Amazon whether Austrian orders on amazon.de earn commission, and whether there is a first-sales deadline (the "3 sales in 180 days" rule is not in the written terms).
 8. Resolve open country questions (ES registration; AT exactly-800-W resolved 2026-12-10 by the ElWG) and verify the Amazon.es disclosure wording.
-9. Add a `www.solarbalcon.com` → `solarbalcon.com` redirect (Cloudflare redirect rule). Optional: Bing Webmaster Tools import from Search Console.
-10. Paste the Cloudflare Web Analytics token into `src/lib/analytics.ts` (privacy page switches automatically). Click tracking: revisit once there is traffic (options in DECISIONS).
-11. Later: email list for price-drop alerts (specialist shops only); installer lead generation (€50–150/lead, unverified). Switzerland only with a Swiss shop that has a program.
+9. Paste the Cloudflare Web Analytics token into `src/lib/analytics.ts` (privacy page switches automatically). Click tracking: revisit once there is traffic (options in DECISIONS).
+10. Later: email list for price-drop alerts (specialist shops only); installer lead generation (€50–150/lead, unverified). Switzerland only with a Swiss shop that has a program.
 
 ## Sessions
 
@@ -44,6 +43,8 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 - Battery guide: new sections for Austria (no battery-specific rules found, EAG grant only with a new PV plant and 2026 calls over, price per kWh) and Spain (IDAE FAQ Q89–91, antivertido stays, RD 477/2021 aid ended 2023); German registration section renamed; 4 new sources; date 2026-12-10.
 - New kit `anker-solix-solarbank-2-e1600-plus-910` (AT, €1,499): closes the empty AT + battery + railing quiz result. Rejected candidates in RESEARCH "Not included".
 - Verified: check 0 errors, build 53 pages, test pass; headless Chrome quiz `#c=AT&m=railing&b=2000&bat=1` shows the Anker kit (payback ~7.1 years). Not checked: Lighthouse on the battery guide page; the Anker kit's real stock date.
+- After merge (#24): `pnpm test:live` OK (49 URLs); live quiz shows the Anker kit for AT + battery + railing; favicon 200.
+- User set up in Cloudflare: `www` → apex redirect rule and "Always Use HTTPS". Checked: `http://`, `http://www.` and `https://www.` all 301 to `https://solarbalcon.com/<path>` in one hop (query strings are dropped by the www rule, harmless).
 
 ### 2026-12-10 (21): analytics switch, shareable results, embeddable calculator
 
