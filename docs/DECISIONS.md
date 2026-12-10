@@ -138,3 +138,9 @@ Format: date · decision · why · alternatives considered. Add new entries at t
 - **Decision (user):** guides get our own banner (quiz + the country's kit comparison), built into the page. No ad network (AdSense etc.) for now. Promotion on other sites is done by the operator from their own accounts, with texts from `docs/PROMOTION.md` that disclose ownership and affiliate links; no bought links.
 - **Why:** ads in the EU need a consent banner (the site sets no cookies today), a privacy-policy rewrite and third-party scripts that would cost page speed; at current traffic they'd earn cents (`docs/BUSINESS.md`: about €50–200/month even at 10k visits) and could send readers to competing shops. The house banner moves readers toward the pages that earn affiliate commission.
 - **Revisit:** at roughly 10k visits a month: an off-by-default ads switch like `src/lib/analytics.ts`, with a consent banner. After joining Awin, shop banners (affiliate creatives, images from Awin's servers: privacy page needs a line).
+
+### 2026-12-10 · Rebase merges, update only on conflict
+
+- **Decision (user):** GitHub allows only "Rebase and merge" (merge commits and squash off; "Update branch" button on). Branch protection no longer requires the branch to be up to date before merging (`strict: false`); the `build` check stays required, admins included.
+- **Why:** linear history with the original commits, without forced branch updates when `main` moved but nothing conflicts. Conflicting PRs can't be merged anyway, so they get rebased then.
+- **Trade-off:** the PR's CI ran against an older `main`, so a combination could break without a conflict. The deploy workflow on `main` runs check, build and test again before deploying, so a broken combination fails to deploy instead of going live.
