@@ -11,6 +11,10 @@ const en = {
   "guides.heading": "Guides",
   "guides.lead": "Rules per country, yield by direction, batteries and kit comparisons, with sources on every page.",
   "guides.more": "More guides",
+  "promo.label": "Find a kit",
+  "promo.title": "Which kit fits your balcony?",
+  "promo.text": "Answer 6 questions and get kits that fit your balcony, your budget and the rules in {country}, with estimated yield and payback time.",
+  "promo.kits": "Compare all {count} kits for {country}",
   "seo.appDescription": "Free quiz that recommends balcony solar kits and estimates yield, savings and payback for Germany, Austria and Spain.",
 
   "footer.affiliate": "We earn a commission from some links, at no extra cost to you.",
@@ -113,6 +117,10 @@ const de: Record<UiKey, string> = {
   "guides.heading": "Ratgeber",
   "guides.lead": "Regeln je Land, Ertrag nach Himmelsrichtung, Speicher und Set-Vergleiche, mit Quellen auf jeder Seite.",
   "guides.more": "Weitere Ratgeber",
+  "promo.label": "Set finden",
+  "promo.title": "Welches Set passt zu deinem Balkon?",
+  "promo.text": "Beantworte 6 Fragen und erhalte Sets, die zu deinem Balkon, deinem Budget und den Regeln in {country} passen, mit geschätztem Ertrag und Amortisationszeit.",
+  "promo.kits": "Alle {count} Sets für {country} vergleichen",
   "seo.appDescription": "Kostenloses Quiz, das Balkonkraftwerke empfiehlt und Ertrag, Ersparnis und Amortisation für Deutschland, Österreich und Spanien schätzt.",
 
   "footer.affiliate": "Für einige Links erhalten wir eine Provision – für dich ohne Mehrkosten.",
@@ -216,6 +224,10 @@ const es: Record<UiKey, string> = {
   "guides.heading": "Guías",
   "guides.lead": "Normas por país, producción según la orientación, baterías y comparativas de kits, con fuentes en cada página.",
   "guides.more": "Más guías",
+  "promo.label": "Encontrar un kit",
+  "promo.title": "¿Qué kit encaja en tu balcón?",
+  "promo.text": "Responde 6 preguntas y recibe kits adaptados a tu balcón, tu presupuesto y las normas de {country}, con producción y amortización estimadas.",
+  "promo.kits": "Comparar los {count} kits para {country}",
   "seo.appDescription": "Test gratuito que recomienda kits solares de balcón y estima producción, ahorro y amortización en Alemania, Austria y España.",
 
   "footer.affiliate": "Recibimos una comisión por algunos enlaces, sin coste adicional para ti.",

@@ -132,3 +132,9 @@ Format: date · decision · why · alternatives considered. Add new entries at t
 
 - **Decision:** text links use `--link` (#b1480a light, #f0883e dark) instead of `--accent-strong` (#e8610c), which is only 3.2:1 on the cream background. `--accent-strong` stays for icons, gradients and borders.
 - **Why:** Lighthouse/WCAG AA needs 4.5:1 for normal text; the new colour is ≥ 4.9:1 on bg, band and card.
+
+### 2026-12-10 · House banner now, ad network later
+
+- **Decision (user):** guides get our own banner (quiz + the country's kit comparison), built into the page. No ad network (AdSense etc.) for now. Promotion on other sites is done by the operator from their own accounts, with texts from `docs/PROMOTION.md` that disclose ownership and affiliate links; no bought links.
+- **Why:** ads in the EU need a consent banner (the site sets no cookies today), a privacy-policy rewrite and third-party scripts that would cost page speed; at current traffic they'd earn cents (`docs/BUSINESS.md`: about €50–200/month even at 10k visits) and could send readers to competing shops. The house banner moves readers toward the pages that earn affiliate commission.
+- **Revisit:** at roughly 10k visits a month: an off-by-default ads switch like `src/lib/analytics.ts`, with a consent banner. After joining Awin, shop banners (affiliate creatives, images from Awin's servers: privacy page needs a line).

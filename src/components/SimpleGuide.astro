@@ -5,7 +5,9 @@
 import { getRelativeLocaleUrl } from "astro:i18n";
 import Base from "../layouts/Base.astro";
 import GuideList from "./GuideList.astro";
+import PromoBanner from "./PromoBanner.astro";
 import type { Locale } from "../i18n/locales";
+import type { CountryCode } from "../lib/country";
 import { fill, formatDate, useTranslations } from "../i18n/utils";
 import type { SimpleGuideText } from "../i18n/guides/simple";
 import { guideHead, guidePath, type GuideSlug } from "../lib/guides";
@@ -17,8 +19,10 @@ interface Props {
   text: SimpleGuideText;
   /** Values for {placeholders} in the body text. */
   vars?: Record<string, string | number>;
+  /** Country the guide is about (banner links); defaults to the language's quiz country. */
+  country?: CountryCode;
 }
-const { locale, slug, text: g, vars = {} } = Astro.props;
+const { locale, slug, text: g, vars = {}, country } = Astro.props;
 const head = guideHead(locale, slug);
 const path = guidePath(slug);
 const f = (s: string) => fill(s, vars);
@@ -35,6 +39,7 @@ const f = (s: string) => fill(s, vars);
     <h1>{head.h1}</h1>
     <p class="lead">{f(g.lead)}</p>
     <p class="note">{g.disclaimer}</p>
+    <PromoBanner locale={locale} country={country} />
 
     {
       g.sections.map((s) => (

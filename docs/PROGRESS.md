@@ -13,16 +13,16 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 | Country rules verified | ✅ Verified 2026-12-01 (`docs/RESEARCH.md`), open questions for AT and ES |
 | Affiliate programs | 🟡 **Amazon.es** (`solarbalcon-21`, 5 kits) and **amazon.de** (`solarbalcon01-21`, 10 kits, DE + AT) joined; Awin/ADCELL not applied |
 | Legal notice and privacy policy | ✅ Live at `/[lang]/legal-notice/` and `/[lang]/privacy/` (texts not yet reviewed by a professional) |
-| SEO guide pages | 🟡 7 guides (DE rules, DE tenants/WEG, AT rules, ES rules, ES comunidad/alquiler, battery, orientation) + 3 kit comparison pages (`/[lang]/kits/germany|austria|spain/`); registry in `src/lib/guides.ts` |
+| SEO guide pages | 🟡 8 guides (DE rules, DE tenants/WEG, AT rules, ES rules, ES comunidad/alquiler, battery, orientation, monthly yield), each with a house banner to the quiz and kits, + 3 kit comparison pages (`/[lang]/kits/germany|austria|spain/`); registry in `src/lib/guides.ts` |
 | SEO basics | ✅ Sitemap, `robots.txt`, canonical + `x-default`, Open Graph tags, JSON-LD (WebSite/WebApplication on home, Article + BreadcrumbList on guides), guide list on home and under each guide; sitemap submitted in Google Search Console (Domain property, 2026-12-02). Few impressions, no clicks as of 2026-12-10 (site ~8 days old) |
 | Automated checks | ✅ `pnpm test` (internal links, every build), live smoke test after deploy, weekly external-link workflow; weekly AI product recheck (`recheck-products` skill, desktop scheduled task, opens PRs) |
-| Hosting and domain | ✅ **Live at https://solarbalcon.com** (Cloudflare Registrar + Worker custom domain in `wrangler.jsonc`), auto-deploy on push to `main`. `www` not attached yet |
+| Hosting and domain | ✅ **Live at https://solarbalcon.com** (Cloudflare Registrar + Worker custom domain in `wrangler.jsonc`), auto-deploy on push to `main`. `www` and `http` redirect to `https://solarbalcon.com` (one 301) |
 | Analytics and click tracking | 🟡 Cloudflare Web Analytics wired in, **waiting for the token** (`src/lib/analytics.ts`); no click tracking (decision 2026-12-10) |
 | Git repository | ✅ https://github.com/eduardolivenza/balcony-solar (public, `main`) |
 
 ## Next steps (ordered)
 
-0. **SEO (started 2026-12-10):** check Search Console indexing (Pages report, request indexing for home, guides and `/kits/*`) and note real queries; more long-tail guides driven by those queries; Bing Webmaster Tools; shareable quiz results / embeddable calculator; honest forum answers for first backlinks. **January 2027:** recheck each guide's sources and bump its date in `src/lib/guides.ts` (build warns until then).
+0. **SEO (started 2026-12-10):** check Search Console indexing (Pages report, request indexing for home, guides and `/kits/*`) and note real queries; more long-tail guides driven by those queries; Bing Webmaster Tools; shareable quiz results / embeddable calculator; forum answers and blogger outreach for first backlinks: texts in `docs/PROMOTION.md`, posted by the operator (log at the end of that file). **January 2027:** recheck each guide's sources and bump its date in `src/lib/guides.ts` (build warns until then).
 1. **Join Awin** (needs the operator details for the legal pages, see 2): apply to EcoFlow ES (merchant 59181) and Sunshare, then paste each deep-link template into `data/affiliate-merchants.yaml` so `ecoflow-es` offers become tracked links. Check Zendure and Indevolt on Awin while there. Also ADCELL (MyVoltaics 6 %, Tepto, Sicatron).
 2. Have the legal texts reviewed; ask a gestor about registering the activity in Spain (`docs/APPLICATION-KIT.md` has the application texts).
 3. **More battery kits (AT/DE):** Zendure, Solakon and Yuma product pages only open in a real browser (bot block, see RESEARCH "Not included"); check them by hand or in the desktop app's built-in browser. Leads: Zendure 800 Pro 2 sets (sold out on 2026-12-10), Solakon onPower (module details missing), Yuma x Hoymiles 1000 W + HiBattery 1920 AC.
@@ -35,6 +35,14 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 10. Later: email list for price-drop alerts (specialist shops only); installer lead generation (€50–150/lead, unverified). Switzerland only with a Swiss shop that has a program.
 
 ## Sessions
+
+### 2026-12-10 (24): live check of #26, house banner on guides, promotion texts
+
+- PR #26 live: deploy OK; `pnpm test:live` 52 URLs OK; monthly-yield guide in de/en/es (6 charts each) and in the sitemap; header "Kits" link (`/es/` → `/es/kits/spain/`); country tabs on `/de/kits/austria/`; quiz bundle contains the monthly chart.
+- **House banner** (`src/components/PromoBanner.astro`, texts `promo.*` in `ui.ts`) under the disclaimer of all 8 guides: "Which kit fits your balcony?", quiz button and "Compare all N kits for {country}". Country = the guide's country (AT/DE/ES rules, tenants, comunidad), else the language's default. No third-party scripts or images.
+- Quiz preselects the country from a country-only fragment (`/en/#c=AT`), without showing results. `scripts/check-site.mjs` skips fragments containing `=` (quiz answers, not ids).
+- No ad network yet (decision below). `docs/PROMOTION.md`: posting rules, candidate communities (unverified), forum answers DE/ES/EN, blogger emails for the widget DE/ES/EN, social posts, a posting log. All numbers taken from the built guides.
+- Verified: `pnpm check` 0 errors, build 56 pages, `pnpm test` OK (1,351 links); screenshots EN Austria guide (desktop), DE battery and ES comunidad guides (phone), `/en/#c=AT` shows Austria selected; Lighthouse mobile on `/de/guides/battery/` 100/100/100/100 (local server).
 
 ### 2026-12-10 (23): monthly yield, kits in the menu, Lighthouse on guides
 
