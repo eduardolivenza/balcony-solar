@@ -1,0 +1,14 @@
+---
+// Guide: text in src/i18n/guides/germany-grants.ts (sources listed there).
+import SimpleGuide from "../../../components/SimpleGuide.astro";
+import { locales, type Locale } from "../../../i18n/locales";
+import { germanyGrants } from "../../../i18n/guides/germany-grants";
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+---
+
+<SimpleGuide locale={locale} slug="germany-grants" country="DE" text={germanyGrants[locale]} />

@@ -150,3 +150,9 @@ Format: date · decision · why · alternatives considered. Add new entries at t
 - **Kit pages** live at `/[lang]/kit/<product id>/` (singular), because `/[lang]/kits/<country>/` already uses that level and two dynamic routes there would clash. No `Product` structured data: Google's product snippets expect ratings or prices, and Amazon offers may show neither.
 - **Share images** are rendered at build time with satori + resvg and a font file in the repo (DejaVu Sans, Bitstream Vera licence in `src/assets/fonts`), not with system fonts, so local and CI builds produce the same images. Cost: the build takes about 30 s instead of 3 s (about 120 images).
 - **Battery calculator** reuses the quiz model (PVGIS factors, 800 W inverter cap, ADAC/HTW self-use points); battery size is not modelled. The default extra price (600 €) is the ADAC example's difference (950 € vs 350 €); readers change it to the kits they compare. Above 10 years' payback it quotes the ADAC's 10–15-year battery lifetime.
+
+### 2026-12-10 · City yield pages from a committed fetch script; grants guide lists only official pages
+
+- **City pages** live at `/[lang]/yield/<slug>/` with local ASCII slugs (`muenchen`, `wien`, `sevilla`), English path segment like `guides`/`kits`. Data comes from `scripts/fetch-city-yields.mjs` → `src/lib/city-yields.ts` (generated, committed), so the numbers are reproducible and nobody types them by hand. Each page compares the city with the country figure the quiz uses, so readers know whether the quiz is cautious or optimistic for them.
+- **Grants guide** (`guides/germany-grants`): a programme is named only if its status was read on an official page; snippet-only facts are left out (list in RESEARCH). Most programmes have ended, and the guide says so instead of implying money is widely available. Needs a monthly recheck.
+
