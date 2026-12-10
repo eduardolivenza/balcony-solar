@@ -1,0 +1,137 @@
+---
+// All cities with the yearly yield of an 800 Wp kit (vertical and tilted, south), grouped by country.
+import { getRelativeLocaleUrl } from "astro:i18n";
+import Base from "../../../layouts/Base.astro";
+import GuideList from "../../../components/GuideList.astro";
+import { locales, type Locale } from "../../../i18n/locales";
+import { countryName, formatDate, formatNumber, useTranslations } from "../../../i18n/utils";
+import { useCity } from "../../../i18n/city";
+import { getCountries } from "../../../lib/data";
+import { CITY_YIELDS, CITY_YIELDS_FETCHED } from "../../../lib/city-yields";
+import { cityFigures, cityPath } from "../../../lib/city";
+import { countryCodes } from "../../../lib/country";
+import { articleLd } from "../../../lib/seo";
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const t = useTranslations(locale);
+const k = useCity(locale);
+const countries = await getCountries();
+const n = (v: number) => formatNumber(locale, v);
+const vars = { count: CITY_YIELDS.length, year: CITY_YIELDS_FETCHED.slice(0, 4) };
+const title = k("indexTitle", vars);
+const description = k("indexDescription", vars);
+const h1 = k("indexH1");
+// Spanish readers see Spain first.
+const order = locale === "es" ? (["ES", "DE", "AT"] as const) : countryCodes;
+const groups = order.map((code) => ({
+  code,
+  name: countryName(locale, code),
+  rows: CITY_YIELDS.filter((c) => c.country === code)
+    .map((c) => ({ c, f: cityFigures(c, countries[code]) }))
+    .sort((a, b) => a.c.names[locale].localeCompare(b.c.names[locale], locale)),
+}));
+---
+
+<Base locale={locale} path="yield" title={title} description={description} jsonLd={articleLd(locale, "yield", { headline: h1, description, updated: CITY_YIELDS_FETCHED })}>
+  <article>
+    <h1>{h1}</h1>
+    <p class="lead">{k("indexLead")}</p>
+
+    {
+      groups.map((g) => (
+        <section>
+          <h2>{g.name}</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">{k("colCity")}</th>
+                  <th scope="col" class="num">{k("colVerticalSouth")}</th>
+                  <th scope="col" class="num">{k("colTiltedSouth")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {g.rows.map(({ c, f }) => (
+                  <tr>
+                    <th scope="row">
+                      <a href={getRelativeLocaleUrl(locale, cityPath(c))}>{c.names[locale]}</a>
+                    </th>
+                    <td class="num">{n(f.v)}</td>
+                    <td class="num">{n(f.t)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ))
+    }
+
+    <p class="cta-wrap">
+      <a class="cta" href={getRelativeLocaleUrl(locale)}>{k("cta")}</a>
+    </p>
+
+    <GuideList locale={locale} heading={t("guides.more")} />
+
+    <h2>{k("sourcesHeading")}</h2>
+    <ul class="sources">
+      <li><a href="https://re.jrc.ec.europa.eu/pvg_tools/en/" rel="noopener" target="_blank">{k("source")}</a></li>
+    </ul>
+    <p class="muted">{k("updated", { date: formatDate(locale, CITY_YIELDS_FETCHED) })}</p>
+  </article>
+</Base>
+
+<style>
+  h1,
+  h2 {
+    hyphens: auto;
+  }
+  .lead {
+    font-size: 1.1rem;
+  }
+  .muted {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    margin: 12px 0 8px;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  th,
+  td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  th[scope="row"] {
+    font-weight: 400;
+  }
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  thead .num {
+    white-space: normal;
+  }
+  .cta-wrap {
+    margin: 28px 0;
+  }
+  .cta {
+    font-weight: 700;
+    background: var(--accent);
+    color: #1d1d1b;
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-decoration: none;
+    display: inline-block;
+  }
+</style>
