@@ -7,6 +7,7 @@ import { guideHead, guidePath, guideSlugs, type GuideSlug } from "../lib/guides"
 import { useGuide } from "../i18n/guide";
 import { kitsSlug, useKits } from "../i18n/kits";
 import { countryName } from "../i18n/utils";
+import { useEmbed } from "../i18n/embed";
 import { countryCodes } from "../lib/country";
 
 interface Props {
@@ -27,6 +28,7 @@ const items = [
     href: getRelativeLocaleUrl(locale, `kits/${kitsSlug[c]}`),
     title: useKits(locale)("linkLabel", { country: countryName(locale, c) }),
   })),
+  { href: getRelativeLocaleUrl(locale, "calculator-widget"), title: useEmbed(locale)("p.h1") },
 ];
 ---
 

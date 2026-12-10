@@ -17,7 +17,7 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 | SEO basics | ✅ Sitemap, `robots.txt`, canonical + `x-default`, Open Graph tags, JSON-LD (WebSite/WebApplication on home, Article + BreadcrumbList on guides), guide list on home and under each guide; sitemap submitted in Google Search Console (Domain property, 2026-12-02). Few impressions, no clicks as of 2026-12-10 (site ~8 days old) |
 | Automated checks | ✅ `pnpm test` (internal links, every build), live smoke test after deploy, weekly external-link workflow; weekly AI product recheck (`recheck-products` skill, desktop scheduled task, opens PRs) |
 | Hosting and domain | ✅ **Live at https://solarbalcon.com** (Cloudflare Registrar + Worker custom domain in `wrangler.jsonc`), auto-deploy on push to `main`. `www` not attached yet |
-| Analytics and click tracking | ❌ Not set up |
+| Analytics and click tracking | 🟡 Cloudflare Web Analytics wired in, **waiting for the token** (`src/lib/analytics.ts`); no click tracking (decision 2026-12-10) |
 | Git repository | ✅ https://github.com/eduardolivenza/balcony-solar (public, `main`) |
 
 ## Next steps (ordered)
@@ -32,10 +32,18 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 7. Confirm with Amazon whether Austrian orders on amazon.de earn commission, and whether there is a first-sales deadline (the "3 sales in 180 days" rule is not in the written terms).
 8. Resolve open country questions (AT exactly-800-W, ES registration) and verify the Amazon.es disclosure wording.
 9. Add a `www.solarbalcon.com` → `solarbalcon.com` redirect (Cloudflare redirect rule). Optional: Bing Webmaster Tools import from Search Console.
-10. Add privacy-friendly analytics and affiliate click tracking.
+10. Paste the Cloudflare Web Analytics token into `src/lib/analytics.ts` (privacy page switches automatically). Click tracking: revisit once there is traffic (options in DECISIONS).
 11. Later: email list for price-drop alerts (specialist shops only); installer lead generation (€50–150/lead, unverified). Switzerland only with a Swiss shop that has a program.
 
 ## Sessions
+
+### 2026-12-10 (21): analytics switch, shareable results, embeddable calculator
+
+- Cloudflare Web Analytics: beacon in `Base` only when `CLOUDFLARE_ANALYTICS_TOKEN` is set (empty for now); privacy page then shows a "Visitor statistics" section and a summary without "no analytics" (facts from Cloudflare's product page and docs, attributed). User chose page views only, no click tracking.
+- Shareable results: "Share this result" button (native share sheet or copy link); answers in the URL fragment (`src/lib/share.ts`, 3 unit tests); opening such a link fills the quiz and shows results. Privacy page: new "Shared results" section (always shown); date 2026-12-10.
+- Embeddable calculator `/[lang]/embed/` (noindex, excluded from sitemap, no analytics/affiliate links) and `/[lang]/calculator-widget/` with preview, copy-code button and a text credit link; linked from the guide lists.
+- Also: `www.solarbalcon.com` does not resolve (DNS), found while checking the live site after PR #22.
+- Verified: check 0 errors, build 53 pages, test 14 unit + 1,073 internal links / 48 sitemap URLs; headless Chrome: shared link `#c=AT&…&bat=1` shows Austrian battery results, `/es/embed/` computes 856 kWh / 108 €/year with the button carrying the answers, widget page screenshot. Not checked: native share sheet on a phone, clipboard in Safari/Firefox, the widget inside a real third-party page.
 
 ### 2026-12-10 (20): more guides, kit comparisons, PVGIS yield factors
 

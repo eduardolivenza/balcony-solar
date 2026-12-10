@@ -133,6 +133,7 @@ const mountings = ["railing", "wall", "ground", "flat-roof"] as const;
 
 <script>
   import { recommend, type Estimate, type QuizAnswers } from "../../lib/estimate";
+  import { decodeAnswers, encodeAnswers } from "../../lib/share";
   import type { Country, CountryCode } from "../../lib/country";
   import type { Product } from "../../lib/product";
   import { icons } from "../../lib/icons";
@@ -242,10 +243,34 @@ const mountings = ["railing", "wall", "ground", "flat-roof"] as const;
     ];
   }
 
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
+  const shareBar = () =>
+    `<div class="share"><button type="button" class="share-btn" id="share-btn">${icons.share}${esc(t("share.button"))}</button><span class="share-status" id="share-status" role="status"></span></div>`;
+
+  // Share: native share sheet on phones, otherwise copy the link. The answers are in the
+  // URL fragment (#...), which browsers never send to the server.
+  results.addEventListener("click", async (e) => {
+    if (!(e.target as HTMLElement).closest("#share-btn")) return;
+    const url = location.href;
+    const status = document.querySelector<HTMLElement>("#share-status")!;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: t("share.title"), url });
+        return;
+      } catch (err) {
+        if ((err as DOMException).name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      status.textContent = t("share.copied");
+    } catch {
+      status.textContent = `${t("share.failed")} ${url}`;
+    }
+  });
+
+  function readForm(): QuizAnswers {
     const d = new FormData(form);
-    const answers: QuizAnswers = {
+    return {
       country: d.get("country") as CountryCode,
       orientation: d.get("orientation") as QuizAnswers["orientation"],
       mounting: d.get("mounting") as QuizAnswers["mounting"],
@@ -253,6 +278,27 @@ const mountings = ["railing", "wall", "ground", "flat-roof"] as const;
       budget: Number(d.get("budget")),
       wantsBattery: d.get("battery") === "on",
     };
+  }
+
+  function fillForm(a: QuizAnswers) {
+    const check = (name: string, value: string) => {
+      const input = form.querySelector<HTMLInputElement>(`input[name="${name}"][value="${value}"]`);
+      if (input) input.checked = true;
+    };
+    check("country", a.country);
+    check("orientation", a.orientation);
+    check("mounting", a.mounting);
+    form.querySelector<HTMLInputElement>('input[name="consumption"]')!.value = String(a.annualConsumptionKwh);
+    form.querySelector<HTMLInputElement>('input[name="budget"]')!.value = String(a.budget);
+    form.querySelector<HTMLInputElement>('input[name="battery"]')!.checked = a.wantsBattery;
+    updateOutputs();
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const answers = readForm();
+    // Shareable link: answers in the fragment, page URL unchanged otherwise.
+    history.replaceState(null, "", `#${encodeAnswers(answers)}`);
     const country = countries[answers.country];
     const { top, amazon } = recommend(products, country, answers);
 
@@ -267,6 +313,7 @@ const mountings = ["railing", "wall", "ground", "flat-roof"] as const;
       const bestIsPriced = top[0].paybackYears !== null;
       results.innerHTML =
         `<h2>${esc(t("results.heading"))}</h2>
+         ${shareBar()}
          <p class="notice">${icons.info}<span>${esc(rule)} ${esc(country.notes[locale])}</span></p>` +
         top.map((r, i) => card(r, country.currency, badgesFor(r, i === 0 && bestIsPriced))).join("") +
         (amazon.length
@@ -277,9 +324,44 @@ const mountings = ["railing", "wall", "ground", "flat-roof"] as const;
     }
     results.scrollIntoView({ behavior: "smooth", block: "start" });
   });
+
+  // Opened from a shared link or the embeddable calculator: fill in the answers and show results.
+  const shared = decodeAnswers(location.hash, Object.keys(countries) as CountryCode[]);
+  if (shared) {
+    fillForm(shared);
+    form.requestSubmit();
+  }
 </script>
 
 <style>
+  #results :global(.share) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin: -4px 0 16px;
+  }
+  #results :global(.share-btn) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font: inherit;
+    font-weight: 600;
+    color: var(--accent-strong);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 14px;
+    cursor: pointer;
+  }
+  #results :global(.share-btn:hover) {
+    border-color: var(--accent);
+  }
+  #results :global(.share-status) {
+    color: var(--muted);
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+  }
   .guides {
     margin-top: 40px;
   }

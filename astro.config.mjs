@@ -19,8 +19,8 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      // "/" only redirects (noindex) and 404 is not a real page.
-      filter: (page) => page !== `${site}/` && !page.includes("/404"),
+      // "/" only redirects (noindex), 404 is not a real page, /[lang]/embed/ is the noindex iframe widget.
+      filter: (page) => page !== `${site}/` && !page.includes("/404") && !/\/embed\/$/.test(page),
       // Adds hreflang alternates for each page to the sitemap.
       i18n: {
         defaultLocale: "de",

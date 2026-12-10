@@ -18,14 +18,20 @@ const o = (await getOperator())!;
 const networks = (await getAffiliateNetworks()).filter((n) => n.joined);
 
 // Update when the text or the site's data processing changes.
-const UPDATED = "2026-12-02";
+const UPDATED = "2026-12-10";
+import { analyticsEnabled } from "../../lib/analytics";
 ---
 
-<Base locale={locale} path="privacy" title={l["privacy.title"]} description={l["privacy.description"]}>
+<Base
+  locale={locale}
+  path="privacy"
+  title={l["privacy.title"]}
+  description={analyticsEnabled ? l["privacy.descriptionAnalytics"] : l["privacy.description"]}
+>
   <h1>{l["privacy.title"]}</h1>
 
   <h2>{l["privacy.summaryHeading"]}</h2>
-  <p>{l["privacy.summary"]}</p>
+  <p>{analyticsEnabled ? l["privacy.summaryAnalytics"] : l["privacy.summary"]}</p>
 
   <h2>{l["privacy.controllerHeading"]}</h2>
   <p>{l["privacy.controller"]}</p>
@@ -36,6 +42,24 @@ const UPDATED = "2026-12-02";
     {l["privacy.hosting"]}
     <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener" target="_blank">{l["privacy.hostingLink"]}</a>.
   </p>
+
+  {
+    analyticsEnabled && (
+      <>
+        <h2>{l["privacy.analyticsHeading"]}</h2>
+        <p>
+          {l["privacy.analytics"]}{" "}
+          <a href="https://www.cloudflare.com/web-analytics/" rel="noopener" target="_blank">
+            {l["privacy.analyticsLink"]}
+          </a>
+          .
+        </p>
+      </>
+    )
+  }
+
+  <h2>{l["privacy.shareHeading"]}</h2>
+  <p>{l["privacy.share"]}</p>
 
   <h2>{l["privacy.linksHeading"]}</h2>
   <p>{l["privacy.links"]}</p>

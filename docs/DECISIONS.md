@@ -111,3 +111,19 @@ Format: date · decision · why · alternatives considered. Add new entries at t
 
 - **Decision:** guide titles use `{year}`, filled from the guide's `updated` date in `src/lib/guides.ts`, not from the build date. The build prints a warning once that year is behind.
 - **Why:** "2027" in a title should mean someone rechecked the sources in 2027, not just that the site was rebuilt. Kit comparison pages use the build year, because their data comes from the weekly product recheck.
+
+### 2026-12-10 · Page views only, no click tracking yet
+
+- **Decision (user):** count page views with Cloudflare Web Analytics (beacon snippet, token in `src/lib/analytics.ts`); no click tracking for now. "No backend" stays.
+- **Why:** cookieless, no consent banner needed per Cloudflare's description; clicks would need a Worker endpoint (reverses "no backend") or extra Amazon tracking IDs.
+- **Alternatives considered:** Worker + Analytics Engine `/api/click`; one Amazon tracking ID per page type (zero code, Amazon reports only). Redirect links (`/go/...`) ruled out: Amazon forbids cloaking.
+
+### 2026-12-10 · Shared answers live in the URL fragment
+
+- **Decision:** shared quiz links and the widget's button use `#c=…&o=…`, never `?c=…`.
+- **Why:** browsers don't send the fragment to the server, so the privacy statement "your answers are not sent anywhere" stays true, and the canonical URL stays clean.
+
+### 2026-12-10 · Embeddable widget without affiliate links
+
+- **Decision:** `/[lang]/embed/` shows yield and savings for a typical 800 Wp kit, no products, no prices, no affiliate links, no analytics; its button opens our quiz with the answers prefilled. The embed code includes a plain text link under the iframe.
+- **Why:** bloggers can embed it without having to disclose affiliate links; the text link is what earns a backlink (links inside an iframe don't count for the host page).

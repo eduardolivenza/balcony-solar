@@ -1,0 +1,110 @@
+---
+// Explains how to embed the calculator (src/pages/[lang]/embed.astro) on other websites.
+import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from "astro:i18n";
+import Base from "../../layouts/Base.astro";
+import { locales, type Locale } from "../../i18n/locales";
+import { useTranslations } from "../../i18n/utils";
+import { useEmbed } from "../../i18n/embed";
+import { icons } from "../../lib/icons";
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const t = useTranslations(locale);
+const e = useEmbed(locale);
+const embedUrl = getAbsoluteLocaleUrl(locale, "embed");
+const homeUrl = getAbsoluteLocaleUrl(locale);
+const credit = e("w.credit", { site: t("site.name") });
+// The text link under the iframe is what search engines count; the iframe content isn't.
+const code = `<iframe src="${embedUrl}" title="${e("w.title")}" width="100%" height="470" style="border:0;max-width:480px" loading="lazy"></iframe>
+<p style="font-size:13px;margin:4px 0 0"><a href="${homeUrl}">${credit}</a></p>`;
+---
+
+<Base locale={locale} path="calculator-widget" title={e("p.title")} description={e("p.description")}>
+  <h1>{e("p.h1")}</h1>
+  <p class="lead">{e("p.lead")}</p>
+  <ul class="points">
+    {
+      e("p.points")
+        .split("|||")
+        .map((p) => (
+          <li>
+            <span set:html={icons.check} />
+            {p}
+          </li>
+        ))
+    }
+  </ul>
+
+  <h2>{e("p.previewHeading")}</h2>
+  <iframe src={getRelativeLocaleUrl(locale, "embed")} title={e("w.title")} width="100%" height="470" loading="lazy"></iframe>
+
+  <h2>{e("p.codeHeading")}</h2>
+  <p>{e("p.codeIntro", { lang: locale })}</p>
+  <pre><code id="embed-code">{code}</code></pre>
+  <button type="button" class="copy" id="copy" data-copied={e("p.copied")}>{e("p.copy")}</button>
+
+  <h2>{e("p.howHeading")}</h2>
+  <p><a href={getRelativeLocaleUrl(locale, "how-it-works")}>{e("p.howLink")} →</a></p>
+</Base>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>("#copy")!;
+  btn.addEventListener("click", async () => {
+    const code = document.querySelector("#embed-code")!.textContent!;
+    try {
+      await navigator.clipboard.writeText(code);
+      btn.textContent = btn.dataset.copied!;
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(document.querySelector("#embed-code")!);
+      getSelection()?.removeAllRanges();
+      getSelection()?.addRange(range);
+    }
+  });
+</script>
+
+<style>
+  .lead {
+    font-size: 1.1rem;
+  }
+  .points {
+    list-style: none;
+    padding: 0;
+  }
+  .points li {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .points :global(.icon) {
+    color: var(--good);
+  }
+  iframe {
+    border: 0;
+    max-width: 480px;
+    display: block;
+  }
+  pre {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    overflow-x: auto;
+    font-size: 0.85rem;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  .copy {
+    font: inherit;
+    font-weight: 700;
+    background: var(--accent);
+    color: var(--on-accent);
+    border: 0;
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+  }
+</style>
