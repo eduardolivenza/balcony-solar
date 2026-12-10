@@ -15,7 +15,7 @@
 // whether a kit without a dedicated circuit must be registered.
 // Price and yield are filled in from data/countries.yaml (ES).
 //
-// Placeholders: {va} {price} {yield}
+// Placeholders: {year} (title, description, h1; from src/lib/guides.ts) {va} {price} {yield}
 import type { Locale } from "../locales";
 
 /** Threshold from IDAE FAQ question 39. Not a power limit for kits in general. */
@@ -63,10 +63,10 @@ interface GuideText {
 }
 
 const en: GuideText = {
-  title: "Balcony solar rules in Spain 2026: what applies",
+  title: "Balcony solar rules in Spain {year}: what applies",
   description:
     "Is a balcony solar kit legal in Spain? The 800 VA threshold, anti-export device, installer, CIE, registration and taxes, based on the official IDAE FAQ.",
-  h1: "Balcony solar rules in Spain (2026)",
+  h1: "Balcony solar rules in Spain ({year})",
   lead:
     "Yes, balcony solar kits are legal in Spain, but unlike Germany there is no special law for them: the general self-consumption rules apply (RD 244/2019 and ITC-BT-40). A kit below {va} VA that doesn't feed surplus into the grid can be plugged into an existing circuit without a licensed installer or installation certificate (CIE), but it needs an anti-export device. If you want to feed in surplus, or the kit is above {va} VA, you need a dedicated circuit, a licensed installer and a CIE.",
   disclaimer:
@@ -153,10 +153,10 @@ const en: GuideText = {
 };
 
 const es: GuideText = {
-  title: "Kit solar de balcón en España 2026: normativa y trámites",
+  title: "Kit solar de balcón en España {year}: normativa y trámites",
   description:
     "¿Es legal un kit solar de balcón en España? Umbral de 800 VA, antivertido, instalador, CIE, registro e impuestos, según las preguntas frecuentes del IDAE.",
-  h1: "Normativa del kit solar de balcón en España (2026)",
+  h1: "Normativa del kit solar de balcón en España ({year})",
   lead:
     "Sí, los kits solares de balcón son legales en España, pero a diferencia de Alemania no hay una ley específica para ellos: se aplican las normas generales de autoconsumo (RD 244/2019 e ITC-BT-40). Un kit de menos de {va} VA que no vierte excedentes a la red puede conectarse a un circuito existente sin empresa instaladora ni certificado de instalación (CIE), pero necesita un sistema antivertido. Si quieres verter excedentes, o el kit supera los {va} VA, necesitas un circuito dedicado, una empresa instaladora habilitada y un CIE.",
   disclaimer:
@@ -243,10 +243,10 @@ const es: GuideText = {
 };
 
 const de: GuideText = {
-  title: "Balkonkraftwerk in Spanien 2026: Diese Regeln gelten",
+  title: "Balkonkraftwerk in Spanien {year}: Diese Regeln gelten",
   description:
     "Ist ein Balkonkraftwerk in Spanien erlaubt? 800-VA-Schwelle, Einspeiseschutz, Elektriker, CIE, Registrierung und Steuern, laut den offiziellen IDAE-FAQ.",
-  h1: "Balkonkraftwerk in Spanien: Diese Regeln gelten (2026)",
+  h1: "Balkonkraftwerk in Spanien: Diese Regeln gelten ({year})",
   lead:
     "Ja, Balkonkraftwerke sind in Spanien erlaubt, aber anders als in Deutschland gibt es kein eigenes Gesetz dafür: Es gelten die allgemeinen Regeln für Eigenverbrauch (RD 244/2019 und ITC-BT-40). Ein Set unter {va} VA, das keinen Überschuss ins Netz einspeist, darf ohne Elektrofachbetrieb und ohne Installationszertifikat (CIE) an einen bestehenden Stromkreis angeschlossen werden, braucht aber einen Einspeiseschutz (antivertido). Wer Überschuss einspeisen will oder über {va} VA liegt, braucht einen eigenen Stromkreis, einen zugelassenen Elektrofachbetrieb und ein CIE.",
   disclaimer:

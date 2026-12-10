@@ -3,8 +3,11 @@
 import { getRelativeLocaleUrl } from "astro:i18n";
 import type { Locale } from "../i18n/locales";
 import { useTranslations } from "../i18n/utils";
-import { guideInfo, guidePath, guideSlugs, type GuideSlug } from "../lib/guides";
+import { guideHead, guidePath, guideSlugs, type GuideSlug } from "../lib/guides";
 import { useGuide } from "../i18n/guide";
+import { kitsSlug, useKits } from "../i18n/kits";
+import { countryName } from "../i18n/utils";
+import { countryCodes } from "../lib/country";
 
 interface Props {
   locale: Locale;
@@ -18,12 +21,16 @@ const t = useTranslations(locale);
 const items = [
   ...guideSlugs
     .filter((s) => s !== current)
-    .map((s) => ({ href: getRelativeLocaleUrl(locale, guidePath(s)), title: guideInfo(locale, s).h1 })),
+    .map((s) => ({ href: getRelativeLocaleUrl(locale, guidePath(s)), title: guideHead(locale, s).h1 })),
   { href: getRelativeLocaleUrl(locale, "how-it-works"), title: useGuide(locale)("h1") },
+  ...countryCodes.map((c) => ({
+    href: getRelativeLocaleUrl(locale, `kits/${kitsSlug[c]}`),
+    title: useKits(locale)("linkLabel", { country: countryName(locale, c) }),
+  })),
 ];
 ---
 
-<nav class="guide-list" aria-label={t("guides.heading")}>
+<section class="guide-list" aria-label={t("guides.heading")}>
   <h2>{heading}</h2>
   {lead && <p class="muted">{lead}</p>}
   <ul>
@@ -35,7 +42,7 @@ const items = [
       ))
     }
   </ul>
-</nav>
+</section>
 
 <style>
   .guide-list ul {

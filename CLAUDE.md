@@ -43,7 +43,10 @@ affiliate tags.
 | `src/layouts/Base.astro` | Shared layout: header with language switcher, `hreflang` links, footer with affiliate + Amazon notice, dark mode |
 | `src/pages/index.astro` | `/` redirects to the browser language (fallback `/de/`) |
 | `src/pages/[lang]/index.astro` | Quiz page per language. Loads products and countries at build time and embeds them as JSON; the client-side script calls `recommend(products, country, answers)` |
-| `src/pages/[lang]/guides/*.astro` | SEO guide pages; text in `src/i18n/guides/<slug>.ts` (`{placeholders}` filled from `data/countries.yaml`). Register every guide (and its last-updated date) in `src/lib/guides.ts` so it shows in the guide lists |
+| `src/pages/[lang]/guides/*.astro` | SEO guide pages; text in `src/i18n/guides/<slug>.ts` (`{placeholders}` filled from `data/countries.yaml`). Register every guide (and its last-updated date) in `src/lib/guides.ts` so it shows in the guide lists. Titles use `{year}` = year of that date; the build warns when a guide's year is behind, so recheck its sources and bump the date in January |
+| `src/components/SimpleGuide.astro`, `src/i18n/guides/simple.ts` | Layout and text type for text-only guides (sections, checklist, sources); e.g. `germany-tenants`, `spain-community` |
+| `src/pages/[lang]/kits/[country].astro` | Kit comparison per country (`/de/kits/austria/` etc.), generated from the product YAML with `estimate()`; text in `src/i18n/kits.ts`. Amazon rows show no price |
+| `src/lib/pvgis.ts` | PVGIS yield per city, tilt and direction (source of `YIELD_FACTOR` and the orientation guide) |
 | `src/lib/seo.ts` | JSON-LD structured data passed to `Base` as `jsonLd` (WebSite/WebApplication, Article + BreadcrumbList). Never add ratings or reviews |
 | `src/lib/affiliate.ts`, `data/affiliate-networks.yaml`, `data/affiliate-merchants.yaml` | Affiliate setup: offers with `merchant:` get tracked links at build time (`getProducts()`); plain URL until the network is joined and the deep-link template is set |
 | `src/lib/operator.ts`, `data/operator.yaml` | Site operator for the legal notice and privacy pages; pages and footer links are built only when `ready: true` |
@@ -63,7 +66,7 @@ affiliate tags.
 1. **Never invent product specs, prices or test results.** Use only data from the manufacturer or shop, and note the source. See the `add-product` skill.
 2. **Never write content that claims hands-on testing.** We haven't tested anything, so fake or AI "reviews" break FTC and EU consumer rules. Say "based on specifications" or "AI-assisted summary".
 3. **Every affiliate link** uses `rel="sponsored nofollow noopener"`, and the disclosure stays visible.
-4. **Country rules** were verified on 2026-12-01 (`docs/RESEARCH.md`; open questions listed there). Any change needs an official source, noted as a YAML comment and in `docs/RESEARCH.md`. The orientation and mounting factors in `src/lib/estimate.ts` are still unverified assumptions; the self-consumption share comes from an ADAC/HTW example (`SELF_USE_POINTS`, see `docs/RESEARCH.md`).
+4. **Country rules** were verified on 2026-12-01 (`docs/RESEARCH.md`; open questions listed there). Any change needs an official source, noted as a YAML comment and in `docs/RESEARCH.md`. The yield factors by mounting and direction (`YIELD_FACTOR` in `src/lib/estimate.ts`) come from PVGIS city data (`src/lib/pvgis.ts`, 2026-12-10); the self-consumption share comes from an ADAC/HTW example (`SELF_USE_POINTS`). Both in `docs/RESEARCH.md`.
 5. Estimates are labelled as approximate, not financial advice.
 6. **Amazon offers never show a price, rating or Amazon image** (Amazon policy, see `docs/AFFILIATE-PROGRAMS.md`). The `Offer` type enforces "no price" for `shop: "amazon"`.
 

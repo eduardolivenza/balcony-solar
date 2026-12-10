@@ -27,7 +27,7 @@
 // 800 W refers to the inverter or the modules, payment for surplus power, batteries,
 // building permits, insurance, subsidies, tenants in rented flats beyond "ask the owner".
 //
-// Placeholders: {limit} {price} {yield}
+// Placeholders: {year} (title, description, h1; from src/lib/guides.ts) {limit} {price} {yield}
 import type { Locale } from "../locales";
 
 export const sectionIds = ["limit", "notify", "meter", "device", "connection", "owners", "notCovered"] as const;
@@ -52,10 +52,10 @@ interface GuideText {
 }
 
 const en: GuideText = {
-  title: "Balcony solar rules in Austria 2026: what applies",
+  title: "Balcony solar rules in Austria {year}: what applies",
   description:
-    "800 W limit, notifying the grid operator, socket, meter and owners' consent: the Austrian rules for balcony solar kits in 2026, with official sources.",
-  h1: "Balcony solar rules in Austria (2026)",
+    "800 W limit, notifying the grid operator, socket, meter and owners' consent: the Austrian rules for balcony solar kits in {year}, with official sources.",
+  h1: "Balcony solar rules in Austria ({year})",
   lead:
     "Yes, you can run a balcony solar kit in Austria without a permit. You must notify your grid operator at least two weeks before you switch it on, usually through its online portal. The simple rules apply to small generators below {limit} W; you don't need an extra meter or a contract. Flat owners have it easier since September 2024, but how the kit may be connected to your wiring is disputed, so read the connection section before you buy.",
   disclaimer:
@@ -137,10 +137,10 @@ const en: GuideText = {
 };
 
 const de: GuideText = {
-  title: "Balkonkraftwerk Österreich 2026: Diese Regeln gelten",
+  title: "Balkonkraftwerk Österreich {year}: Diese Regeln gelten",
   description:
-    "800-W-Grenze, Meldung beim Netzbetreiber, Steckdose, Zähler und Eigentümer: die Regeln für Balkonkraftwerke in Österreich 2026, mit offiziellen Quellen.",
-  h1: "Balkonkraftwerk in Österreich: Diese Regeln gelten (2026)",
+    "800-W-Grenze, Meldung beim Netzbetreiber, Steckdose, Zähler und Eigentümer: die Regeln für Balkonkraftwerke in Österreich {year}, mit offiziellen Quellen.",
+  h1: "Balkonkraftwerk in Österreich: Diese Regeln gelten ({year})",
   lead:
     "Ja, du darfst in Österreich ein Balkonkraftwerk ohne Genehmigung betreiben. Du musst es aber mindestens zwei Wochen vor der Inbetriebnahme beim Netzbetreiber melden, meist über dessen Online-Portal. Die einfachen Regeln gelten für Kleinsterzeugungsanlagen unter {limit} W; du brauchst keinen eigenen Zähler und keinen Vertrag. Wohnungseigentümer haben es seit September 2024 leichter. Umstritten ist, wie das Gerät an die Hausinstallation angeschlossen werden darf: Lies den Abschnitt zum Anschluss, bevor du kaufst.",
   disclaimer:
@@ -222,10 +222,10 @@ const de: GuideText = {
 };
 
 const es: GuideText = {
-  title: "Kit solar de balcón en Austria (2026): normas",
+  title: "Kit solar de balcón en Austria ({year}): normas",
   description:
-    "Límite de 800 W, aviso a la distribuidora, enchufe, contador y comunidad de propietarios: normas de Austria para kits solares de balcón en 2026, con fuentes oficiales.",
-  h1: "Normas para kits solares de balcón en Austria (2026)",
+    "Límite de 800 W, aviso a la distribuidora, enchufe, contador y comunidad de propietarios: normas de Austria para kits solares de balcón en {year}, con fuentes oficiales.",
+  h1: "Normas para kits solares de balcón en Austria ({year})",
   lead:
     "Sí, en Austria puedes usar un kit solar de balcón sin permiso. Debes avisar a tu distribuidora al menos dos semanas antes de ponerlo en marcha, normalmente en su portal online. Las reglas sencillas se aplican a generadores pequeños de menos de {limit} W; no necesitas un contador propio ni un contrato. Los propietarios de pisos lo tienen más fácil desde septiembre de 2024, pero la forma de conectarlo a la instalación eléctrica es discutida: lee el apartado de conexión antes de comprar.",
   disclaimer:

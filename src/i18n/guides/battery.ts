@@ -14,7 +14,7 @@
 // ADAC says a separate grid-operator registration is no longer needed since May 2024.
 // The page states both and tells readers to ask their grid operator.
 //
-// Placeholders: {maxPerKwp} {noLow} {noHigh} {battLow} {battHigh}
+// Placeholders: {year} (title, description, h1; from src/lib/guides.ts) {maxPerKwp} {noLow} {noHigh} {battLow} {battHigh}
 import type { Locale } from "../locales";
 
 /** HTW Berlin rule of thumb, as quoted by ADAC: at most 1.5 kWh storage per kWp of modules. */
@@ -78,7 +78,7 @@ interface GuideText {
 }
 
 const en: GuideText = {
-  title: "Balcony solar with battery: is it worth it? (2026)",
+  title: "Balcony solar with battery: is it worth it? ({year})",
   description:
     "When a battery pays off for a balcony solar kit, what size makes sense, what it costs and how to register it. Based on Verbraucherzentrale and ADAC data.",
   h1: "Balcony solar with a battery: is it worth it?",
@@ -169,7 +169,7 @@ const en: GuideText = {
 };
 
 const de: GuideText = {
-  title: "Balkonkraftwerk mit Speicher: Lohnt sich das? (2026)",
+  title: "Balkonkraftwerk mit Speicher: Lohnt sich das? ({year})",
   description:
     "Wann sich ein Speicher fürs Balkonkraftwerk lohnt, welche Größe passt, was er kostet und wie du ihn anmeldest. Auf Basis von Verbraucherzentrale und ADAC.",
   h1: "Balkonkraftwerk mit Speicher: Lohnt sich das?",
@@ -260,7 +260,7 @@ const de: GuideText = {
 };
 
 const es: GuideText = {
-  title: "Kit solar de balcón con batería: ¿merece la pena? (2026)",
+  title: "Kit solar de balcón con batería: ¿merece la pena? ({year})",
   description:
     "Cuándo compensa una batería en un kit solar de balcón, qué tamaño tiene sentido, cuánto cuesta y cómo registrarla. Con datos de Verbraucherzentrale y ADAC.",
   h1: "Kit solar de balcón con batería: ¿merece la pena?",

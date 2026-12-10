@@ -8,8 +8,7 @@ import { useGuide } from "../../i18n/guide";
 import { countryName, formatDate, formatNumber } from "../../i18n/utils";
 import { getCountries } from "../../lib/data";
 import {
-  MOUNTING_FACTOR,
-  ORIENTATION_FACTOR,
+  YIELD_FACTOR,
   selfUseRanges,
 } from "../../lib/estimate";
 
@@ -79,12 +78,16 @@ const steps = [1, 2, 3, 4, 5, 6] as const;
   <p>
     {
       g("orientText", {
-        eastWest: pct(ORIENTATION_FACTOR["east-west"]),
-        north: pct(ORIENTATION_FACTOR.north),
-        vertical: pct(MOUNTING_FACTOR.railing),
+        vSouth: pct(YIELD_FACTOR.vertical.south),
+        vEastWest: pct(YIELD_FACTOR.vertical["east-west"]),
+        vNorth: pct(YIELD_FACTOR.vertical.north),
+        tEastWest: pct(YIELD_FACTOR.tilted["east-west"]),
+        tNorth: pct(YIELD_FACTOR.tilted.north),
       })
     }
   </p>
+
+  <p><a href={getRelativeLocaleUrl(locale, "guides/orientation")}>{g("orientGuideLink")} →</a></p>
 
   <h2>{g("rulesHeading")}</h2>
   <p class="muted">{g("rulesIntro", { date: formatDate(locale, RULES_CHECKED) })}</p>
