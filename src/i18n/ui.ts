@@ -7,6 +7,10 @@ const en = {
   "nav.guide": "How it works",
   "nav.disclosure": "Disclosure",
   "nav.language": "Language",
+  "guides.heading": "Guides",
+  "guides.lead": "Rules per country, batteries and how a kit works, summarised from official sources.",
+  "guides.more": "More guides",
+  "seo.appDescription": "Free quiz that recommends balcony solar kits and estimates yield, savings and payback for Germany, Austria and Spain.",
 
   "footer.affiliate": "We earn a commission from some links, at no extra cost to you.",
   "footer.amazon": "As an Amazon Associate I earn from qualifying purchases.",
@@ -96,6 +100,10 @@ const de: Record<UiKey, string> = {
   "nav.guide": "So funktioniert's",
   "nav.disclosure": "Transparenz",
   "nav.language": "Sprache",
+  "guides.heading": "Ratgeber",
+  "guides.lead": "Regeln je Land, Speicher und wie ein Balkonkraftwerk funktioniert, zusammengefasst aus offiziellen Quellen.",
+  "guides.more": "Weitere Ratgeber",
+  "seo.appDescription": "Kostenloses Quiz, das Balkonkraftwerke empfiehlt und Ertrag, Ersparnis und Amortisation für Deutschland, Österreich und Spanien schätzt.",
 
   "footer.affiliate": "Für einige Links erhalten wir eine Provision – für dich ohne Mehrkosten.",
   // amazon.de wording verified 2026-12-02: Teilnahmevereinbarung, "Partner-Status" (updated
@@ -186,6 +194,10 @@ const es: Record<UiKey, string> = {
   "nav.guide": "Cómo funciona",
   "nav.disclosure": "Transparencia",
   "nav.language": "Idioma",
+  "guides.heading": "Guías",
+  "guides.lead": "Normas por país, baterías y cómo funciona un kit, resumidas a partir de fuentes oficiales.",
+  "guides.more": "Más guías",
+  "seo.appDescription": "Test gratuito que recomienda kits solares de balcón y estima producción, ahorro y amortización en Alemania, Austria y España.",
 
   "footer.affiliate": "Recibimos una comisión por algunos enlaces, sin coste adicional para ti.",
   // Amazon.es wording verified 2026-12-02: Acuerdo Operativo cláusula 5 (updated 15 Oct 2025),

@@ -58,6 +58,7 @@ const en = {
   "rules.notSpecified": "not specified",
   rulesGermanyLink: "All rules for Germany in detail",
   rulesSpainLink: "All rules for Spain in detail",
+  rulesAustriaLink: "All rules for Austria in detail",
   batteryGuideLink: "Is a battery worth it? Costs, size and examples",
   cta: "Find the right kit for your balcony",
 };
@@ -118,6 +119,7 @@ const de: Record<GuideKey, string> = {
   "rules.notSpecified": "nicht festgelegt",
   rulesGermanyLink: "Alle Regeln für Deutschland im Detail",
   rulesSpainLink: "Alle Regeln für Spanien im Detail",
+  rulesAustriaLink: "Alle Regeln für Österreich im Detail",
   batteryGuideLink: "Lohnt sich ein Speicher? Kosten, Größe und Beispiele",
   cta: "Finde das passende Set für deinen Balkon",
 };
@@ -176,6 +178,7 @@ const es: Record<GuideKey, string> = {
   "rules.notSpecified": "no especificado",
   rulesGermanyLink: "Todas las normas de Alemania en detalle",
   rulesSpainLink: "Todas las normas de España en detalle",
+  rulesAustriaLink: "Todas las normas de Austria en detalle",
   batteryGuideLink: "¿Merece la pena una batería? Costes, tamaño y ejemplos",
   cta: "Encuentra el kit adecuado para tu balcón",
 };

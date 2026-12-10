@@ -13,8 +13,8 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 | Country rules verified | ✅ Verified 2026-12-01 (`docs/RESEARCH.md`), open questions for AT and ES |
 | Affiliate programs | 🟡 **Amazon.es** (`solarbalcon-21`, 5 kits) and **amazon.de** (`solarbalcon01-21`, 10 kits, DE + AT) joined; Awin/ADCELL not applied |
 | Legal notice and privacy policy | ✅ Live at `/[lang]/legal-notice/` and `/[lang]/privacy/` (texts not yet reviewed by a professional) |
-| SEO guide pages | 🟡 3: German rules (`guides/germany-rules`), Spain rules (`guides/spain-rules`), battery (`guides/battery`) |
-| SEO basics | ✅ Sitemap, `robots.txt`, canonical + `x-default`; sitemap submitted in Google Search Console (Domain property, 2026-12-02) |
+| SEO guide pages | 🟡 4: German rules, Austria rules, Spain rules, battery (`guides/*`, registry in `src/lib/guides.ts`) |
+| SEO basics | ✅ Sitemap, `robots.txt`, canonical + `x-default`, Open Graph tags, JSON-LD (WebSite/WebApplication on home, Article + BreadcrumbList on guides), guide list on home and under each guide; sitemap submitted in Google Search Console (Domain property, 2026-12-02). Few impressions, no clicks as of 2026-12-10 (site ~8 days old) |
 | Automated checks | ✅ `pnpm test` (internal links, every build), live smoke test after deploy, weekly external-link workflow; weekly AI product recheck (`recheck-products` skill, desktop scheduled task, opens PRs) |
 | Hosting and domain | ✅ **Live at https://solarbalcon.com** (Cloudflare Registrar + Worker custom domain in `wrangler.jsonc`), auto-deploy on push to `main`. `www` not attached yet |
 | Analytics and click tracking | ❌ Not set up |
@@ -22,6 +22,7 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 
 ## Next steps (ordered)
 
+0. **SEO (started 2026-12-10):** check Search Console indexing (Pages report, request indexing for home + guides) and note real queries; write Spanish long-tail guides (e.g. comunidad de vecinos, legalizar kit de balcón) and DE long-tail (Mietwohnung, Anmeldung step by step); Bing Webmaster Tools; honest forum answers for first backlinks.
 1. **Join Awin** (needs the operator details for the legal pages, see 2): apply to EcoFlow ES (merchant 59181) and Sunshare, then paste each deep-link template into `data/affiliate-merchants.yaml` so `ecoflow-es` offers become tracked links. Check Zendure and Indevolt on Awin while there. Also ADCELL (MyVoltaics 6 %, Tepto, Sicatron).
 2. Have the legal texts reviewed; ask a gestor about registering the activity in Spain (`docs/APPLICATION-KIT.md` has the application texts).
 3. **Austria gap:** no kit with battery **and** railing mount, so that quiz combination shows nothing. Candidates: Zendure SolarFlow 800 Pro 2 (zendure.de, AT store; read specs in a rendered page, not the raw HTML), Anker SOLIX, Yuma.
@@ -35,6 +36,14 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 11. Later: email list for price-drop alerts (specialist shops only); installer lead generation (€50–150/lead, unverified). Switzerland only with a Swiss shop that has a program.
 
 ## Sessions
+
+### 2026-12-10 (19): SEO basics and Austria rules guide
+
+- Reason: Search Console shows few impressions and no clicks ~8 days after launch.
+- Base layout: optional `jsonLd` prop and Open Graph tags (`og:type/site_name/title/description/url/locale`). New `src/lib/seo.ts`: `homeLd()` (WebSite + free WebApplication) and `articleLd()` (Article + BreadcrumbList). No ratings or reviews in structured data.
+- New `src/lib/guides.ts` registry (slug, text, last-updated date; pages read `UPDATED` from it) and `src/components/GuideList.astro`: "Guides" section on the quiz page, "More guides" under every guide. How-it-works links the Austria guide.
+- New guide `guides/austria-rules` (en/de/es, text in `src/i18n/guides/austria-rules.ts`): sources re-read 2026-12-10: E-Control FAQ PDF, oesterreich.gv.at (updated 01.10.2026), WKO (13.09.2024). Presents the "below 800 W" vs "max 800 W" wording and the socket-vs-fixed-connection conflict openly; batteries, subsidies, building rules left out (not in the sources).
+- Verified: `pnpm check` (0 errors), `pnpm build` (29 pages), `pnpm test` (392 internal links, 27 sitemap URLs OK); JSON-LD parses and OG tags present in built HTML. Not checked: visual rendering in a browser, Google Rich Results Test (needs the live URL).
 
 ### 2026-12-02 (18): kits from shops with affiliate programs
 

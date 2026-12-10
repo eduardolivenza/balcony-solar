@@ -2,6 +2,7 @@
 import { getRelativeLocaleUrl } from "astro:i18n";
 import Base from "../../layouts/Base.astro";
 import KitDiagram from "../../components/KitDiagram.astro";
+import { articleLd } from "../../lib/seo";
 import { locales, type Locale } from "../../i18n/locales";
 import { useGuide } from "../../i18n/guide";
 import { countryName, formatDate, formatNumber } from "../../i18n/utils";
@@ -27,7 +28,13 @@ const RULES_CHECKED = "2026-12-01";
 const steps = [1, 2, 3, 4, 5, 6] as const;
 ---
 
-<Base locale={locale} path="how-it-works" title={g("title")} description={g("description")}>
+<Base
+  locale={locale}
+  path="how-it-works"
+  title={g("title")}
+  description={g("description")}
+  jsonLd={articleLd(locale, "how-it-works", { headline: g("h1"), description: g("description"), updated: RULES_CHECKED })}
+>
   <h1>{g("h1")}</h1>
   <p class="lead">{g("intro")}</p>
 
@@ -109,6 +116,7 @@ const steps = [1, 2, 3, 4, 5, 6] as const;
   </div>
   <ul class="guide-links">
     <li><a href={getRelativeLocaleUrl(locale, "guides/germany-rules")}>{g("rulesGermanyLink")} →</a></li>
+    <li><a href={getRelativeLocaleUrl(locale, "guides/austria-rules")}>{g("rulesAustriaLink")} →</a></li>
     <li><a href={getRelativeLocaleUrl(locale, "guides/spain-rules")}>{g("rulesSpainLink")} →</a></li>
   </ul>
 

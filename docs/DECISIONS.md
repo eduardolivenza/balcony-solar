@@ -93,3 +93,9 @@ Format: date · decision · why · alternatives considered. Add new entries at t
 ## 2026-12-02 · New kits come from shops with a live affiliate program first
 **Why:** so far only Amazon pays. Specialist programs pay more (5–10 %) with longer cookies, and most of the live ones run on **Awin** (EcoFlow ES, Sunshare; Zendure, Indevolt reportedly). Kits from shops without a program are added only to fill a real gap (e.g. Solakon onBasic for an Austrian railing kit). Program status is checked on the shop or network page before relying on it (status table in `docs/AFFILIATE-PROGRAMS.md`); Solakon's Awin profile and balkonkraftwerk-shop.at's program turned out to be gone.
 **Consequence:** joining Awin is the top revenue task. Until a network is joined, offers with `merchant:` link plainly.
+
+### 2026-12-10 · Structured data without ratings; Austria guide shows the connection conflict
+
+- **Decision:** JSON-LD only describes what is on the page (WebSite, free WebApplication, Article, BreadcrumbList). No `Review`, `AggregateRating` or `Product` markup. The Austria guide presents the E-Control and WKO positions on socket vs fixed connection side by side and recommends an electrician, instead of picking one.
+- **Why:** we haven't tested anything and Amazon forbids showing ratings (hard rules 2 and 6); fake review markup also risks a Google manual action. On the connection question, the official sources disagree.
+- **Alternatives:** FAQPage markup (Google shows FAQ rich results almost only for government/health sites since 2023, so it isn't worth it, unverified, from training); stating "plug-in is allowed" (contradicts WKO).
