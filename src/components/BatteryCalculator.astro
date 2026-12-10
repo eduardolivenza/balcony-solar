@@ -1,0 +1,230 @@
+---
+// Battery calculator in the battery guide: the same kit with and without a battery.
+// Production uses the quiz model (PVGIS YIELD_FACTOR, inverter cap of estimate()); the share used
+// at home comes from SELF_USE_POINTS (ADAC/HTW example). Default extra price: ADAC example
+// (350 € without, 950 € with a 2 kWh battery). Runs in the browser; nothing is sent anywhere.
+import { defaultCountry, intlTag, type Locale } from "../i18n/locales";
+import { countryName, useTranslations } from "../i18n/utils";
+import { battery } from "../i18n/guides/battery";
+import { countryCodes } from "../lib/country";
+import { getCountries } from "../lib/data";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const c = battery[locale].calculator;
+const countries = await getCountries();
+const start = defaultCountry[locale];
+const data = Object.fromEntries(
+  countryCodes.map((code) => [
+    code,
+    { yieldPerKwp: countries[code].yieldPerKwp, price: countries[code].defaultPricePerKwh, currency: countries[code].currency },
+  ]),
+);
+const texts = { gain: c.gain, payback: c.payback, lifetime: c.lifetime, noGain: c.noGain };
+---
+
+<form class="bcalc" data-locale={locale} data-tag={intlTag[locale]} data-countries={JSON.stringify(data)} data-texts={JSON.stringify(texts)}>
+  <div class="bgrid">
+    <label>
+      <span>{c.country}</span>
+      <select name="country">
+        {countryCodes.map((code) => <option value={code} selected={code === start}>{countryName(locale, code)}</option>)}
+      </select>
+    </label>
+    <label>
+      <span>{c.modules}</span>
+      <input name="wp" type="number" min="300" max="2000" step="10" value="880" inputmode="numeric" />
+    </label>
+    <label>
+      <span>{c.direction}</span>
+      <select name="orientation">
+        <option value="south">{t("orientation.south")}</option>
+        <option value="east-west">{t("orientation.east-west")}</option>
+        <option value="north">{t("orientation.north")}</option>
+      </select>
+    </label>
+    <label>
+      <span>{c.mounting}</span>
+      <select name="tilt">
+        <option value="vertical">{c.vertical}</option>
+        <option value="tilted">{c.tilted}</option>
+      </select>
+    </label>
+    <label>
+      <span>{c.consumption}</span>
+      <input name="kwh" type="number" min="500" max="8000" step="100" value="2400" inputmode="numeric" />
+    </label>
+    <label>
+      <span>{c.price}</span>
+      <input name="price" type="number" min="0.05" max="1" step="0.01" value={countries[start].defaultPricePerKwh} inputmode="decimal" />
+    </label>
+    <label>
+      <span>{c.extra}</span>
+      <input name="extra" type="number" min="0" max="5000" step="10" value="600" inputmode="numeric" />
+    </label>
+  </div>
+
+  <div class="bout" aria-live="polite">
+    <table>
+      <caption>{c.caption}</caption>
+      <thead>
+        <tr>
+          <td></td>
+          <th scope="col" class="num">{c.without}</th>
+          <th scope="col" class="num">{c.with}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">{c.production}</th><td class="num" data-out="prod0"></td><td class="num" data-out="prod1"></td></tr>
+        <tr><th scope="row">{c.used}</th><td class="num" data-out="used0"></td><td class="num" data-out="used1"></td></tr>
+        <tr><th scope="row">{c.savings}</th><td class="num" data-out="save0"></td><td class="num" data-out="save1"></td></tr>
+      </tbody>
+    </table>
+    <p class="bverdict" data-out="verdict"></p>
+    <p><a data-out="quiz" href={`/${locale}/`}>{c.quizLink} →</a></p>
+  </div>
+</form>
+
+<script>
+  import { selfUseShare, YIELD_FACTOR, type Orientation } from "../lib/estimate";
+  import { encodeAnswers, LIMITS } from "../lib/share";
+  import type { CountryCode } from "../lib/country";
+
+  type CountryData = Record<CountryCode, { yieldPerKwp: number; price: number; currency: string }>;
+  const INVERTER_W = 800; // same cap as estimate(): modules above 1.25 × inverter add nothing
+
+  for (const form of document.querySelectorAll<HTMLFormElement>("form.bcalc")) {
+    const countries = JSON.parse(form.dataset.countries!) as CountryData;
+    const texts = JSON.parse(form.dataset.texts!) as Record<"gain" | "payback" | "lifetime" | "noGain", string>;
+    const tag = form.dataset.tag!;
+    const locale = form.dataset.locale!;
+    const out = (k: string) => form.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
+    const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? "");
+    const num = (name: string, min: number, max: number, fallback: number) => {
+      const v = Number((form.elements.namedItem(name) as HTMLInputElement).value);
+      return Number.isFinite(v) && v > 0 ? Math.min(max, Math.max(min, v)) : fallback;
+    };
+
+    const update = () => {
+      const d = new FormData(form);
+      const code = d.get("country") as CountryCode;
+      const c = countries[code];
+      const nf = (v: number, digits = 0) => new Intl.NumberFormat(tag, { maximumFractionDigits: digits }).format(v);
+      const money = (v: number) =>
+        new Intl.NumberFormat(tag, { style: "currency", currency: c.currency, maximumFractionDigits: 0 }).format(v);
+      const orientation = d.get("orientation") as Orientation;
+      const tilt = d.get("tilt") as "vertical" | "tilted";
+      const wp = num("wp", 300, 2000, 880);
+      const kwh = num("kwh", 500, 8000, 2400);
+      const price = num("price", 0.05, 1, c.price);
+      const extraRaw = Number((form.elements.namedItem("extra") as HTMLInputElement).value);
+      const extra = Number.isFinite(extraRaw) && extraRaw >= 0 ? extraRaw : 600;
+
+      const prod = (Math.min(wp, INVERTER_W * 1.25) / 1000) * c.yieldPerKwp * YIELD_FACTOR[tilt][orientation];
+      const [s0, s1] = [false, true].map((b) => {
+        const used = Math.min(prod * selfUseShare(prod, kwh, b), kwh);
+        return { used, save: used * price };
+      });
+      for (const i of [0, 1]) {
+        const s = i ? s1 : s0;
+        out(`prod${i}`).textContent = `${nf(prod)} kWh`;
+        out(`used${i}`).textContent = `${nf(s.used)} kWh (${nf((s.used / prod) * 100)} %)`;
+        out(`save${i}`).textContent = money(s.save);
+      }
+      const gain = s1.save - s0.save;
+      if (gain < 5) {
+        out("verdict").textContent = texts.noGain;
+      } else {
+        const years = extra / gain;
+        out("verdict").textContent = [
+          fill(texts.gain, { amount: money(gain) }),
+          fill(texts.payback, { extra: money(extra), years: nf(years, 1) }),
+          ...(years > 10 ? [texts.lifetime] : []),
+        ].join(" ");
+      }
+      const answers = encodeAnswers({
+        country: code,
+        orientation,
+        mounting: tilt === "vertical" ? "railing" : "ground",
+        annualConsumptionKwh: Math.round(kwh / LIMITS.consumption.step) * LIMITS.consumption.step,
+        budget: LIMITS.budget.max,
+        wantsBattery: true,
+      });
+      out("quiz").setAttribute("href", `/${locale}/#${answers}`);
+    };
+
+    // A new country brings its typical electricity price.
+    const countrySelect = form.elements.namedItem("country") as HTMLSelectElement;
+    countrySelect.addEventListener("change", () => {
+      const code = countrySelect.value as CountryCode;
+      (form.elements.namedItem("price") as HTMLInputElement).value = String(countries[code].price);
+    });
+    form.addEventListener("input", update);
+    form.addEventListener("change", update);
+    form.addEventListener("submit", (e) => e.preventDefault());
+    update();
+  }
+</script>
+
+<style>
+  .bcalc {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px;
+    margin: 16px 0 24px;
+  }
+  .bgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px 16px;
+  }
+  .bgrid label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+  .bgrid input,
+  .bgrid select {
+    font: inherit;
+    font-weight: 400;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--fg);
+    min-height: 44px;
+  }
+  .bout {
+    margin-top: 16px;
+  }
+  .bout table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  .bout caption {
+    text-align: left;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .bout th,
+  .bout td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  .bout .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .bverdict {
+    font-weight: 600;
+    margin: 14px 0 6px;
+  }
+</style>

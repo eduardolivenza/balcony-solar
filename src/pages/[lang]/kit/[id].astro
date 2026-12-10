@@ -1,0 +1,360 @@
+---
+// One page per kit (/de/kit/<product id>/): specifications, offers, estimated yield and payback
+// per country and direction, monthly yield, pros and cons. Generated from data/products/*.yaml;
+// estimates use estimate() (same maths as the quiz). Amazon offers show no price (Amazon policy);
+// affiliate links use rel="sponsored nofollow noopener". Text in src/i18n/kit.ts.
+import { getRelativeLocaleUrl } from "astro:i18n";
+import Base from "../../../layouts/Base.astro";
+import { intlTag, locales, type Locale } from "../../../i18n/locales";
+import { countryName, formatDate, formatMoney, formatNumber, useTranslations } from "../../../i18n/utils";
+import { useKit } from "../../../i18n/kit";
+import { kitsSlug } from "../../../i18n/kits";
+import { getCountries, getProducts } from "../../../lib/data";
+import { estimate, MOUNTING_TILT, type Orientation } from "../../../lib/estimate";
+import { designMount, kitCountries, kitPath, kitSpecs } from "../../../lib/kit";
+import { monthlyYield } from "../../../lib/monthly";
+import { monthChart } from "../../../lib/month-chart";
+import { articleLd } from "../../../lib/seo";
+import { icons } from "../../../lib/icons";
+import type { Product } from "../../../lib/product";
+
+export async function getStaticPaths() {
+  const products = await getProducts();
+  return locales.flatMap((lang) => products.map((p) => ({ params: { lang, id: p.id }, props: { p } })));
+}
+
+const locale = Astro.params.lang as Locale;
+const { p } = Astro.props as { p: Product };
+const t = useTranslations(locale);
+const k = useKit(locale);
+const countries = await getCountries();
+const allProducts = await getProducts();
+const path = kitPath(p);
+const today = new Date().toISOString().slice(0, 10);
+const n = (v: number, d = 0) => formatNumber(locale, v, d);
+
+const codes = kitCountries(p);
+const countryList = new Intl.ListFormat(intlTag[locale], { type: "conjunction" }).format(
+  codes.map((c) => countryName(locale, c)),
+);
+const specs = kitSpecs(locale, p);
+const vars = { name: p.name, specs, countries: countryList };
+const title = k("title", vars);
+const description = k("description", vars);
+
+const CONSUMPTION = 2500;
+const mount = designMount(p.mounting);
+const tilt = MOUNTING_TILT[mount];
+const mountName = t(`mounting.${mount}`);
+// Mid-sentence: lower-case the first letter, except in German (nouns keep their capital).
+const mountLabel = `${locale === "de" ? mountName : mountName.charAt(0).toLowerCase() + mountName.slice(1)}, ${k(tilt)}`;
+const directions: { o: Orientation; label: string }[] = [
+  { o: "south", label: k("south") },
+  { o: "east-west", label: k("eastWest") },
+  { o: "north", label: k("north") },
+];
+
+const perCountry = codes.map((code) => {
+  const c = countries[code];
+  const offer = p.offers[code]!;
+  const money = (v: number) => formatMoney(locale, v, c.currency);
+  const rows = directions.map(({ o, label }) => {
+    const e = estimate(p, offer, c, {
+      country: code,
+      orientation: o,
+      mounting: mount,
+      annualConsumptionKwh: CONSUMPTION,
+      budget: Infinity,
+      wantsBattery: p.batteryKwh > 0,
+    });
+    return { label, e };
+  });
+  return {
+    code,
+    name: countryName(locale, code),
+    offer,
+    price:
+      offer.shop === "specialist"
+        ? k("priceChecked", { price: money(offer.price), date: formatDate(locale, offer.priceCheckedAt) })
+        : k("priceAtAmazon"),
+    shop: offer.shop === "amazon" ? "Amazon" : offer.shopName,
+    money,
+    rows,
+    count: allProducts.filter((x) => x.offers[code]).length,
+    priceKwh: formatMoney(locale, c.defaultPricePerKwh, c.currency, 2),
+  };
+});
+
+// Monthly chart for the first country, facing south.
+const first = perCountry[0];
+const chart = monthChart({
+  locale,
+  values: monthlyYield(first.rows[0].e.annualYieldKwh, first.code, tilt, "south"),
+  caption: k("monthlyCaption", { name: p.name, mounting: k(tilt), country: first.name }),
+  unit: "kWh",
+  tableLabel: t("chart.table"),
+  monthLabel: t("chart.month"),
+});
+const anyAmazon = perCountry.some((c) => c.offer.shop === "amazon");
+---
+
+<Base
+  locale={locale}
+  path={path}
+  title={title}
+  description={description}
+  jsonLd={articleLd(locale, path, { headline: p.name, description, updated: today })}
+>
+  <article>
+    <nav class="crumbs" aria-label={k("breadcrumb")}>
+      {k("breadcrumb")}:
+      {
+        perCountry.map((c, i) => (
+          <>
+            {i > 0 && " · "}
+            <a href={getRelativeLocaleUrl(locale, `kits/${kitsSlug[c.code]}`)}>{c.name}</a>
+          </>
+        ))
+      }
+    </nav>
+    <h1>{p.name}</h1>
+    <p class="lead">{k("lead", vars)}</p>
+
+    <h2>{k("specsHeading")}</h2>
+    <table class="specs">
+      <tbody>
+        <tr><th scope="row">{k("rowModules")}</th><td>{n(p.modulesWp)} Wp</td></tr>
+        <tr><th scope="row">{k("rowInverter")}</th><td>{n(p.inverterW)} W</td></tr>
+        <tr><th scope="row">{k("rowBattery")}</th><td>{p.batteryKwh > 0 ? `${n(p.batteryKwh, 2)} kWh` : k("noBattery")}</td></tr>
+        <tr>
+          <th scope="row">{k("rowMounting")}</th>
+          <td>{p.mounting.length ? p.mounting.map((m) => t(`mounting.${m}`)).join(", ") : k("noMounting")}</td>
+        </tr>
+        <tr><th scope="row">{k("rowCountries")}</th><td>{countryList}</td></tr>
+      </tbody>
+    </table>
+
+    <h2>{k("buyHeading")}</h2>
+    <ul class="offers">
+      {
+        perCountry.map((c) => (
+          <li class="offer">
+            <span class="offer-country">{c.name}</span>
+            <span class="offer-price">{c.price}</span>
+            <a class="shop" href={c.offer.url} rel="sponsored nofollow noopener" target="_blank">
+              {t("card.cta", { shop: c.shop })}
+              <span set:html={icons.external} />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    {
+      perCountry.map((c) => (
+        <section>
+          <h2>{k("estimateHeading", { country: c.name })}</h2>
+          <p class="note">{k("scenario", { mounting: mountLabel, consumption: n(CONSUMPTION), price: c.priceKwh })}</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">{k("colDirection")}</th>
+                  <th scope="col" class="num">{k("colYield")}</th>
+                  <th scope="col" class="num">{k("colSavings")}</th>
+                  <th scope="col" class="num">{k("colPayback")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {c.rows.map(({ label, e }) => (
+                  <tr>
+                    <th scope="row">{label}</th>
+                    <td class="num">{n(e.annualYieldKwh)}</td>
+                    <td class="num">{c.money(e.annualSavings)}</td>
+                    <td class="num">{e.paybackYears === null ? k("none") : k("years", { n: n(e.paybackYears, 1) })}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <a href={getRelativeLocaleUrl(locale, `kits/${kitsSlug[c.code]}`)}>
+              {k("compareLink", { count: c.count, country: c.name })} →
+            </a>
+          </p>
+        </section>
+      ))
+    }
+    {anyAmazon && <p class="muted">{k("paybackNote")}</p>}
+
+    <h2>{k("monthlyHeading")}</h2>
+    <Fragment set:html={chart} />
+    <p class="muted">{t("chart.monthlyNote")}</p>
+
+    <div class="proscons">
+      <div>
+        <h2>{t("card.pros")}</h2>
+        <ul class="pros">
+          {
+            p.pros[locale].map((i) => (
+              <li>
+                <span set:html={icons.check} />
+                <span>{i}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <h2>{t("card.cons")}</h2>
+        <ul class="cons">
+          {
+            p.cons[locale].map((i) => (
+              <li>
+                <span set:html={icons.minus} />
+                <span>{i}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    {
+      p.batteryKwh > 0 && (
+        <p>
+          <a href={getRelativeLocaleUrl(locale, "guides/battery") + "#calculator"}>{k("batteryLink")} →</a>
+        </p>
+      )
+    }
+
+    <p class="cta-wrap">
+      <a class="cta" href={`${getRelativeLocaleUrl(locale)}#c=${first.code}`}>{k("cta")}</a>
+    </p>
+  </article>
+</Base>
+
+<style>
+  h1,
+  h2 {
+    hyphens: auto;
+  }
+  .crumbs {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin-top: 4px;
+  }
+  .lead {
+    font-size: 1.1rem;
+  }
+  .note {
+    color: var(--muted);
+    font-size: 0.9rem;
+    border-left: 3px solid var(--accent);
+    padding-left: 10px;
+  }
+  .muted {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .specs th {
+    font-weight: 600;
+    padding-right: 24px;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    margin: 12px 0 8px;
+  }
+  table {
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .table-wrap table {
+    width: 100%;
+  }
+  th,
+  td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  thead .num {
+    white-space: normal;
+    hyphens: auto;
+  }
+  @media (max-width: 520px) {
+    .table-wrap th,
+    .table-wrap td {
+      padding: 6px 4px;
+      font-size: 0.88rem;
+    }
+  }
+  .offers {
+    list-style: none;
+    padding: 0;
+  }
+  .offer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin-bottom: 10px;
+  }
+  .offer-country {
+    font-weight: 700;
+    min-width: 7rem;
+  }
+  .offer-price {
+    color: var(--muted);
+    flex: 1;
+  }
+  .shop {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+  }
+  .proscons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 8px 24px;
+  }
+  .proscons ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .proscons li {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .pros :global(.icon) {
+    color: var(--good);
+  }
+  .cons :global(.icon) {
+    color: var(--warn);
+  }
+  .cta-wrap {
+    margin: 32px 0;
+  }
+  .cta {
+    font-weight: 700;
+    background: var(--accent);
+    color: #1d1d1b;
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-decoration: none;
+    display: inline-block;
+  }
+</style>

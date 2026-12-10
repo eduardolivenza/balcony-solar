@@ -246,6 +246,7 @@ const mountings = ["railing", "wall", "ground", "flat-roof"] as const;
           <div><h4>${esc(t("card.cons"))}</h4>${list(p.cons[locale], "cons", icons.minus)}</div>
         </div>
         <a class="cta" href="${esc(o.url)}" rel="sponsored nofollow noopener" target="_blank">${esc(t("card.cta", { shop }))}${icons.external}</a>
+        <p class="details"><a href="/${locale}/kit/${encodeURIComponent(p.id)}/">${esc(t("card.details"))} →</a></p>
       </article>`;
   }
 
@@ -358,6 +359,10 @@ const mountings = ["railing", "wall", "ground", "flat-roof"] as const;
 </script>
 
 <style>
+  #results :global(.details) {
+    margin: 12px 0 0;
+    font-size: 0.92rem;
+  }
   #results :global(.share) {
     display: flex;
     flex-wrap: wrap;
