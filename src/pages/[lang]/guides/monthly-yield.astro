@@ -1,0 +1,247 @@
+---
+// Guide: yield per month and in winter. Text: src/i18n/guides/monthly-yield.ts.
+// Numbers: PVGIS monthly data (src/lib/monthly.ts); charts from src/lib/month-chart.ts.
+import { getRelativeLocaleUrl } from "astro:i18n";
+import Base from "../../../layouts/Base.astro";
+import GuideList from "../../../components/GuideList.astro";
+import { guideHead } from "../../../lib/guides";
+import { articleLd } from "../../../lib/seo";
+import { locales, type Locale } from "../../../i18n/locales";
+import { countryName, fill, formatDate, formatNumber, useTranslations } from "../../../i18n/utils";
+import { monthlyYieldGuide, sectionIds } from "../../../i18n/guides/monthly-yield";
+import { CITY_MONTHLY, MONTHLY_SHARE } from "../../../lib/monthly";
+import { monthChart } from "../../../lib/month-chart";
+import { countryCodes } from "../../../lib/country";
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const g = monthlyYieldGuide[locale];
+const head = guideHead(locale, "monthly-yield");
+const UPDATED = head.updated;
+
+const n = (v: number) => formatNumber(locale, Math.round(v));
+const KWP = 0.8;
+const DEC = 11;
+const JUN = 5;
+// October–March share of the year, in %.
+const winter = (m: readonly number[]) => [0, 1, 2, 9, 10, 11].reduce((s, i) => s + m[i], 0);
+
+// Example: Spanish readers get Spain/Madrid, everyone else Germany/Berlin.
+const exCode = locale === "es" ? "ES" : "DE";
+const city = (name: string) => CITY_MONTHLY.find((c) => c.city === name)!;
+const ex = city(exCode === "ES" ? "Madrid" : "Berlin");
+const madrid = city("Madrid");
+const share = MONTHLY_SHARE[exCode];
+const vars = {
+  country: countryName(locale, exCode),
+  exCity: g.cities[ex.city],
+  exWp: n(KWP * 1000),
+  exDec: n(ex.vertical[DEC] * KWP),
+  exJun: n(ex.vertical[JUN] * KWP),
+  exDecT: n(ex.tilted[DEC] * KWP),
+  exJunT: n(ex.tilted[JUN] * KWP),
+  vWinter: n(winter(share.vertical.south)),
+  tWinter: n(winter(share.tilted.south)),
+  ewWinter: n(winter(share.vertical["east-west"])),
+  nWinter: n(winter(share.vertical.north)),
+  madDec: n(madrid.vertical[DEC] * KWP),
+  madJun: n(madrid.vertical[JUN] * KWP),
+};
+const f = (text: string) => fill(text, vars);
+
+const chartCities = locale === "es" ? ["Madrid", "Berlin", "Vienna"] : ["Berlin", "Vienna", "Madrid"];
+const charts = chartCities.map((name) => {
+  const c = city(name);
+  const v = c.vertical.map((x) => x * KWP);
+  const t = c.tilted.map((x) => x * KWP);
+  const scaleMax = Math.round(Math.max(...v, ...t));
+  const opts = { locale, unit: "kWh", scaleMax, tableLabel: g.chartTable, monthLabel: g.chartMonth };
+  return [
+    monthChart({ ...opts, values: v, caption: fill(g.charts.vertical, { city: g.cities[name] }) }),
+    monthChart({ ...opts, values: t, caption: fill(g.charts.tilted, { city: g.cities[name] }) }),
+  ];
+});
+
+const order = locale === "es" ? (["ES", "DE", "AT"] as const) : countryCodes;
+const groups = order.map((code) => ({ code, rows: CITY_MONTHLY.filter((c) => c.country === code) }));
+---
+
+<Base
+  locale={locale}
+  path="guides/monthly-yield"
+  title={head.title}
+  description={head.description}
+  jsonLd={articleLd(locale, "guides/monthly-yield", { headline: head.h1, description: head.description, updated: UPDATED })}
+>
+  <article>
+    <h1>{head.h1}</h1>
+    <p class="lead">{f(g.lead)}</p>
+    <p class="note">{g.disclaimer}</p>
+
+    {
+      sectionIds.map((id) => (
+        <section id={id}>
+          <h2>{f(g.sections[id].h)}</h2>
+          {g.sections[id].p.map((p) => (
+            <p>{f(p)}</p>
+          ))}
+          {id === "vertical" && (
+            <p>
+              <a href={getRelativeLocaleUrl(locale, "guides/orientation")}>{g.orientationLink} →</a>
+            </p>
+          )}
+        </section>
+      ))
+    }
+
+    <section id="charts">
+      <h2>{g.charts.h}</h2>
+      <p>{f(g.charts.intro)}</p>
+      {
+        charts.map(([v, t]) => (
+          <div class="pair">
+            <div set:html={v} />
+            <div set:html={t} />
+          </div>
+        ))
+      }
+    </section>
+
+    <section id="cities">
+      <h2>{g.table.h}</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>{f(g.table.caption)}</caption>
+          <thead>
+            <tr>
+              <th>{g.table.city}</th>
+              <th class="num">{g.table.verticalDec}</th>
+              <th class="num">{g.table.verticalJun}</th>
+              <th class="num">{g.table.tiltedDec}</th>
+              <th class="num">{g.table.tiltedJun}</th>
+            </tr>
+          </thead>
+          {groups.map((grp) => (
+            <tbody>
+              <tr class="group">
+                <th colspan="5">{countryName(locale, grp.code)}</th>
+              </tr>
+              {grp.rows.map((c) => (
+                <tr>
+                  <td>{g.cities[c.city]}</td>
+                  <td class="num">{n(c.vertical[DEC] * KWP)}</td>
+                  <td class="num">{n(c.vertical[JUN] * KWP)}</td>
+                  <td class="num">{n(c.tilted[DEC] * KWP)}</td>
+                  <td class="num">{n(c.tilted[JUN] * KWP)}</td>
+                </tr>
+              ))}
+            </tbody>
+          ))}
+        </table>
+      </div>
+    </section>
+
+    <p class="cta-wrap">
+      <a class="cta" href={getRelativeLocaleUrl(locale)}>{g.cta}</a>
+    </p>
+
+    <GuideList locale={locale} current="monthly-yield" heading={useTranslations(locale)("guides.more")} />
+
+    <h2>{g.sourcesHeading}</h2>
+    <ul class="sources">
+      <li>
+        <a href="https://re.jrc.ec.europa.eu/pvg_tools/en/" rel="noopener" target="_blank">{g.sources.pvgis}</a>
+      </li>
+    </ul>
+    <p class="muted">{fill(g.updated, { date: formatDate(locale, UPDATED) })}</p>
+  </article>
+</Base>
+
+<style>
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 24px;
+  }
+  @media (max-width: 620px) {
+    .pair {
+      grid-template-columns: 1fr;
+    }
+  }
+  h1,
+  h2 {
+    hyphens: auto;
+  }
+  .lead {
+    font-size: 1.1rem;
+  }
+  .note {
+    color: var(--muted);
+    font-size: 0.9rem;
+    border-left: 3px solid var(--accent);
+    padding-left: 10px;
+  }
+  .muted {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .checklist {
+    padding-left: 1.4rem;
+  }
+  .checklist li {
+    margin-bottom: 6px;
+  }
+  .sources {
+    padding-left: 1.2rem;
+    font-size: 0.92rem;
+  }
+  .sources a {
+    overflow-wrap: anywhere;
+  }
+  .cta-wrap {
+    margin: 32px 0;
+  }
+  .cta {
+    font-weight: 700;
+    background: var(--accent);
+    color: #1d1d1b;
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    margin: 16px 0;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.95rem;
+  }
+  caption {
+    text-align: left;
+    font-weight: 700;
+    padding-bottom: 6px;
+  }
+  th,
+  td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .group th {
+    background: var(--bg-band);
+    font-size: 0.85rem;
+  }
+  .muted-cell {
+    color: var(--muted);
+  }
+</style>

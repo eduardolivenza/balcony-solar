@@ -132,8 +132,10 @@ const mountings = ["railing", "wall", "ground", "flat-roof"] as const;
 </Base>
 
 <script>
-  import { recommend, type Estimate, type QuizAnswers } from "../../lib/estimate";
+  import { MOUNTING_TILT, recommend, type Estimate, type QuizAnswers } from "../../lib/estimate";
   import { decodeAnswers, encodeAnswers } from "../../lib/share";
+  import { monthlyYield } from "../../lib/monthly";
+  import { monthChart } from "../../lib/month-chart";
   import type { Country, CountryCode } from "../../lib/country";
   import type { Product } from "../../lib/product";
   import { icons } from "../../lib/icons";
@@ -169,7 +171,19 @@ const mountings = ["railing", "wall", "ground", "flat-roof"] as const;
   form.addEventListener("input", updateOutputs);
   updateOutputs();
 
-  function card(r: Estimate, currency: string, badges: string[]): string {
+  /** Monthly split of the estimate; shown on the first card only, to keep the list short. */
+  function monthly(r: Estimate, a: QuizAnswers): string {
+    return `<div class="monthly">${monthChart({
+      locale,
+      values: monthlyYield(r.annualYieldKwh, a.country, MOUNTING_TILT[a.mounting], a.orientation),
+      caption: t("chart.monthlyCaption"),
+      unit: "kWh",
+      tableLabel: t("chart.table"),
+      monthLabel: t("chart.month"),
+    })}<p class="muted small">${esc(t("chart.monthlyNote"))}</p></div>`;
+  }
+
+  function card(r: Estimate, currency: string, badges: string[], extra = ""): string {
     const p = r.product;
     const o = r.offer;
     const shop = o.shop === "amazon" ? "Amazon" : o.shopName;
@@ -226,6 +240,7 @@ const mountings = ["railing", "wall", "ground", "flat-roof"] as const;
         </dl>
         ${bar}
         ${priceNote}
+        ${extra}
         <div class="proscons">
           <div><h4>${esc(t("card.pros"))}</h4>${list(p.pros[locale], "pros", icons.check)}</div>
           <div><h4>${esc(t("card.cons"))}</h4>${list(p.cons[locale], "cons", icons.minus)}</div>
@@ -315,7 +330,9 @@ const mountings = ["railing", "wall", "ground", "flat-roof"] as const;
         `<h2>${esc(t("results.heading"))}</h2>
          ${shareBar()}
          <p class="notice">${icons.info}<span>${esc(rule)} ${esc(country.notes[locale])}</span></p>` +
-        top.map((r, i) => card(r, country.currency, badgesFor(r, i === 0 && bestIsPriced))).join("") +
+        top
+          .map((r, i) => card(r, country.currency, badgesFor(r, i === 0 && bestIsPriced), i === 0 ? monthly(r, answers) : ""))
+          .join("") +
         (amazon.length
           ? `<h2>${esc(t("results.amazonHeading"))}</h2>
              <p class="muted">${esc(t("results.amazonNote"))}</p>` +

@@ -92,6 +92,19 @@ Source: PVGIS 5.3 API (EU JRC), `PVcalc`, `peakpower=1`, `loss=14`, SARAH3 2005�
 
 Averages relative to each city's optimum: 90° south 0.69 (0.64–0.73), east/west 0.48 (0.45–0.50), north 0.15 (0.12–0.19); 60° 0.95 / 0.67 / 0.30; 35° 1.00 / 0.78 / 0.50. These replace the old unverified factors (south 1 / east-west 0.8 / north 0.5 × railing 0.75 / ground 0.95) as `YIELD_FACTOR` in `src/lib/estimate.ts`. Effect: vertical east/west estimates drop from 60 % to 48 % of ideal, vertical north from 38 % to 15 %, vertical south from 75 % to 69 %; tilted south rises from 95 % to 100 %. Not modelled: shade, tilt brackets on railings.
 
+## Monthly yield (PVGIS, 2026-12-10)
+
+Same API and settings as above (`PVcalc`, SARAH3 2005–2023, `loss=14`, `peakpower=1`), monthly `E_m` for 90° and 35° × south/east/west/north in the same 11 cities; coordinates in `src/lib/monthly.ts`. Annual totals match the orientation table within ~1 % (slightly different city-centre coordinates). Used as shares (% of the year per month) so the quiz's annual estimate is only redistributed, not changed.
+
+| Share of the year in Oct–Mar | DE | AT | ES |
+|---|---|---|---|
+| 90° south | 42 % | 50 % | 59 % |
+| 35° south | 31 % | 38 % | 42 % |
+| 90° east/west | 26 % | 32 % | 36 % |
+| 90° north | 21 % | 25 % | 28 % |
+
+Notable: 90° south in Spain produces more in winter than in summer (Madrid per kWp: Dec 110, Jun 55 kWh). Not modelled: snow, year-to-year variation.
+
 ## Ownership and tenancy law (read 2026-12-10)
 
 | Country | Rule | Source | Confidence |
@@ -160,11 +173,14 @@ Source URLs are in each YAML file.
 
 ### Not included (gaps; fill by hand)
 
+**Shopify shops (Zendure, Solakon, Yuma) block automated product-page requests** (HTTP 429 `local_rate_limited` with a "web-bot-auth" signature requirement), so their product pages can only be read in a real browser; homepages, policies and sitemaps still load.
+
 | Kit | Shop / price seen | Missing or conflicting |
 |---|---|---|
 | Yuma x Anker 920 W + Solarbank 3 Pro (AT battery + railing search, 2026-12-10) | yuma.de, delivers to AT (shipping €89); railing option "2x Gitterbalkon" +90 €; DE price €1,159 at 0 % VAT | battery output "max. 1200 W" (above 800 W); AT price not readable (HTTP 429) |
-| Zendure SolarFlow 800 Pro sets (2026-12-10) | zendure.de / zendure.at | every page HTTP 429 / 500; Wp conflict 900 vs 1,170 unresolved. Retry in the built-in browser |
-| Solakon onPower / onPower Plus with storage (2026-12-10) | solakon.de (sitemap only) | HTTP 429 on all product pages; railing mount `halterung-balkon` exists |
+| Zendure SolarFlow 800 Pro / Pro 2 / Plus sets (rechecked 2026-12-10) | zendure.de, at.zendure.com homepage cards: e.g. AT "800 Pro 2 + 4*450W" €1,199, DE "800 Pro 2 + 4*515W" €1,099; 1.92 kWh, "800W bidirektionale AC-Leistung" | all 800-class sets "Ausverkauft" (DE and AT); mounting and VAT not readable. 1,170 Wp = "Wp Max" of 800 Plus + 2 × 450 W (nominal 900 Wp, "Max" ≈ 1.3 × nominal, probably bifacial gain) |
+| Solakon onPower (2026-12-10) | solakon.de homepage: "onPower 2000 Watt Balkonkraftwerk + 2,11 kWh Speicher 949,99 €"; Solakon ONE datasheet: AC 800 W / 800 VA, 2.11 kWh; ships to AT (€99.99, freight) | module count/power and mounting not stated for the set; no AT price. **onPower Plus rejected:** the shop's own guide says it "gilt nicht mehr als Balkonkraftwerk" (8 modules) |
+| Yuma sets with battery (2026-12-10) | yuma.de homepage (DE, 0 % VAT): Anker SB3 Pro, Jackery SolarVault 3 Pro, Hoymiles 4020 X, EcoFlow STREAM 5000 sets | stated output 1,200–3,000 W, no 800 W limit visible; AT prices not readable. Candidate to check by hand: "Yuma x Hoymiles 1000W mit HiBattery 1920 AC" |
 | priwatt (2026-12-10) | priwatt.de FAQ: "Aktuell ist eine Bestellung nach Österreich nicht möglich." | no AT delivery |
 | Anker Solarbank 3 Pro sets (2026-12-10) | ankersolix.com | "max. 1200 W" output |
 | Sunshare Glory (battery) and Ray kits | de.sunsharetek.com, e.g. Glory 2 kWh + 4 × 200 W €735–915, Ray 4 × 200 W €499 (2026-12-02) | ships only to Germany; grid output / microinverter rating only in PDF manuals (not readable here) |
