@@ -1,0 +1,33 @@
+# Source: https://www.amazon.de/dp/B0GT4SGJZ2 (Amazon listing, BaSBa SSG800-7930-Li, checked 2026-12-21)
+# Seller: BaSBa. In stock ("Nur noch 5 auf Lager") with Amazon's default delivery address (Germany)
+# on 2026-12-21; delivery to Austria not checked.
+# Lieferumfang per listing: 2 × 450 W bifacial glass-glass modules (JA Solar, n-type), Growatt NOAH 2000
+# storage (2,048 Wh LiFePO4, expandable to 8 kWh), Growatt 800 W micro-inverter with NA-Schutz,
+# 5 m mains cable, 2 × 5 m PV cables. Mounting: "optionales Halterungszubehör", none included.
+name: BaSBa 900 Wp mit Speicher, 2 × 450 W bifazial + Growatt NOAH 2000 2 kWh
+modulesWp: 900
+inverterW: 800 # Growatt micro-inverter 800 W
+batteryKwh: 2.048
+mounting: [] # mounting hardware optional, not included
+offers:
+  DE: { shop: amazon, url: "https://www.amazon.de/dp/B0GT4SGJZ2", merchant: amazon-de }
+pros:
+  en:
+    - "2 kWh battery (Growatt NOAH 2000), expandable to 8 kWh"
+    - "Bifacial glass-glass modules"
+  de:
+    - "2-kWh-Speicher (Growatt NOAH 2000), erweiterbar auf 8 kWh"
+    - "Bifaziale Glas-Glas-Module"
+  es:
+    - "Batería de 2 kWh (Growatt NOAH 2000), ampliable a 8 kWh"
+    - "Módulos bifaciales de vidrio-vidrio"
+cons:
+  en:
+    - "No mounting hardware included"
+    - "Sold by a third-party seller on Amazon"
+  de:
+    - "Keine Halterung enthalten"
+    - "Verkauf durch Drittanbieter auf Amazon"
+  es:
+    - "No incluye soporte"
+    - "Vendido por un vendedor externo en Amazon"

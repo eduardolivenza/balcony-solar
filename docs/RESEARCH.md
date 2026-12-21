@@ -154,10 +154,15 @@ Many sites blocked automated reading (HTTP 403/429), which explains most gaps.
 | DE | `solakon-1000-one-2-11-kwh` | Amazon | amazon.de B0HFGVN4TN; Solakon ONE 2.11 kWh, integrated 800 W hybrid inverter, no mount |
 | DE, AT | `protec-brusson-800-halterung` | Amazon | amazon.de B0DGPYXHR5; third-party seller; railing / wall / standing |
 | DE, AT | `vale-pro-set-900-hoymiles` | Amazon | amazon.de B0GVFXKZHB; seller VALE GmbH; Hoymiles HMS-800-2WB, no mount |
-| DE, AT | `solarway-920-deye` | Amazon | amazon.de B0CR8HHLXM; seller Solarway GmbH; Deye SUN-M80G4, no mount |
+| ~~DE, AT~~ removed | `solarway-920-deye` | Amazon | amazon.de B0CR8HHLXM: listing gone (Amazon 404 "Seite wurde nicht gefunden", 2026-12-21) |
 | DE, AT | `marstek-920-b2500d-2-24-kwh` | Amazon | amazon.de B0H33DGC1B; third-party seller; Marstek B2500D 2.24 kWh + M2-800; universal mounts (flat roof / wall / ground) |
 | DE, AT | `haier-880-hmk1p-800` | Amazon | amazon.de B0DJPMD5XF; sold by Amazon; 800 W, mount separate |
 | DE, AT | `beny-430-600-balkon` | Amazon | amazon.de B0DH1YL5PP; third-party seller; 1 × 430 W, 600 W, railing bracket |
+| DE | `basba-900-anker-solix-e1600` | Amazon | amazon.de B0GSS4VZW3; seller BaSBa; 2 × 450 W bifacial, Anker Solix E1600 1.6 kWh, HMS-800-2T; no mount (2026-12-21) |
+| DE | `basba-900-growatt-noah-2000` | Amazon | amazon.de B0GT4SGJZ2; seller BaSBa; 2 × 450 W bifacial, Growatt NOAH 2000 2.048 kWh, Growatt 800 W; no mount (2026-12-21) |
+| ES | `svan-800-2x410-balcon` | Amazon | amazon.es B0HR9SJG78; sold by Amazon; 2 × 410 W, 800 W, balcony railing mount (2026-12-21) |
+| ES | `robinsun-eco-500-465` | Amazon | amazon.es B0HTHB9KXW; seller Robinsun Energy; 1 × 465 Wp, Hoymiles HF-800-WB, railing mount (2026-12-21) |
+| ES | `robinsun-performance-500-485` | Amazon | amazon.es B0HTHFXKBT; seller Robinsun Energy; 1 × 485 Wp, Hoymiles HF-800-WB, railing mount (2026-12-21) |
 | AT | `solakon-onbasic-1000-balkon` | solakon.de | €419.99 (AT price) + €99.99 shipping; 2 × 500 W, Marstek 800 W, railing |
 | ES | `ecoflow-stream-1000-balcon-ecoflow-es` | EcoFlow ES €1,099 | lattice-railing mount; only in-stock variant; affiliate program |
 | ES | `ecoflow-stream-1000-fachada-ecoflow-es` | EcoFlow ES €799 | 90° facade mount; only in-stock variant; affiliate program |
@@ -168,6 +173,8 @@ Many sites blocked automated reading (HTTP 403/429), which explains most gaps.
 **amazon.de kits (checked 2026-12-02):** specs only from the Amazon listings (title, bullets, part numbers, "Lieferumfang"). Availability checked with delivery set to Berlin 10115 and to Austria: all five in stock for DE; only pro.tec available for AT (Solakon and Kleines Kraftwerk listings "Derzeit nicht verfügbar" for AT). No listing names the inverter model. Solakon kits are 1,000 Wp, above the 960 Wp Schuko note in `countries.yaml`.
 
 **More AT kits (checked 2026-12-02):** amazon.de searched with delivery set to Austria; each candidate rechecked with delivery to Berlin 10115. The five added amazon.de kits are in stock for both, so they carry DE and AT offers. All are ≤ 920 Wp (no Schuko con needed). Solakon onBasic on solakon.de: the Shopify product data with `?country=AT` gives Austrian prices (ohne Halterung €299.99, Balkon €419.99; Germany €249.99 / €349.99 at 0 % VAT); the product page names "1x Wechselrichter 800W (Marstek)". Shipping to AT €99.99 per set (shipping policy), shown as a con, not added to the price (same as other specialist offers).
+
+**More Amazon kits (checked 2026-12-21):** amazon.de and amazon.es searched; specs only from the listings (title, bullets, "Technische Daten" / "Componentes incluidos"). Only listings with an add-to-cart button and stock were added. amazon.de checked with Amazon's default (German) delivery address only: Austrian delivery not verified, so the two BaSBa kits have DE offers only. Not added: Offgridtec 860 W HMS-800W-2T with railing mount (B0BVB5X2RQ) and Sunshare Ray Lite with mount (B0FDVJXTHM), Marstek 900 W (B0HT61P8G1), BaSBa 900 Wp without battery (B0GS5ZR3FW): no add-to-cart button on 2026-12-21; Entratek 4 × 200 Wp "Beton Balkon Halterung" (B0GYCZPYTS): mount type unclear; Poolex 900 W TSUN (B0GR6GLP5M): "estructura" type not stated; DSK 405 W + Enphase IQ7+ (B096XHYM72): AC output not stated.
 
 Source URLs are in each YAML file.
 

@@ -1,0 +1,33 @@
+# Source: https://www.amazon.de/dp/B0GSS4VZW3 (Amazon listing, BaSBa SSG800-8133-Li, checked 2026-12-21)
+# Seller: BaSBa ("Versender / Verkäufer"). In stock ("Nur noch 5 auf Lager") with Amazon's default
+# delivery address (Germany) on 2026-12-21; delivery to Austria not checked.
+# Lieferumfang per listing: 2 × 450 W bifacial glass-glass modules, Anker Solix E1600 storage (1,600 Wh
+# LiFePO4), 800 W micro-inverter HMS-800-2T with NA-Schutz, 5 m Schuko cable, 2 × 10 m PV cables.
+# Mounting: "Optionales Montagematerial" only, none included.
+name: BaSBa 900 Wp mit Speicher, 2 × 450 W bifazial + Anker Solix E1600 1,6 kWh
+modulesWp: 900
+inverterW: 800 # HMS-800-2T
+batteryKwh: 1.6
+mounting: [] # mounting hardware optional, not included
+offers:
+  DE: { shop: amazon, url: "https://www.amazon.de/dp/B0GSS4VZW3", merchant: amazon-de }
+pros:
+  en:
+    - "1.6 kWh battery (Anker Solix E1600) stores daytime surplus for the evening"
+    - "Feed-in adjustable from 50 to 800 W in the app"
+  de:
+    - "1,6-kWh-Speicher (Anker Solix E1600) hebt Überschuss für den Abend auf"
+    - "Einspeisung in der App zwischen 50 und 800 W einstellbar"
+  es:
+    - "Batería de 1,6 kWh (Anker Solix E1600) que guarda el excedente para la noche"
+    - "Inyección ajustable entre 50 y 800 W desde la app"
+cons:
+  en:
+    - "No mounting hardware included"
+    - "Sold by a third-party seller on Amazon"
+  de:
+    - "Keine Halterung enthalten"
+    - "Verkauf durch Drittanbieter auf Amazon"
+  es:
+    - "No incluye soporte"
+    - "Vendido por un vendedor externo en Amazon"

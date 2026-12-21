@@ -9,11 +9,11 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 | Site skeleton (quiz, estimate, disclosure) | ✅ Done; visual redesign live (warm palette, hero, picture-tile quiz, richer result cards) |
 | Languages (de, en, es) and countries (DE, AT, ES; CH dropped 2026-12-02) | ✅ Done (Spanish texts and Amazon.es wording need a native/terms check) |
 | Amazon-compliant price display | ✅ Amazon offers show no price; mandatory notice in footer and disclosure |
-| Real product data | 🟡 27 real kits (DE 13 incl. 10 on amazon.de, ES 12 incl. 5 on amazon.es and 2 from EcoFlow ES, AT 8: 6 via amazon.de + Solakon shop + Anker SOLIX) |
+| Real product data | 🟡 31 real kits (DE 14 incl. 11 on amazon.de, ES 15 incl. 8 on amazon.es and 2 from EcoFlow ES, AT 7: 5 via amazon.de + Solakon shop + Anker SOLIX) |
 | Country rules verified | ✅ Verified 2026-12-01 (`docs/RESEARCH.md`), open questions for AT and ES |
-| Affiliate programs | 🟡 **Amazon.es** (`solarbalcon-21`, 5 kits) and **amazon.de** (`solarbalcon01-21`, 10 kits, DE + AT) joined; Awin/ADCELL not applied |
+| Affiliate programs | 🟡 **Amazon.es** (`solarbalcon-21`, 8 kits) and **amazon.de** (`solarbalcon01-21`, 11 kits, DE + AT) joined; Awin/ADCELL not applied |
 | Legal notice and privacy policy | ✅ Live at `/[lang]/legal-notice/` and `/[lang]/privacy/` (texts not yet reviewed by a professional) |
-| SEO guide pages | 🟡 105 city yield pages + city list, German grants guide, 81 kit pages (`/[lang]/kit/<id>/`), share images for all main pages, battery calculator; 8 guides (DE rules, DE tenants/WEG, AT rules, ES rules, ES comunidad/alquiler, battery, orientation, monthly yield), each with a house banner to the quiz and kits, + 3 kit comparison pages (`/[lang]/kits/germany|austria|spain/`); registry in `src/lib/guides.ts` |
+| SEO guide pages | 🟡 105 city yield pages + city list, German grants guide, 93 kit pages (`/[lang]/kit/<id>/`), share images for all main pages, battery calculator; 8 guides (DE rules, DE tenants/WEG, AT rules, ES rules, ES comunidad/alquiler, battery, orientation, monthly yield), each with a house banner to the quiz and kits, + 3 kit comparison pages (`/[lang]/kits/germany|austria|spain/`); registry in `src/lib/guides.ts` |
 | SEO basics | ✅ Sitemap, `robots.txt`, canonical + `x-default`, Open Graph tags, JSON-LD (WebSite/WebApplication on home, Article + BreadcrumbList on guides), guide list on home and under each guide; sitemap submitted in Google Search Console (Domain property, 2026-12-02). Few impressions, no clicks as of 2026-12-10 (site ~8 days old) |
 | Automated checks | ✅ `pnpm test` (internal links, every build), live smoke test after deploy, weekly external-link workflow; weekly AI product recheck (`recheck-products` skill, desktop scheduled task, opens PRs) |
 | Hosting and domain | ✅ **Live at https://solarbalcon.com** (Cloudflare Registrar + Worker custom domain in `wrangler.jsonc`), auto-deploy on push to `main`. `www` and `http` redirect to `https://solarbalcon.com` (one 301) |
@@ -37,6 +37,13 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 
 ## Sessions
 
+
+### 2026-12-21: external link check, more Amazon kits
+
+- Weekly "Check external links" workflow failed on false alarms: German government sites (gesetze-im-internet.de, bundesfinanzministerium.de, bonn.de) time out or 503 when all 88 URLs are fetched at once from GitHub runners. `checkExternal()` now checks max 8 hosts at once, one request per host, retries timeouts/5xx after 5 s and 15 s; only dead links (404/410, other 4xx, unknown host) fail the run, the rest are warnings (PR #31, merged).
+- Removed `solarway-920-deye`: amazon.de B0CR8HHLXM is gone (Amazon 404).
+- Added five Amazon kits (specs from the listings, details in RESEARCH): DE `basba-900-anker-solix-e1600` (1.6 kWh) and `basba-900-growatt-noah-2000` (2.048 kWh), both without mount; ES `svan-800-2x410-balcon` (sold by Amazon), `robinsun-eco-500-465` and `robinsun-performance-500-485` (1 panel, Hoymiles HF-800-WB, railing mount). Austrian delivery for the BaSBa kits not checked (the delivery country couldn't be set outside a browser), so DE offers only.
+- Seen while searching: VALE Pro-Set 900 (`vale-pro-set-900-hoymiles`, B0GVFXKZHB) showed "Derzeit nicht verfügbar" with the default German address; left for the weekly recheck.
 ### 2026-12-10 (26): live check of #29, city yield pages, German grants guide
 
 - PR #29 live: deploy OK; `pnpm test:live` 133 URLs OK; kit pages 200, 81 in the sitemap; share images served as PNG (the CI-built ES monthly-yield card matches the local one); battery calculator live.

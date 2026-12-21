@@ -1,0 +1,32 @@
+# Source: https://www.amazon.es/dp/B0HR9SJG78 (Amazon listing, model SSRSB08K, checked 2026-12-21)
+# Sold and shipped by Amazon, "En stock" (delivery to Barcelona 08017) on 2026-12-21.
+# Per listing: 2 × 410 W Full Black panels, 800 W dual-MPPT microinverter, balcony mounting bracket
+# ("soporte de montaje para balcón"; the description says to check the railing ("barandilla") can take
+# the weight), AC and DC cables, "No incluye batería".
+name: Svan SOLAR Kit Fotovoltaico Balcón 800 W, 2 × 410 W
+modulesWp: 820
+inverterW: 800
+batteryKwh: 0
+mounting: [railing]
+offers:
+  ES: { shop: amazon, url: "https://www.amazon.es/dp/B0HR9SJG78", merchant: amazon-es }
+pros:
+  en:
+    - "Balcony railing mount included"
+    - "Sold and shipped by Amazon"
+  de:
+    - "Balkonhalterung für das Geländer enthalten"
+    - "Verkauf und Versand durch Amazon"
+  es:
+    - "Incluye soporte para barandilla de balcón"
+    - "Vendido y enviado por Amazon"
+cons:
+  en:
+    - "No battery"
+    - "Anti-export device not mentioned in the listing (needed in Spain without surplus export)"
+  de:
+    - "Kein Speicher"
+    - "Einspeiseschutz im Angebot nicht erwähnt (in Spanien ohne Einspeisung nötig)"
+  es:
+    - "Sin batería"
+    - "El anuncio no menciona sistema antivertido (necesario en España sin vertido de excedentes)"
