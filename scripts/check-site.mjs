@@ -8,8 +8,11 @@
 //                                           if built) and the live sitemap returns 200 (no cache,
 //                                           retried), unknown URL 404.
 //   node scripts/check-site.mjs --external  External: links in dist/ and product URLs in
-//                                           data/products/*.yaml respond (403/429 and TLS
-//                                           certificate errors = warning).
+//                                           data/products/*.yaml respond. Max 8 hosts at once,
+//                                           one request per host; timeouts and 5xx retried.
+//                                           Dead (404/410, other 4xx, unknown host) = error;
+//                                           blocked (403/429), still down after retries (5xx,
+//                                           timeout) and TLS certificate errors = warning.
 //
 // Exits 1 on any error, so CI fails.
 import { readdir, readFile, stat } from "node:fs/promises";
@@ -192,6 +195,36 @@ async function checkLive(base) {
   );
 }
 
+const EXTERNAL_HOSTS_AT_ONCE = 8;
+const EXTERNAL_RETRY_DELAYS_MS = [5000, 15000];
+
+/** HEAD, then GET if HEAD isn't supported or fails. A number, or an error code like ENOTFOUND. */
+async function probe(url) {
+  const status = await fetchStatus(url).catch((e) => e.cause?.code ?? e.cause?.name ?? e.name);
+  if (typeof status === "number" && status < 400 && status !== 405) return status;
+  return fetchStatus(url, "GET").catch((e) => e.cause?.code ?? e.cause?.name ?? e.name);
+}
+
+/** Worth asking again: server errors and network failures other than an unknown host. */
+const isTransient = (status) =>
+  typeof status === "number" ? status >= 500 : !/ENOTFOUND|CERT|SIGNATURE|SELF_SIGNED/.test(status);
+
+/** The link is really broken: page gone, other client errors, or the host doesn't exist.
+ *  403/429 (bot blocking), 5xx and timeouts that outlast the retries, and TLS certificate
+ *  errors (browsers fetch missing intermediates, Node doesn't) are only warnings. */
+const isDead = (status) =>
+  typeof status === "number" ? status >= 400 && status < 500 && status !== 403 && status !== 429 : status === "ENOTFOUND";
+
+async function externalStatus(url) {
+  let status = await probe(url);
+  for (const delay of EXTERNAL_RETRY_DELAYS_MS) {
+    if (!isTransient(status)) break;
+    await new Promise((r) => setTimeout(r, delay));
+    status = await probe(url);
+  }
+  return status;
+}
+
 async function checkExternal() {
   const urls = new Map(); // url -> where it was found
   for (const file of await htmlFiles()) {
@@ -206,23 +239,27 @@ async function checkExternal() {
     for (const url of attr(yaml, /url:\s*"?(https?:\/\/[^"\s#]+)/g)) urls.set(url, `data/products/${f}`);
   }
 
-  const results = await Promise.all(
-    [...urls].map(async ([url, where]) => {
-      let status = await fetchStatus(url).catch((e) => e.message);
-      // Some servers don't support HEAD.
-      if (typeof status !== "number" || status === 405 || status >= 400)
-        status = await fetchStatus(url, "GET").catch((e) => e.cause?.code ?? e.message);
-      return { url, where, status };
-    }),
-  );
+  // One host at a time per worker, so a server never gets a burst of parallel requests
+  // (government sites drop or 503 those from CI runners).
+  const byHost = new Map();
+  for (const [url, where] of urls) {
+    const host = new URL(url).host;
+    if (!byHost.has(host)) byHost.set(host, []);
+    byHost.get(host).push({ url, where });
+  }
+  const queue = [...byHost.values()];
+  const results = [];
+  const worker = async () => {
+    for (let group; (group = queue.shift()); )
+      for (const { url, where } of group) results.push({ url, where, status: await externalStatus(url) });
+  };
+  await Promise.all(Array.from({ length: EXTERNAL_HOSTS_AT_ONCE }, worker));
+
   for (const { url, where, status } of results) {
-    if (status === 200) continue;
+    if (typeof status === "number" && status >= 200 && status < 300) continue;
     const msg = `${status}  ${url}  (in ${where})`;
-    // 403/429: shops often block bots. Certificate errors: browsers fetch missing
-    // intermediate certificates, Node does not, so the page usually still works.
-    if (status === 403 || status === 429 || /CERT|SIGNATURE|SELF_SIGNED/.test(String(status)))
-      warnings.push(msg);
-    else errors.push(msg);
+    if (isDead(status)) errors.push(msg);
+    else warnings.push(msg);
   }
   console.log(`Checked ${urls.size} external URLs.`);
 }
