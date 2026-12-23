@@ -26,6 +26,7 @@ affiliate tags.
 - The PR runs `.github/workflows/deploy.yml` (`pnpm check`, `pnpm build`, `pnpm test`). The `build` check must pass before merging. Run the same three commands locally before pushing.
 - PRs are merged with **Rebase and merge** only (merge commits and squash are switched off in the repo settings), so each commit lands on top of `main`. The branch doesn't have to be up to date first; only when GitHub reports a conflict, rebase it locally (`git fetch && git rebase origin/main`, fix, `git push --force-with-lease`) and let CI pass again.
 - Merging to `main` deploys to production (then `pnpm test:live` runs against the live site). Merge only when the user asks.
+- Dependency updates: Renovate (`renovate.json`) opens PRs on Saturdays; majors need a tick in the Dependency Dashboard issue. Never automerged.
 
 ## Layout
 

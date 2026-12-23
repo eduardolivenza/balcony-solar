@@ -156,3 +156,6 @@ Format: date · decision · why · alternatives considered. Add new entries at t
 - **City pages** live at `/[lang]/yield/<slug>/` with local ASCII slugs (`muenchen`, `wien`, `sevilla`), English path segment like `guides`/`kits`. Data comes from `scripts/fetch-city-yields.mjs` → `src/lib/city-yields.ts` (generated, committed), so the numbers are reproducible and nobody types them by hand. Each page compares the city with the country figure the quiz uses, so readers know whether the quiz is cautious or optimistic for them.
 - **Grants guide** (`guides/germany-grants`): a programme is named only if its status was read on an official page; snippet-only facts are left out (list in RESEARCH). Most programmes have ended, and the guide says so instead of implying money is widely available. Needs a monthly recheck.
 
+### 2026-12-23 · Renovate for dependency updates, weekly, never automerge
+
+**Why:** security fixes arrive without someone remembering, and the `build` check gates every PR. Same setup as homelab and fest-page: Mend-hosted app, `renovate.json`, Saturdays before 10:00 Europe/Madrid, max 5 open PRs, npm releases wait 3 days (security fixes 1 day), majors only after ticking them in the Dependency Dashboard issue. No automerge, because merging to `main` deploys to production. TypeScript stays below 7 until `astro check` supports it.
