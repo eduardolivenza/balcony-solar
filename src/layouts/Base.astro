@@ -157,6 +157,8 @@ const ogImage = new URL(await ogImagePath(locale, path), Astro.site).href;
     background: var(--bg);
     color: var(--fg);
     line-height: 1.55;
+    /* Long German words and URLs would make the page wider than a phone screen. */
+    overflow-wrap: break-word;
   }
   h1,
   h2,
