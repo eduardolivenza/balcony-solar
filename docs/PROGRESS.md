@@ -37,6 +37,9 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 
 ## Sessions
 
+### 2026-12-23: Renovate
+
+- Added `renovate.json` (weekly dependency PRs, see DECISIONS). Config checked with `renovate-config-validator`.
 
 ### 2026-12-21: external link check, more Amazon kits
 
