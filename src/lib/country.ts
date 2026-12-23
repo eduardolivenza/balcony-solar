@@ -1,7 +1,7 @@
 // Schema for data/countries.yaml. The data lives in the YAML file; only the
 // list of codes is here, so TypeScript can check product offers and the quiz.
 import { z } from "astro/zod";
-import { locales } from "../i18n/locales";
+import { locales } from "../i18n/locales.ts";
 
 /**
  * Must match the top-level keys in data/countries.yaml (checked in src/lib/data.ts).
