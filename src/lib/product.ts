@@ -1,8 +1,8 @@
 // Schema for product files in data/products/*.yaml.
 // The build fails with a clear message if a file doesn't match.
 import { z } from "astro/zod";
-import { countryCodes, type CountryCode } from "./country";
-import { locales } from "../i18n/locales";
+import { countryCodes, type CountryCode } from "./country.ts";
+import { locales } from "../i18n/locales.ts";
 
 const localeKey = z.enum(locales);
 const countryKey = z.enum(countryCodes);

@@ -50,7 +50,7 @@ Keep comments, quoting and block-list style as they are (see `add-product`). Don
 
 ## 4. Verify
 
-`pnpm check` (0 errors), `pnpm build`, `pnpm test`. If anything fails, fix only what your edits broke; otherwise stop and report.
+`pnpm check` (0 errors), `pnpm build`, `pnpm test`, `pnpm test:e2e`. If anything fails, fix only what your edits broke; otherwise stop and report.
 
 ## 5. Report and pull request
 

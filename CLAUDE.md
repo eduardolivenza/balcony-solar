@@ -15,7 +15,7 @@ affiliate tags.
 
 - Astro 7 (static output), TypeScript, pnpm. No backend, no runtime AI calls.
 - TypeScript is pinned to **6.x** because `astro check` does not support TS 7.
-- Commands: `pnpm dev` (http://localhost:4321), `pnpm build`, `pnpm check`, `pnpm test` (internal links/sitemap on `dist/`, run after build), `pnpm test:live`, `pnpm test:external`, `pnpm recheck:list` (checklist of all offers and sources). See the `dev-server` skill.
+- Commands: `pnpm dev` (http://localhost:4321), `pnpm build`, `pnpm check`, `pnpm test` (internal links/sitemap on `dist/`, run after build), `pnpm test:e2e` (Playwright in the installed Chrome at phone size: quiz, calculators, page width; run after build), `pnpm test:live`, `pnpm test:external`, `pnpm recheck:list` (checklist of all offers and sources). See the `dev-server` skill.
 - **Hosting:** Cloudflare Workers with static assets (`wrangler.jsonc`, serves `dist/`, unknown URLs get `404.html`). Deployed by GitHub Actions (`.github/workflows/deploy.yml`) on every push to `main`; PRs only check and build. Needs repo secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and variable `SITE_URL`.
 - pnpm only runs install scripts for packages in `allowBuilds` (`pnpm-workspace.yaml`): currently `esbuild`, `workerd`.
 
@@ -23,8 +23,8 @@ affiliate tags.
 
 - **Never commit or push to `main` directly.** `main` is protected on GitHub: changes only land through a pull request.
 - For every change: create a branch (`feat/…`, `fix/…`, `docs/…`), commit there, push, open a PR to `main`.
-- The PR runs `.github/workflows/deploy.yml` (`pnpm check`, `pnpm build`, `pnpm test`). The `build` check must pass before merging. Run the same three commands locally before pushing.
-- PRs are merged with **Rebase and merge** only (merge commits and squash are switched off in the repo settings), so each commit lands on top of `main`. The branch doesn't have to be up to date first; only when GitHub reports a conflict, rebase it locally (`git fetch && git rebase origin/main`, fix, `git push --force-with-lease`) and let CI pass again.
+- The PR runs `.github/workflows/deploy.yml` (`pnpm check`, `pnpm build`, `pnpm test`, `pnpm test:e2e`). The `build` check must pass before merging. Run the same four commands locally before pushing.
+- GitHub allows merge commits, squash and rebase (same settings as fest-page). The branch doesn't have to be up to date first; only when GitHub reports a conflict, rebase it locally (`git fetch && git rebase origin/main`, fix, `git push --force-with-lease`) and let CI pass again.
 - Merging to `main` deploys to production (then `pnpm test:live` runs against the live site). Merge only when the user asks.
 - Dependency updates: Renovate (`renovate.json`) opens PRs on Saturdays; majors need a tick in the Dependency Dashboard issue. Never automerged.
 

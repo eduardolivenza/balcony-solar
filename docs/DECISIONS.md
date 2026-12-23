@@ -159,3 +159,7 @@ Format: date · decision · why · alternatives considered. Add new entries at t
 ### 2026-12-23 · Renovate for dependency updates, weekly, never automerge
 
 **Why:** security fixes arrive without someone remembering, and the `build` check gates every PR. Same setup as homelab and fest-page: Mend-hosted app, `renovate.json`, Saturdays before 10:00 Europe/Madrid, max 5 open PRs, npm releases wait 3 days (security fixes 1 day), majors only after ticking them in the Dependency Dashboard issue. No automerge, because merging to `main` deploys to production. TypeScript stays below 7 until `astro check` supports it.
+
+### 2026-12-23 · Merge settings as in fest-page, `main` stays protected
+
+Merge commits, squash and rebase are all allowed and the "Update branch" button is off (owner's request). `main` stays protected: a pull request and a passing `build` check, admins included. Replaces the rebase-only rule of 2026-12-10.

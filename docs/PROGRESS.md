@@ -15,7 +15,7 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 | Legal notice and privacy policy | ✅ Live at `/[lang]/legal-notice/` and `/[lang]/privacy/` (texts not yet reviewed by a professional) |
 | SEO guide pages | 🟡 105 city yield pages + city list, German grants guide, 93 kit pages (`/[lang]/kit/<id>/`), share images for all main pages, battery calculator; 8 guides (DE rules, DE tenants/WEG, AT rules, ES rules, ES comunidad/alquiler, battery, orientation, monthly yield), each with a house banner to the quiz and kits, + 3 kit comparison pages (`/[lang]/kits/germany|austria|spain/`); registry in `src/lib/guides.ts` |
 | SEO basics | ✅ Sitemap, `robots.txt`, canonical + `x-default`, Open Graph tags, JSON-LD (WebSite/WebApplication on home, Article + BreadcrumbList on guides), guide list on home and under each guide; sitemap submitted in Google Search Console (Domain property, 2026-12-02). Few impressions, no clicks as of 2026-12-10 (site ~8 days old) |
-| Automated checks | ✅ `pnpm test` (internal links, every build), live smoke test after deploy, weekly external-link workflow; weekly AI product recheck (`recheck-products` skill, desktop scheduled task, opens PRs) |
+| Automated checks | ✅ `pnpm test` (unit, data files, internal links, every build), `pnpm test:e2e` (quiz and calculators in Chrome, phone width), live smoke test after deploy, weekly external-link workflow; weekly AI product recheck (`recheck-products` skill, desktop scheduled task, opens PRs) |
 | Hosting and domain | ✅ **Live at https://solarbalcon.com** (Cloudflare Registrar + Worker custom domain in `wrangler.jsonc`), auto-deploy on push to `main`. `www` and `http` redirect to `https://solarbalcon.com` (one 301) |
 | Analytics and click tracking | 🟡 Cloudflare Web Analytics wired in, **waiting for the token** (`src/lib/analytics.ts`); no click tracking (decision 2026-12-10) |
 | Git repository | ✅ https://github.com/eduardolivenza/balcony-solar (public, `main`) |
@@ -36,6 +36,13 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 10. Later: email list for price-drop alerts (specialist shops only); installer lead generation (€50–150/lead, unverified). Switzerland only with a Swiss shop that has a program.
 
 ## Sessions
+
+### 2026-12-23: more tests, merge settings
+
+- Browser tests (`e2e/`, Playwright, `pnpm test:e2e`, in CI before the deploy): quiz per language and country, tracking tags, no Amazon prices, shared links, battery calculator, embed, language redirect, page width at 360 px.
+- `src/lib/data.test.ts` checks the real YAML files, guide registry and city yields; more cases for `estimate()` and `recommend()`.
+- Fixed: 7 pages were wider than a phone screen because of long words and URLs (`overflow-wrap` on `body`).
+- GitHub merge settings now match fest-page (see DECISIONS).
 
 ### 2026-12-23: Renovate
 

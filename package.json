@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "node --test src/lib/*.test.ts && node scripts/check-site.mjs",
+    "test:e2e": "playwright test",
     "test:live": "node scripts/check-site.mjs --live https://solarbalcon.com",
     "test:external": "node scripts/check-site.mjs --external",
     "recheck:list": "node scripts/list-offers.mjs"
@@ -20,6 +21,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@playwright/test": "1.66.1",
     "@resvg/resvg-js": "2.6.2",
     "satori": "0.64.3",
     "typescript": "^6.0.3",

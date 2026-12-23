@@ -39,6 +39,8 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL }}
       # Fails the build on broken internal links/anchors, missing titles or sitemap gaps.
       - run: pnpm test
+      # Quiz, calculators and phone layout in Chrome (preinstalled on the runner).
+      - run: pnpm test:e2e
 
       - name: Deploy to Cloudflare
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
