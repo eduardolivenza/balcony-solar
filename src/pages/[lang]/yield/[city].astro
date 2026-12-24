@@ -14,6 +14,7 @@ import { CITY_CONSUMPTION, cityFigures, cityPath, rulesGuide } from "../../../li
 import { guideHead } from "../../../lib/guides";
 import { monthChart } from "../../../lib/month-chart";
 import { articleLd } from "../../../lib/seo";
+import { firstFit, MAX_TITLE } from "../../../lib/snippet";
 
 export function getStaticPaths() {
   return locales.flatMap((lang) => CITY_YIELDS.map((c) => ({ params: { lang, city: c.slug }, props: { c } })));
@@ -51,7 +52,7 @@ const vars = {
   avg: n(country.yieldPerKwp),
   pct: n(Math.abs(fig.diffPct)),
 };
-const title = k("title", vars);
+const title = firstFit(MAX_TITLE, [k("title", vars), k("titleShort", vars)]);
 const description = k("description", vars);
 const h1 = k("h1", vars);
 const compare = fig.diffPct >= 3 ? k("compareMore", vars) : fig.diffPct <= -3 ? k("compareLess", vars) : k("compareSame", vars);
@@ -74,6 +75,7 @@ const others = CITY_YIELDS.filter((o) => o.country === c.country && o.slug !== c
   path={path}
   title={title}
   description={description}
+  countries={[c.country]}
   jsonLd={articleLd(locale, path, { headline: h1, description, updated: CITY_YIELDS_FETCHED })}
 >
   <article>

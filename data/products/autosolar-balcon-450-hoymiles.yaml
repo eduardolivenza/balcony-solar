@@ -1,6 +1,7 @@
 # Source: https://autosolar.es/kits-solares-conexion-red/kit-solar-balcon-con-microinversor-450w-hoymiles (checked 2026-12-01)
 # Affiliate: no program found for Autosolar (2026-12-01).
 name: Autosolar Kit Solar Balcón 450 W Hoymiles
+shortName: "Autosolar Balcón 450 W Hoymiles"
 modulesWp: 500 # 1 × Tensite 500 Wp
 inverterW: 450 # Hoymiles HMS-450-1T
 batteryKwh: 0

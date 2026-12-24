@@ -22,7 +22,7 @@ const en = {
   "footer.learnMore": "How this site earns money",
   "footer.estimates": "Estimates are approximate and not financial advice.",
 
-  "home.title": "Which balcony solar kit fits you? | Free quiz & payback calculator",
+  "home.title": "Which balcony solar kit fits you? Free quiz & calculator",
   "home.description":
     "Answer 6 quick questions and get balcony solar kit recommendations with estimated yield and payback time.",
   "home.h1": "Find the right balcony solar kit",
@@ -136,7 +136,7 @@ const de: Record<UiKey, string> = {
   "footer.learnMore": "So verdient diese Seite Geld",
   "footer.estimates": "Alle Werte sind Schätzungen und keine Finanzberatung.",
 
-  "home.title": "Welches Balkonkraftwerk passt zu dir? | Gratis-Quiz & Amortisationsrechner",
+  "home.title": "Welches Balkonkraftwerk passt zu dir? Quiz & Rechner",
   "home.description":
     "Beantworte 6 kurze Fragen und erhalte passende Balkonkraftwerke mit geschätztem Ertrag und Amortisationszeit.",
   "home.h1": "Finde das passende Balkonkraftwerk",
@@ -250,7 +250,7 @@ const es: Record<UiKey, string> = {
   "footer.learnMore": "Cómo gana dinero este sitio",
   "footer.estimates": "Las cifras son estimaciones y no constituyen asesoramiento financiero.",
 
-  "home.title": "¿Qué kit solar de balcón te conviene? | Test gratis y calculadora de amortización",
+  "home.title": "¿Qué kit solar de balcón te conviene? Test y calculadora",
   "home.description":
     "Responde 6 preguntas rápidas y recibe recomendaciones de kits solares de balcón con producción estimada y tiempo de amortización.",
   "home.h1": "Encuentra el kit solar de balcón adecuado",

@@ -88,36 +88,37 @@ const shopOf = (o: (typeof rows)[number]["offer"]) => (o.shop === "amazon" ? "Am
     </p>
 
     <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>{k("colKit")}</th>
-            <th class="num">{k("colPower")}</th>
-            <th class="num">{k("colBattery")}</th>
-            <th class="num">{k("colYield")}</th>
-            <th class="num">{k("colSavings")}</th>
-            <th class="num">{k("colPrice")}</th>
-            <th class="num">{k("colPayback")}</th>
+      <table role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader">{k("colKit")}</th>
+            <th role="columnheader" class="num">{k("colPower")}</th>
+            <th role="columnheader" class="num">{k("colBattery")}</th>
+            <th role="columnheader" class="num">{k("colYield")}</th>
+            <th role="columnheader" class="num">{k("colSavings")}</th>
+            <th role="columnheader" class="num">{k("colPrice")}</th>
+            <th role="columnheader" class="num">{k("colPayback")}</th>
+            <th role="columnheader">{k("colShop")}</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {
             rows.map(({ p, offer, e }) => (
-              <tr>
-                <td>
+              <tr role="row">
+                <td role="cell" class="kit-name">
                   <a href={getRelativeLocaleUrl(locale, kitPath(p))}>{p.name}</a>
                   <br />
                   <span class="sub">{shopOf(offer)}</span>
                 </td>
-                <td class="num">
+                <td role="cell" class="num" data-label={k("colPower")}>
                   {n(p.modulesWp)}&nbsp;Wp
                   <br />
                   {n(p.inverterW)}&nbsp;W
                 </td>
-                <td class="num">{p.batteryKwh ? `${n(p.batteryKwh, 2)} kWh` : k("none")}</td>
-                <td class="num">{n(e.annualYieldKwh)}&nbsp;kWh</td>
-                <td class="num">{k("perYear", { value: money(e.annualSavings) })}</td>
-                <td class="num">
+                <td role="cell" class="num" data-label={k("colBattery")}>{p.batteryKwh ? `${n(p.batteryKwh, 2)} kWh` : k("none")}</td>
+                <td role="cell" class="num" data-label={k("colYield")}>{n(e.annualYieldKwh)}&nbsp;kWh</td>
+                <td role="cell" class="num" data-label={k("colSavings")}>{k("perYear", { value: money(e.annualSavings) })}</td>
+                <td role="cell" class="num" data-label={k("colPrice")}>
                   {offer.shop === "specialist" ? (
                     <>
                       ~{money(offer.price)}
@@ -128,7 +129,12 @@ const shopOf = (o: (typeof rows)[number]["offer"]) => (o.shop === "amazon" ? "Am
                     k("priceAtAmazon")
                   )}
                 </td>
-                <td class="num">{e.paybackYears === null ? k("none") : k("years", { n: n(e.paybackYears, 1) })}</td>
+                <td role="cell" class="num" data-label={k("colPayback")}>{e.paybackYears === null ? k("none") : k("years", { n: n(e.paybackYears, 1) })}</td>
+                <td role="cell" class="buy">
+                  <a class="shop-btn" href={offer.url} rel="sponsored nofollow noopener" target="_blank">
+                    {t("card.cta", { shop: shopOf(offer) })}
+                  </a>
+                </td>
               </tr>
             ))
           }
@@ -235,30 +241,69 @@ const shopOf = (o: (typeof rows)[number]["offer"]) => (o.shop === "amazon" ? "Am
     color: var(--muted);
     font-size: 0.85rem;
   }
+  /* A table for screen readers, shown as one card per kit: as columns it was wider than the page,
+     which hid price, payback and the shop link. */
   .table-wrap {
-    overflow-x: auto;
     margin: 16px 0 8px;
   }
-  table {
-    border-collapse: collapse;
-    width: 100%;
-    min-width: 680px;
+  table,
+  tbody {
+    display: block;
+  }
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  tbody tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
     font-size: 0.92rem;
   }
-  td:first-child {
-    min-width: 12rem;
-  }
-  th,
   td {
-    padding: 6px 8px;
-    border-bottom: 1px solid var(--border);
-    text-align: left;
-    vertical-align: top;
+    padding: 0;
   }
-  .num {
-    text-align: right;
+  td.num {
     font-variant-numeric: tabular-nums;
-    white-space: nowrap;
+  }
+  td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--muted);
+    font-size: 0.78rem;
+  }
+  .kit-name,
+  .buy {
+    grid-column: 1 / -1;
+  }
+  .kit-name {
+    font-weight: 700;
+  }
+  .kit-name .sub {
+    font-weight: 400;
+  }
+  .buy .shop-btn {
+    display: flex;
+  }
+  @media (min-width: 700px) {
+    tbody tr {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .kit-name {
+      grid-column: 1 / 5;
+    }
+    .buy {
+      grid-column: 5 / -1;
+      grid-row: 1;
+    }
   }
   .kit {
     background: var(--card);

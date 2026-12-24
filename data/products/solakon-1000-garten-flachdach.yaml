@@ -4,6 +4,7 @@
 # 3 m cable to the socket, inverter bracket, 2 × garden/flat-roof stands (fixed 20°, weighed down
 # with weights or stones, not included). Inverter model not named in the listing.
 name: Solakon 1000 W, 2 × 500 W bifazial + Garten-/Flachdachhalterung
+shortName: "Solakon 1000 W Garten/Flachdach"
 modulesWp: 1000
 inverterW: 800
 batteryKwh: 0

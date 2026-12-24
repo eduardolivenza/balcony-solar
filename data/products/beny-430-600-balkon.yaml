@@ -3,6 +3,7 @@
 # Per listing: 1 × 430 W bifacial module, 600 W micro-inverter, adjustable bracket screwed to the
 # balcony frame, 5 m cable.
 name: BENY Balkonkraftwerk 430 W bifazial + 600 W Wechselrichter mit Halterung
+shortName: "BENY Balkonkraftwerk 430 W / 600 W"
 modulesWp: 430
 inverterW: 600
 batteryKwh: 0

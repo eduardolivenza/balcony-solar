@@ -6,6 +6,8 @@ import { useTranslations } from "../i18n/utils";
 import { legal } from "../i18n/legal";
 import { getOperator, isAmazonAssociate } from "../lib/data";
 import { icons } from "../lib/icons";
+import type { CountryCode } from "../lib/country";
+import { indexedLocales } from "../lib/market";
 import { ogImagePath } from "../lib/og";
 import { analyticsEnabled, CLOUDFLARE_ANALYTICS_TOKEN } from "../lib/analytics";
 
@@ -17,8 +19,13 @@ interface Props {
   description: string;
   /** Structured data (schema.org), see src/lib/seo.ts. */
   jsonLd?: Record<string, unknown>[];
+  /** Countries the page is about; languages for other markets get noindex (src/lib/market.ts). */
+  countries?: readonly CountryCode[];
 }
-const { locale, path, title, description, jsonLd = [] } = Astro.props;
+const { locale, path, title, description, jsonLd = [], countries } = Astro.props;
+const indexed = countries ? indexedLocales(countries) : [...locales];
+const isIndexed = indexed.includes(locale);
+const xDefault = indexed.includes(defaultLocale) ? defaultLocale : indexed[0];
 const ogLocale: Record<Locale, string> = { de: "de_DE", en: "en_GB", es: "es_ES" };
 const t = useTranslations(locale);
 const languageNames: Record<Locale, string> = { de: "Deutsch", en: "English", es: "Español" };
@@ -38,8 +45,9 @@ const ogImage = new URL(await ogImagePath(locale, path), Astro.site).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={getAbsoluteLocaleUrl(locale, path)} />
-    {locales.map((l) => <link rel="alternate" hreflang={l} href={getAbsoluteLocaleUrl(l, path)} />)}
-    <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl(defaultLocale, path)} />
+    {!isIndexed && <meta name="robots" content="noindex" />}
+    {isIndexed && indexed.map((l) => <link rel="alternate" hreflang={l} href={getAbsoluteLocaleUrl(l, path)} />)}
+    {isIndexed && <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl(xDefault, path)} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content={path === "" ? "website" : "article"} />
@@ -275,6 +283,19 @@ const ogImage = new URL(await ogImagePath(locale, path), Astro.site).href;
       content: attr(data-narrow);
       font-size: 0.75rem;
     }
+  }
+  .shop-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #1d1d1b;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
   }
   .mtable {
     margin-top: 28px;

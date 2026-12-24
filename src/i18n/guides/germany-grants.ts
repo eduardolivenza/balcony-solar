@@ -92,7 +92,7 @@ const sourceLabels: Record<keyof typeof src, Record<Locale, string>> = {
 const sources = (l: Locale) => (Object.keys(src) as (keyof typeof src)[]).map((k) => ({ href: src[k], label: sourceLabels[k][l] }));
 
 const de: SimpleGuideText = {
-  title: "Balkonkraftwerk Förderung {year}: Was es in Deutschland noch gibt",
+  title: "Balkonkraftwerk Förderung {year}: Was gibt es noch?",
   description:
     "Welche Zuschüsse für Balkonkraftwerke es noch gibt: 0 % Mehrwertsteuer, Mecklenburg-Vorpommern, Hamburg, München, Leipzig, und welche Programme beendet sind.",
   h1: "Balkonkraftwerk-Förderung in Deutschland",
@@ -158,7 +158,7 @@ const de: SimpleGuideText = {
 };
 
 const en: SimpleGuideText = {
-  title: "Balcony solar grants in Germany ({year}): what's still available",
+  title: "Balcony solar grants in Germany ({year}): what's left",
   description:
     "Which grants for balcony solar kits are still available in Germany: 0% VAT, Mecklenburg-Vorpommern, Hamburg, Munich, Leipzig, and which programmes have ended.",
   h1: "Balcony solar grants in Germany",
@@ -226,7 +226,7 @@ const en: SimpleGuideText = {
 const es: SimpleGuideText = {
   title: "Ayudas para kits solares de balcón en Alemania ({year})",
   description:
-    "Qué ayudas para kits solares de balcón quedan en Alemania: IVA del 0 %, Mecklemburgo-Pomerania Occidental, Hamburgo, Múnich, Leipzig, y qué programas han terminado.",
+    "Qué ayudas para kits solares de balcón quedan en Alemania: IVA del 0 %, Mecklemburgo-Pomerania, Hamburgo, Múnich, Leipzig, y cuáles han terminado.",
   h1: "Ayudas para kits solares de balcón en Alemania",
   lead:
     "En Alemania no hay una ayuda federal para kits solares de balcón, pero desde 2023 no pagas IVA por ellos. La mayoría de las ayudas de ciudades y estados federados han terminado o se han agotado. A 10 de diciembre de 2026 siguen abiertas dos: Mecklemburgo-Pomerania Occidental para inquilinos (hasta 500 €) y Hamburgo para hogares con ingresos bajos (hasta el 90 % del precio). En Múnich no está claro si se aceptan solicitudes nuevas; Leipzig no acepta por ahora solicitudes para 2027.",

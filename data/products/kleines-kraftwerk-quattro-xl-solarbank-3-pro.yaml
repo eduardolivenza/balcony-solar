@@ -2,6 +2,7 @@
 # Price is a Black Friday deal ending 2026-12-07; re-check after.
 # Affiliate: no program found for Kleines Kraftwerk. Anker SOLIX itself has one (Awin, 5 %).
 name: Kleines Kraftwerk Quattro XL 2000 Wp + Anker SOLIX Solarbank 3 Pro
+shortName: "Kleines Kraftwerk Quattro + Solarbank 3"
 modulesWp: 2000 # 4 × SunPro 500 Wp
 inverterW: 800 # "bis zu 1200W einstellbar"; 800 W is the legal limit in DE
 batteryKwh: 2.7 # expandable to 16.12 kWh

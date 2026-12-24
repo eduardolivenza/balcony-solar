@@ -15,6 +15,7 @@ import { designMount, kitCountries, kitPath, kitSpecs } from "../../../lib/kit";
 import { monthlyYield } from "../../../lib/monthly";
 import { monthChart } from "../../../lib/month-chart";
 import { articleLd } from "../../../lib/seo";
+import { firstFit, MAX_DESCRIPTION, MAX_TITLE } from "../../../lib/snippet";
 import { icons } from "../../../lib/icons";
 import type { Product } from "../../../lib/product";
 
@@ -39,8 +40,6 @@ const countryList = new Intl.ListFormat(intlTag[locale], { type: "conjunction" }
 );
 const specs = kitSpecs(locale, p);
 const vars = { name: p.name, specs, countries: countryList };
-const title = k("title", vars);
-const description = k("description", vars);
 
 const CONSUMPTION = 2500;
 const mount = designMount(p.mounting);
@@ -87,6 +86,16 @@ const perCountry = codes.map((code) => {
 
 // Monthly chart for the first country, facing south.
 const first = perCountry[0];
+// Search result snippet: short name, and the yearly figures first.
+const snippet = {
+  name: p.shortName ?? p.name,
+  specs,
+  country: first.name,
+  kwh: n(first.rows[0].e.annualYieldKwh),
+  save: first.money(first.rows[0].e.annualSavings),
+};
+const title = firstFit(MAX_TITLE, [k("title", snippet), k("titleShort", snippet), snippet.name]);
+const description = firstFit(MAX_DESCRIPTION, [k("description", snippet), k("descriptionShort", snippet)]);
 const chart = monthChart({
   locale,
   values: monthlyYield(first.rows[0].e.annualYieldKwh, first.code, tilt, "south"),
@@ -103,6 +112,7 @@ const anyAmazon = perCountry.some((c) => c.offer.shop === "amazon");
   path={path}
   title={title}
   description={description}
+  countries={codes}
   jsonLd={articleLd(locale, path, { headline: p.name, description, updated: today })}
 >
   <article>

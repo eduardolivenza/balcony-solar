@@ -3,6 +3,7 @@
 # 1.2 m panel cables, 5 m grid cable; no mounting hardware. No manufacturer page found for ESUNRA.
 # NEP BDM-800: datasheet excerpts seen in search give 750–768 W rated; not readable, listing value used.
 name: ESUNRA Kit Solar Balcón 800 W, 2 × 430 W bifacial (sin soportes)
+shortName: "ESUNRA Kit Solar Balcón 800 W"
 modulesWp: 860
 inverterW: 800
 batteryKwh: 0

@@ -9,6 +9,7 @@
 # Delivery to Austria: shop FAQ "Wir versenden nach Deutschland, Frankreich, Österreich, Spanien und die Niederlande".
 # Stock on 2026-12-10: page JSON "currentlyNotInStock: true" (orderable, looks like backorder).
 name: Anker SOLIX Solarbank 2 E1600 Plus + 2 × 455 W
+shortName: "Anker Solarbank 2 E1600 Plus + 910 Wp"
 modulesWp: 910
 inverterW: 800 # rated discharge output 800 W
 batteryKwh: 1.6

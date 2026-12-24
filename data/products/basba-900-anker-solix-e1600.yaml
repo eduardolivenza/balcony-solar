@@ -5,6 +5,7 @@
 # LiFePO4), 800 W micro-inverter HMS-800-2T with NA-Schutz, 5 m Schuko cable, 2 × 10 m PV cables.
 # Mounting: "Optionales Montagematerial" only, none included.
 name: BaSBa 900 Wp mit Speicher, 2 × 450 W bifazial + Anker Solix E1600 1,6 kWh
+shortName: "BaSBa 900 Wp + Anker Solix E1600"
 modulesWp: 900
 inverterW: 800 # HMS-800-2T
 batteryKwh: 1.6

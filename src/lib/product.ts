@@ -35,6 +35,8 @@ const specialistOffer = z.strictObject({
 
 export const productSchema = z.strictObject({
   name: z.string().min(1),
+  /** For page titles in search results; required when `name` is over 40 characters. */
+  shortName: z.string().min(1).max(40).optional(),
   /** Total module power in watt-peak. */
   modulesWp: z.number().positive(),
   /** Inverter output in watts. */
@@ -53,6 +55,9 @@ export const productSchema = z.strictObject({
   pros: z.record(localeKey, z.array(z.string()).min(1)),
   cons: z.record(localeKey, z.array(z.string()).min(1)),
 }).superRefine((p, ctx) => {
+  if (!p.shortName && p.name.length > 40) {
+    ctx.addIssue({ code: "custom", path: ["shortName"], message: "name is over 40 characters: add a unique shortName (max 40)" });
+  }
   // Same number of items in every language: catches translations that are
   // missing an item, and YAML flow lists split by a decimal comma ("2,24 kWh").
   for (const field of ["pros", "cons"] as const) {

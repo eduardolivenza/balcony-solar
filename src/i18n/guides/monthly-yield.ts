@@ -120,7 +120,7 @@ const en: GuideText = {
 const de: GuideText = {
   title: "Balkonkraftwerk-Ertrag pro Monat und im Winter ({year})",
   description:
-    "Wie viel ein Balkonkraftwerk mit 800 Wp pro Monat erzeugt, senkrecht oder geneigt, im Winter und im Sommer: PVGIS-Werte für 11 Städte in Deutschland, Österreich und Spanien.",
+    "Wie viel ein Balkonkraftwerk mit 800 Wp pro Monat erzeugt, senkrecht oder geneigt, im Winter und im Sommer: PVGIS-Werte für 11 Städte in DE, AT und ES.",
   h1: "Wie viel Strom erzeugt ein Balkonkraftwerk pro Monat?",
   lead:
     "Ein Set mit {exWp} Wp, das senkrecht an einem Südbalkon in {exCity} hängt, erzeugt im Dezember etwa {exDec} kWh und im Juni {exJun} kWh. Mit 35° Neigung sind es im Juni deutlich mehr ({exJunT} kWh), im Dezember aber weniger ({exDecT} kWh). Senkrechte Module verteilen ihren Ertrag gleichmäßiger übers Jahr: In {country} fallen etwa {vWinter} % davon von Oktober bis März an, bei 35° Neigung {tWinter} %.",
@@ -191,9 +191,9 @@ const de: GuideText = {
 };
 
 const es: GuideText = {
-  title: "Producción de un kit solar de balcón por mes e invierno ({year})",
+  title: "Kit solar de balcón: producción por mes y en invierno ({year})",
   description:
-    "Cuánto produce cada mes un kit solar de balcón de 800 Wp, vertical o inclinado, en invierno y en verano: datos de PVGIS para 11 ciudades de España, Alemania y Austria.",
+    "Cuánto produce cada mes un kit solar de balcón de 800 Wp, vertical o inclinado, en invierno y en verano: datos de PVGIS para 11 ciudades.",
   h1: "¿Cuánto produce un kit solar de balcón cada mes?",
   lead:
     "Un kit de {exWp} Wp colgado en vertical en una barandilla orientada al sur en {exCity} produce unos {exDec} kWh en diciembre y {exJun} kWh en junio. Inclinado a 35°, produce mucho más en junio ({exJunT} kWh) y algo menos en diciembre ({exDecT} kWh). Los módulos verticales reparten su producción de forma más uniforme: en {country}, alrededor del {vWinter} % llega entre octubre y marzo, frente al {tWinter} % con módulos inclinados a 35°.",

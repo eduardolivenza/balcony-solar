@@ -3,6 +3,7 @@
 # Per listing: 2 × 440 W modules, 800 W micro-inverter. Mount "separat erhältlich" (not included).
 # Not the same listing as B0F5X6GJSL (600/800 W ambiguous, see docs/RESEARCH.md "Not included").
 name: Haier Balkonkraftwerk 880 Wp, 2 × 440 W + 800 W Wechselrichter
+shortName: "Haier Balkonkraftwerk 880 Wp"
 modulesWp: 880
 inverterW: 800
 batteryKwh: 0

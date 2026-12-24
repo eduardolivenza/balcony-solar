@@ -4,6 +4,7 @@
 # ("soporte de montaje para balcón"; the description says to check the railing ("barandilla") can take
 # the weight), AC and DC cables, "No incluye batería".
 name: Svan SOLAR Kit Fotovoltaico Balcón 800 W, 2 × 410 W
+shortName: "Svan SOLAR Balcón 800 W, 2 × 410 W"
 modulesWp: 820
 inverterW: 800
 batteryKwh: 0

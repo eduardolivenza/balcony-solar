@@ -3,6 +3,7 @@
 # Lieferumfang per listing: 2 × 450 W N-type bifacial modules, Hoymiles HiFlow Pro HMS-800-2WB (800 W),
 # 5 m cable with Schuko plug. No mounting hardware included.
 name: VALE Pro-Set 900 Wp, 2 × 450 W bifazial + Hoymiles HMS-800-2WB
+shortName: "VALE Pro-Set 900 Wp + Hoymiles"
 modulesWp: 900
 inverterW: 800 # Hoymiles HMS-800-2WB
 batteryKwh: 0

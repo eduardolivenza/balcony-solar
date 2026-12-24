@@ -31,7 +31,7 @@ const src = {
 const es: SimpleGuideText = {
   title: "Kit solar de balcón y comunidad de vecinos ({year})",
   description:
-    "¿Necesitas permiso de la comunidad o del casero para un kit solar de balcón? Qué dicen la Ley de Propiedad Horizontal (art. 7 y 17) y la LAU, con fuentes del BOE.",
+    "¿Necesitas permiso de la comunidad o del casero para un kit solar de balcón? Qué dicen la Ley de Propiedad Horizontal y la LAU, con fuentes del BOE.",
   h1: "Kit solar de balcón en una comunidad de vecinos o en un piso de alquiler",
   lead:
     "Ninguna ley española regula expresamente los kits solares de balcón en una comunidad de propietarios. Lo que sí dice la Ley de Propiedad Horizontal: puedes hacer cambios en tu piso si no alteras el estado exterior del edificio y avisas antes a la comunidad. Si el kit afecta a elementos comunes como la fachada, desde marzo de 2026 basta con que lo apruebe un tercio de los propietarios que representen un tercio de las cuotas. Si vives de alquiler, necesitas el permiso por escrito del casero para cualquier obra.",
@@ -101,7 +101,7 @@ const es: SimpleGuideText = {
 const en: SimpleGuideText = {
   title: "Balcony solar in a Spanish owners' association ({year})",
   description:
-    "Do you need the owners' association's or landlord's permission for a balcony solar kit in Spain? What the Horizontal Property Act and the tenancy law say, with BOE sources.",
+    "Do you need permission from the owners' association or landlord for a balcony solar kit in Spain? What the law says, with BOE sources.",
   h1: "Balcony solar in a Spanish owners' association or rented flat",
   lead:
     "No Spanish law deals specifically with balcony solar kits in an owners' association (comunidad de propietarios). The Horizontal Property Act says you may change your own flat if you don't alter the building's exterior and tell the association beforehand. If the kit affects common elements such as the façade, since March 2026 it can be approved by one third of the owners holding one third of the shares. If you rent, you need your landlord's written consent for any works.",
@@ -171,7 +171,7 @@ const en: SimpleGuideText = {
 const de: SimpleGuideText = {
   title: "Balkonkraftwerk in Spanien: Eigentümergemeinschaft ({year})",
   description:
-    "Braucht ein Balkonkraftwerk in Spanien die Zustimmung der Eigentümergemeinschaft oder des Vermieters? Was das spanische Wohnungseigentums- und Mietrecht sagen, mit BOE-Quellen.",
+    "Braucht ein Balkonkraftwerk in Spanien die Zustimmung der Eigentümergemeinschaft oder des Vermieters? Was das Gesetz sagt, mit BOE-Quellen.",
   h1: "Balkonkraftwerk in Spanien: Eigentümergemeinschaft und Mietwohnung",
   lead:
     "Kein spanisches Gesetz regelt Balkonkraftwerke in einer Eigentümergemeinschaft (comunidad de propietarios) ausdrücklich. Das Wohnungseigentumsgesetz (LPH) sagt: Du darfst deine Wohnung verändern, wenn du das äußere Erscheinungsbild des Gebäudes nicht veränderst und die Gemeinschaft vorher informierst. Betrifft das Gerät Gemeinschaftseigentum wie die Fassade, reicht seit März 2026 die Zustimmung von einem Drittel der Eigentümer, die ein Drittel der Anteile halten. Als Mieter brauchst du für jede bauliche Veränderung die schriftliche Zustimmung des Vermieters.",

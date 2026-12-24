@@ -4,6 +4,7 @@
 # 3 m cable to the socket, inverter bracket, 2 × wall/facade brackets (adjustable 0–30°).
 # Inverter model not named in the listing.
 name: Solakon 1000 W, 2 × 500 W bifazial + Wandhalterung
+shortName: "Solakon 1000 W mit Wandhalterung"
 modulesWp: 1000
 inverterW: 800
 batteryKwh: 0

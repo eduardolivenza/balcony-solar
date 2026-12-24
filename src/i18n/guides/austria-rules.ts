@@ -232,7 +232,7 @@ const de: GuideText = {
 const es: GuideText = {
   title: "Kit solar de balcón en Austria ({year}): normas",
   description:
-    "Límite de 800 W, aviso a la distribuidora, enchufe, contador y comunidad de propietarios: normas de Austria para kits solares de balcón en {year}, con fuentes oficiales.",
+    "Límite de 800 W, aviso a la distribuidora, enchufe, contador y comunidad: normas de Austria para kits solares de balcón en {year}, con fuentes oficiales.",
   h1: "Normas para kits solares de balcón en Austria ({year})",
   lead:
     "Sí, en Austria puedes usar un kit solar de balcón sin permiso. Debes avisar a tu distribuidora al menos dos semanas antes de ponerlo en marcha, normalmente en su portal online. Las reglas sencillas se aplican a generadores muy pequeños de hasta {limit} W, y no te ponen un contador propio. Los propietarios de pisos lo tienen más fácil desde septiembre de 2024, pero la forma de conectarlo a la instalación eléctrica es discutida: lee el apartado de conexión antes de comprar.",

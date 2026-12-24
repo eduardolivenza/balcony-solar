@@ -4,6 +4,7 @@
 // src/lib/guides.ts.
 import { getRelativeLocaleUrl } from "astro:i18n";
 import Base from "../layouts/Base.astro";
+import GuideKits from "./GuideKits.astro";
 import GuideList from "./GuideList.astro";
 import PromoBanner from "./PromoBanner.astro";
 import type { Locale } from "../i18n/locales";
@@ -61,6 +62,8 @@ const f = (s: string) => fill(s, vars);
     <ol class="checklist">
       {g.checklist.map((item) => <li>{f(item)}</li>)}
     </ol>
+
+    <GuideKits locale={locale} country={country} />
 
     <p class="cta-wrap">
       <a class="cta" href={getRelativeLocaleUrl(locale)}>{g.cta}</a>

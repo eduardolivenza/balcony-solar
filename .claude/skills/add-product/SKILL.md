@@ -12,6 +12,7 @@ Template:
 ```yaml
 # Source: https://manufacturer.example/product (checked 2026-12-05)
 name: Exact Product Name
+shortName: "Short Name" # only if name is over 40 characters; unique, max 40, used in search titles
 modulesWp: 1000
 inverterW: 800
 batteryKwh: 0

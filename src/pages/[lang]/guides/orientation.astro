@@ -3,6 +3,7 @@
 // Numbers: PVGIS city data (src/lib/pvgis.ts) and YIELD_FACTOR (src/lib/estimate.ts).
 import { getRelativeLocaleUrl } from "astro:i18n";
 import Base from "../../../layouts/Base.astro";
+import GuideKits from "../../../components/GuideKits.astro";
 import GuideList from "../../../components/GuideList.astro";
 import PromoBanner from "../../../components/PromoBanner.astro";
 import { guideHead } from "../../../lib/guides";
@@ -131,6 +132,8 @@ const tables = [
     </section>
 
     <p><a href={getRelativeLocaleUrl(locale, "how-it-works")}>{g.howItWorksLink} →</a></p>
+
+    <GuideKits locale={locale} />
 
     <p class="cta-wrap">
       <a class="cta" href={getRelativeLocaleUrl(locale)}>{g.cta}</a>

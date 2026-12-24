@@ -3,6 +3,7 @@
 // Numbers: PVGIS monthly data (src/lib/monthly.ts); charts from src/lib/month-chart.ts.
 import { getRelativeLocaleUrl } from "astro:i18n";
 import Base from "../../../layouts/Base.astro";
+import GuideKits from "../../../components/GuideKits.astro";
 import GuideList from "../../../components/GuideList.astro";
 import PromoBanner from "../../../components/PromoBanner.astro";
 import { guideHead } from "../../../lib/guides";
@@ -145,6 +146,8 @@ const groups = order.map((code) => ({ code, rows: CITY_MONTHLY.filter((c) => c.c
         </table>
       </div>
     </section>
+
+    <GuideKits locale={locale} />
 
     <p class="cta-wrap">
       <a class="cta" href={getRelativeLocaleUrl(locale)}>{g.cta}</a>
