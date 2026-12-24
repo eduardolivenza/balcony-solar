@@ -1,0 +1,98 @@
+---
+// Three kits at the end of each guide: the two with the shortest estimated payback and the best
+// Amazon kit, picked by recommend() like the quiz. Amazon offers show no price (Amazon policy).
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { defaultCountry, type Locale } from "../i18n/locales";
+import { countryName, formatMoney, formatNumber, useTranslations } from "../i18n/utils";
+import { kitsSlug, useKits } from "../i18n/kits";
+import type { CountryCode } from "../lib/country";
+import { getCountries, getProducts } from "../lib/data";
+import { recommend } from "../lib/estimate";
+import { kitPath, kitSpecs } from "../lib/kit";
+import { icons } from "../lib/icons";
+
+interface Props {
+  locale: Locale;
+  /** Country the guide is about; defaults to the language's quiz country. */
+  country?: CountryCode;
+  /** Only kits with a battery (battery guide). */
+  battery?: boolean;
+}
+const { locale, battery = false } = Astro.props;
+const code = Astro.props.country ?? defaultCountry[locale];
+const t = useTranslations(locale);
+const k = useKits(locale);
+const country = (await getCountries())[code];
+const products = await getProducts();
+const CONSUMPTION = 2500;
+const { top, amazon } = recommend(
+  products,
+  country,
+  { country: code, orientation: "south", mounting: "railing", annualConsumptionKwh: CONSUMPTION, budget: Infinity, wantsBattery: battery },
+  2,
+  1,
+);
+const kits = [...top, ...amazon];
+const vars = { country: countryName(locale, code), consumption: formatNumber(locale, CONSUMPTION) };
+const money = (v: number) => formatMoney(locale, v, country.currency);
+---
+
+{
+  kits.length > 0 && (
+    <section class="guide-kits">
+      <h2>{k(battery ? "guideHeadingBattery" : "guideHeading", vars)}</h2>
+      <p class="muted">{k("guideNote", vars)} {t("footer.affiliate")}</p>
+      <ul>
+        {kits.map(({ product: p, offer, annualSavings, paybackYears }) => (
+          <li>
+            <a class="name" href={getRelativeLocaleUrl(locale, kitPath(p))}>{p.name}</a>
+            <span class="muted">{kitSpecs(locale, p)}</span>
+            <span>
+              {t("card.savings")}: <strong>{t("card.savingsValue", { amount: money(annualSavings) })}</strong>
+              {offer.shop === "specialist" && <> · {t("card.priceApprox", { amount: money(offer.price) })}</>}
+              {paybackYears !== null && <> · {t("card.payback")}: {k("years", { n: formatNumber(locale, paybackYears, 1) })}</>}
+            </span>
+            <a class="shop-btn" href={offer.url} rel="sponsored nofollow noopener" target="_blank">
+              {t("card.cta", { shop: offer.shop === "amazon" ? "Amazon" : offer.shopName })}
+              <span set:html={icons.external} />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p>
+        <a href={getRelativeLocaleUrl(locale, `kits/${kitsSlug[code]}`)}>
+          {t("promo.kits", { country: vars.country, count: products.filter((p) => p.offers[code]).length })} →
+        </a>
+      </p>
+    </section>
+  )
+}
+
+<style>
+  .muted {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+  }
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+  }
+  .name {
+    font-weight: 700;
+  }
+  .shop-btn {
+    margin-top: auto;
+  }
+</style>

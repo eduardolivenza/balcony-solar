@@ -4,6 +4,7 @@
 # Components per listing: 2 × 500 W bifacial modules, 4 × 3.0 m DC extension cables, 3 m cable to the
 # socket, Solakon ONE storage with 2.11 kWh and integrated 800 W hybrid inverter. No mounting hardware listed.
 name: Solakon 1000 W mit Speicher Solakon ONE 2,11 kWh
+shortName: "Solakon 1000 W + ONE 2,11 kWh"
 modulesWp: 1000
 inverterW: 800
 batteryKwh: 2.11

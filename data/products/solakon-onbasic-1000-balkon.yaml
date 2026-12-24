@@ -5,6 +5,7 @@
 # (freight carrier), not included in the price above.
 # Affiliate: none set up (2026-12-02).
 name: Solakon onBasic 1000 W, 2 × 500 W + Balkonhalterung
+shortName: "Solakon onBasic 1000 W Balkon"
 modulesWp: 1000
 inverterW: 800 # Marstek
 batteryKwh: 0

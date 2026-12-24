@@ -2,6 +2,7 @@
 # Battery capacity not stated in kWh; calculated from the stated AST-7200 spec: 51.2 V × 142 Ah ≈ 7.27 kWh.
 # Affiliate: not checked for TodoEnSolar.
 name: TodoEnSolar Kit Balcón 800 W con batería de litio
+shortName: "TodoEnSolar Balcón 800 W con batería"
 modulesWp: 800 # 4 × 200 Wp semi-flexible
 inverterW: 800 # kit rating; inverter model not stated
 batteryKwh: 7.27

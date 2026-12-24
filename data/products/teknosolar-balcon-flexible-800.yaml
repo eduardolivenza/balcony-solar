@@ -2,6 +2,7 @@
 # Fixing system included, but its type isn't stated, so mounting is left empty. Inverter model not named.
 # Affiliate: Teknosolar only has an installer network, no affiliate program (2026-12-01).
 name: Teknosolar Kit Balcón Placas Flexibles 800 W
+shortName: "Teknosolar Balcón Flexible 800 W"
 modulesWp: 800 # 4 × 200 Wp flexible
 inverterW: 800
 batteryKwh: 0

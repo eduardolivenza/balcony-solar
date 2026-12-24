@@ -3,6 +3,7 @@
 # Per listing: 1 × 465 Wp panel (Canadian Solar TOPHiKu6 TOPCon), Hoymiles HF-800-WB microinverter (800 W) with 5 m
 # Schuko cable, balcony mount "con inclinación ajustable hasta 30º para barandillas". No battery.
 name: Robinsun Kit Solar Enchufable Eco 500, 465 Wp, Balcón
+shortName: "Robinsun Eco 500, 465 Wp"
 modulesWp: 465
 inverterW: 800 # Hoymiles HF-800-WB
 batteryKwh: 0

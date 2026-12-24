@@ -37,6 +37,14 @@ Newest first. Each session adds an entry (see the `session-log` skill).
 
 ## Sessions
 
+### 2026-12-24: SEO and clicks
+
+- Kit comparison: one card per kit with price, payback and a shop button; as a table these were off-screen on phones and desktop.
+- Every guide ends with three kits for its country (`GuideKits.astro`).
+- 66 kit and city pages in a language that isn't spoken in their market are `noindex` and out of the sitemap (255 → 189 URLs), see DECISIONS.
+- Titles ≤ 60 and descriptions ≤ 160 characters on indexed pages, checked by `pnpm test`; kits with long names have a `shortName`.
+- Next: compare Search Console impressions and CTR after 4 weeks.
+
 ### 2026-12-23: more tests, merge settings
 
 - Browser tests (`e2e/`, Playwright, `pnpm test:e2e`, in CI before the deploy): quiz per language and country, tracking tags, no Amazon prices, shared links, battery calculator, embed, language redirect, page width at 360 px.

@@ -5,8 +5,9 @@ import type { Locale } from "./locales";
 
 const en = {
   title: "{name}: specs, yield and payback",
-  description:
-    "{name}: {specs}. Estimated yield per month and year, savings and payback for {countries}, based on the specifications.",
+  titleShort: "{name}: yield & savings",
+  description: "About {kwh} kWh and {save} saved a year in {country} (south). {name}: {specs}. Yield per month and direction.",
+  descriptionShort: "About {kwh} kWh and {save} saved a year in {country} (south). {specs}. Yield per month and direction.",
   lead:
     "{specs}. Specifications from the manufacturer and shop, with our estimated yield and payback for {countries}. We haven't tested this kit.",
   breadcrumb: "Kits",
@@ -51,8 +52,9 @@ export type KitKey = keyof typeof en;
 
 const de: Record<KitKey, string> = {
   title: "{name}: Daten, Ertrag und Amortisation",
-  description:
-    "{name}: {specs}. Geschätzter Ertrag pro Monat und Jahr, Ersparnis und Amortisation für {countries}, auf Basis des Datenblatts.",
+  titleShort: "{name}: Ertrag, Ersparnis",
+  description: "Etwa {kwh} kWh und {save} Ersparnis im Jahr in {country} (Süd). {name}: {specs}. Ertrag nach Monat und Richtung.",
+  descriptionShort: "Etwa {kwh} kWh und {save} Ersparnis im Jahr in {country} (Süd). {specs}. Ertrag nach Monat und Richtung.",
   lead:
     "{specs}. Daten von Hersteller und Shop, mit unserem geschätzten Ertrag und der Amortisation für {countries}. Getestet haben wir dieses Set nicht.",
   breadcrumb: "Sets",
@@ -95,8 +97,9 @@ const de: Record<KitKey, string> = {
 
 const es: Record<KitKey, string> = {
   title: "{name}: datos, producción y amortización",
-  description:
-    "{name}: {specs}. Producción estimada por mes y año, ahorro y amortización para {countries}, según las especificaciones.",
+  titleShort: "{name}: datos y ahorro",
+  description: "Unos {kwh} kWh y {save} de ahorro al año en {country} (sur). {name}: {specs}. Producción por mes y orientación.",
+  descriptionShort: "Unos {kwh} kWh y {save} de ahorro al año en {country} (sur). {specs}. Producción por mes y orientación.",
   lead:
     "{specs}. Especificaciones del fabricante y la tienda, con nuestra producción y amortización estimadas para {countries}. No hemos probado este kit.",
   breadcrumb: "Kits",

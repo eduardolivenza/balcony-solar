@@ -4,6 +4,7 @@
 # 3 m cable to the socket, inverter bracket, 2 × balcony brackets (adjustable 0–30°).
 # Inverter model not named in the listing.
 name: Solakon 1000 W, 2 × 500 W bifazial + Balkonhalterung
+shortName: "Solakon 1000 W mit Balkonhalterung"
 modulesWp: 1000
 inverterW: 800
 batteryKwh: 0

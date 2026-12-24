@@ -110,3 +110,37 @@ for (const locale of locales) {
     }
   });
 }
+
+test("kit comparison shows price, payback and shop link on a phone", async ({ page }) => {
+  await page.goto("/es/kits/spain/");
+  const rows = page.locator(".table-wrap tbody tr");
+  expect(await rows.count()).toBeGreaterThan(5);
+  for (const cell of await rows.first().locator("td").all()) {
+    const box = (await cell.boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+  }
+  await expect(rows.first().locator("a.shop-btn")).toHaveAttribute("rel", "sponsored nofollow noopener");
+});
+
+test("every guide ends with kits for its country", async ({ page }) => {
+  for (const path of sitemapPaths().filter((p) => p.includes("/guides/"))) {
+    await test.step(path, async () => {
+      await page.goto(path);
+      const links = page.locator(".guide-kits a.shop-btn");
+      expect(await links.count()).toBeGreaterThan(0);
+      for (const link of await links.all()) await expect(link).toHaveAttribute("rel", "sponsored nofollow noopener");
+    });
+  }
+});
+
+test("pages for another market are noindex and not in the sitemap", async ({ page }) => {
+  await page.goto("/de/yield/sevilla/");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+  await page.goto("/es/yield/sevilla/");
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  await expect(page.locator('link[hreflang="de"]')).toHaveCount(0);
+  await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute("href", /\/en\/yield\/sevilla\/$/);
+  expect(sitemapPaths()).not.toContain("/de/yield/sevilla/");
+  expect(sitemapPaths()).toContain("/es/yield/sevilla/");
+});

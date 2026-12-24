@@ -3,6 +3,7 @@
 # balcony mount with stainless hooks fixed to the railing, 5 m cable, "No incluye batería".
 # The variant selector on Amazon labels this "Jardín"; title and bullets say balcony (used here).
 name: Svan SOLAR Kit Fotovoltaico Balcón 800 W, 2 × 435 W bifacial
+shortName: "Svan SOLAR Balcón 800 W, 2 × 435 W"
 modulesWp: 870
 inverterW: 800
 batteryKwh: 0

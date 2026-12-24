@@ -128,7 +128,7 @@ const en: GuideText = {
 const de: GuideText = {
   title: "Balkonkraftwerk Ost, West oder Nord: Ertrag ({year})",
   description:
-    "Wie viel ein Balkonkraftwerk nach Süden, Osten, Westen oder Norden bringt, senkrecht oder geneigt: PVGIS-Werte für 11 Städte in Deutschland, Österreich und Spanien.",
+    "Wie viel ein Balkonkraftwerk nach Süden, Osten, Westen oder Norden bringt, senkrecht oder geneigt: PVGIS-Werte für 11 Städte in DE, AT und ES.",
   h1: "Balkonkraftwerk nach Osten, Westen oder Norden: Wie viel Ertrag bringt es?",
   lead:
     "Die Himmelsrichtung ist weniger wichtig, als viele denken, die Neigung dagegen wichtiger. Senkrecht am Geländer bringen Module nach Süden etwa {vS} % des idealen Ertrags, nach Osten oder Westen {vEW} % und nach Norden nur {vN} %. Neigen hilft viel: Auf einer Aufständerung mit 35° schaffen Ost oder West etwa {t35EW} %, selbst Nord etwa {t35N} %. Ein Ost- oder Westbalkon kann sich trotzdem lohnen, ein Nordbalkon mit senkrechten Modulen selten.",
@@ -208,9 +208,9 @@ const de: GuideText = {
 };
 
 const es: GuideText = {
-  title: "Kit solar en balcón al este, oeste o norte: producción ({year})",
+  title: "Kit solar en balcón este, oeste o norte: producción ({year})",
   description:
-    "Cuánto produce un kit solar de balcón orientado al sur, este, oeste o norte, en vertical o inclinado: datos de PVGIS para 11 ciudades de España, Alemania y Austria.",
+    "Cuánto produce un kit solar de balcón orientado al sur, este, oeste o norte, en vertical o inclinado: datos de PVGIS para 11 ciudades.",
   h1: "Kit solar en un balcón al este, oeste o norte: ¿cuánto produce?",
   lead:
     "La orientación importa menos de lo que se suele pensar, y la inclinación más. Colgados en vertical en una barandilla, los módulos producen alrededor del {vS} % del rendimiento ideal mirando al sur, el {vEW} % al este u oeste y solo el {vN} % al norte. Inclinarlos ayuda mucho: en un soporte a 35°, este u oeste llegan a cerca del {t35EW} % e incluso el norte al {t35N} %. Un balcón al este o al oeste puede compensar igualmente; uno al norte con módulos verticales, rara vez.",

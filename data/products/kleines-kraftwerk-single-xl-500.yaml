@@ -2,6 +2,7 @@
 # Price is a Black Friday deal ending 2026-12-07; re-check after. Shop delivery to AT not stated.
 # Affiliate: no program found for Kleines Kraftwerk (2026-12-01).
 name: Kleines Kraftwerk Single XL (TopCon) 500 Wp
+shortName: "Kleines Kraftwerk Single XL 500 Wp"
 modulesWp: 500
 inverterW: 800 # Hoymiles HF-800-WB
 batteryKwh: 0

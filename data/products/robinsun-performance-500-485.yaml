@@ -3,6 +3,7 @@
 # Per listing: 1 × 485 Wp panel (Aiko Neostar 3P ABC), Hoymiles HF-800-WB microinverter (800 W) with 5 m
 # Schuko cable, balcony mount "con inclinación ajustable hasta 30º para barandillas". No battery.
 name: Robinsun Kit Solar Enchufable Performance 500, 485 Wp, Balcón
+shortName: "Robinsun Performance 500, 485 Wp"
 modulesWp: 485
 inverterW: 800 # Hoymiles HF-800-WB
 batteryKwh: 0

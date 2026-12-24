@@ -2,6 +2,7 @@
 # Title says 1020 W; component list says 2 × 500 W (used here).
 # Affiliate: no program found for Autosolar. EcoFlow ES has one (CJ / Awin / Tradedoubler).
 name: Autosolar Kit Balcón 1020 W + EcoFlow STREAM 800 W
+shortName: "Autosolar 1020 W + EcoFlow STREAM 800 W"
 modulesWp: 1000
 inverterW: 800 # EcoFlow STREAM microinverter, smart meter included
 batteryKwh: 0

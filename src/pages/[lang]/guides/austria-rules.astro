@@ -3,6 +3,7 @@
 // Limit, price and yield come from data/countries.yaml so the page stays in sync with the quiz.
 import { getRelativeLocaleUrl } from "astro:i18n";
 import Base from "../../../layouts/Base.astro";
+import GuideKits from "../../../components/GuideKits.astro";
 import GuideList from "../../../components/GuideList.astro";
 import PromoBanner from "../../../components/PromoBanner.astro";
 import { guideHead } from "../../../lib/guides";
@@ -79,6 +80,8 @@ const sources = [
     <h2>{g.yieldHeading}</h2>
     <p>{f(g.yieldText)}</p>
     <p><a href={getRelativeLocaleUrl(locale, "how-it-works")}>{g.howItWorksLink} →</a></p>
+
+    <GuideKits locale={locale} country="AT" />
 
     <p class="cta-wrap">
       <a class="cta" href={getRelativeLocaleUrl(locale)}>{g.cta}</a>

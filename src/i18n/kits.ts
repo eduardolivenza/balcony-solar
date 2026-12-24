@@ -7,7 +7,7 @@ import type { CountryCode } from "../lib/country";
 const en = {
   title: "{count} balcony solar kits for {country} compared ({year})",
   description:
-    "All {count} balcony solar kits in our catalogue for {country}, compared on specifications: module and inverter power, battery, mounting, estimated yield and savings.",
+    "{count} balcony solar kits for {country} side by side: price, payback, estimated yield and savings, battery and mounting. Compared on specifications.",
   h1: "Balcony solar kits for {country} compared",
   lead:
     "{count} kits that are sold to {country}, side by side. We compare them on the manufacturers' and shops' specifications; we haven't tested any of them.",
@@ -32,6 +32,11 @@ const en = {
   countryNav: "Choose a country",
   linkLabel: "Kits for {country} compared",
   cta: "Find the right kit for your balcony",
+  colShop: "Shop",
+  guideHeading: "Kits for {country}",
+  guideHeadingBattery: "Kits with a battery for {country}",
+  guideNote:
+    "Two kits with the shortest estimated payback and one from Amazon, for a south-facing railing and {consumption} kWh a year. Picked on specifications; we haven't tested them.",
   orientationLink: "How much less an east, west or north balcony produces",
 };
 
@@ -40,7 +45,7 @@ export type KitsKey = keyof typeof en;
 const de: Record<KitsKey, string> = {
   title: "{count} Balkonkraftwerke für {country} im Vergleich ({year})",
   description:
-    "Alle {count} Balkonkraftwerke in unserem Katalog für {country}, verglichen nach Datenblatt: Modul- und Wechselrichterleistung, Speicher, Montage, geschätzter Ertrag und Ersparnis.",
+    "{count} Balkonkraftwerke für {country} im Vergleich: Preis, Amortisation, geschätzter Ertrag und Ersparnis, Speicher und Montage. Nach Datenblatt.",
   h1: "Balkonkraftwerke für {country} im Vergleich",
   lead:
     "{count} Sets, die nach {country} geliefert werden, nebeneinander. Wir vergleichen sie anhand der Angaben von Herstellern und Shops; getestet haben wir keines davon.",
@@ -65,13 +70,18 @@ const de: Record<KitsKey, string> = {
   countryNav: "Land wählen",
   linkLabel: "Balkonkraftwerke für {country} im Vergleich",
   cta: "Finde das passende Balkonkraftwerk",
+  colShop: "Shop",
+  guideHeading: "Balkonkraftwerke für {country}",
+  guideHeadingBattery: "Balkonkraftwerke mit Speicher für {country}",
+  guideNote:
+    "Zwei Sets mit der kürzesten geschätzten Amortisation und eins von Amazon, für ein Südgeländer und {consumption} kWh im Jahr. Nach Datenblatt ausgewählt, nicht getestet.",
   orientationLink: "Wie viel weniger ein Ost-, West- oder Nordbalkon bringt",
 };
 
 const es: Record<KitsKey, string> = {
   title: "{count} kits solares de balcón para {country} comparados ({year})",
   description:
-    "Los {count} kits solares de balcón de nuestro catálogo para {country}, comparados por especificaciones: potencia de módulos e inversor, batería, montaje, producción y ahorro estimados.",
+    "{count} kits solares de balcón para {country}: precio, amortización, producción y ahorro estimados, batería y montaje. Comparados por especificaciones.",
   h1: "Kits solares de balcón para {country}: comparativa",
   lead:
     "{count} kits que se venden en {country}, uno al lado de otro. Los comparamos según las especificaciones de fabricantes y tiendas; no hemos probado ninguno.",
@@ -96,6 +106,11 @@ const es: Record<KitsKey, string> = {
   countryNav: "Elige un país",
   linkLabel: "Kits solares de balcón para {country}: comparativa",
   cta: "Encuentra el kit adecuado para tu balcón",
+  colShop: "Tienda",
+  guideHeading: "Kits para {country}",
+  guideHeadingBattery: "Kits con batería para {country}",
+  guideNote:
+    "Dos kits con la amortización estimada más corta y uno de Amazon, para una barandilla al sur y {consumption} kWh al año. Elegidos por especificaciones; no los hemos probado.",
   orientationLink: "Cuánto menos produce un balcón al este, oeste o norte",
 };
 

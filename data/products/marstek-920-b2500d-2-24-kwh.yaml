@@ -4,6 +4,7 @@
 # Lieferumfang per listing: 2 × 460 W bifacial modules, Marstek B2500D battery (2.24 kWh), Marstek M2-800
 # inverter (800 W), 2 universal mounts "auf Flachdächern, an Wänden oder direkt auf dem Boden".
 name: Balkonkraftwerk 920 W mit Speicher, 2 × 460 W + Marstek B2500D 2,24 kWh
+shortName: "Balkonkraftwerk 920 W + Marstek B2500D"
 modulesWp: 920
 inverterW: 800 # Marstek M2-800
 batteryKwh: 2.24

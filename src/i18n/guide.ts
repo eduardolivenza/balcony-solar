@@ -127,7 +127,7 @@ const de: Record<GuideKey, string> = {
 };
 
 const es: Record<GuideKey, string> = {
-  title: "¿Cómo funciona un kit solar de balcón? | Esquema y explicación",
+  title: "Cómo funciona un kit solar de balcón: esquema y explicación",
   description:
     "De qué se compone un kit solar de balcón, cómo llega la energía a tu casa, por qué importa el autoconsumo y qué normas se aplican en Alemania, Austria y España.",
   h1: "Cómo funciona un kit solar de balcón",

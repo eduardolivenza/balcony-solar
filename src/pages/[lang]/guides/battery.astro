@@ -3,6 +3,7 @@
 // The kit table is generated from data/products/*.yaml (kits with batteryKwh > 0).
 import { getRelativeLocaleUrl } from "astro:i18n";
 import Base from "../../../layouts/Base.astro";
+import GuideKits from "../../../components/GuideKits.astro";
 import GuideList from "../../../components/GuideList.astro";
 import PromoBanner from "../../../components/PromoBanner.astro";
 import BatteryCalculator from "../../../components/BatteryCalculator.astro";
@@ -234,6 +235,8 @@ const sources = [
       <p class="muted">⚠ {g.kits.overRule}. {g.kits.priceNote}</p>
     </section>
 
+
+    <GuideKits locale={locale} battery />
 
     <p class="cta-wrap">
       <a class="cta" href={getRelativeLocaleUrl(locale)}>{g.cta}</a>

@@ -14,8 +14,9 @@ const en = {
   colVerticalSouth: "Vertical, south (kWh/yr)",
   colTiltedSouth: "Tilted 35°, south (kWh/yr)",
   title: "Balcony solar yield in {city}: kWh per month and year",
+  titleShort: "Balcony solar yield in {city}",
   description:
-    "How much an 800 Wp balcony solar kit produces in {city}: about {v} kWh a year vertical and {t} kWh tilted at 35° (south), by direction and month. EU PVGIS data.",
+    "About {v} kWh a year vertical, {t} kWh tilted at 35°: what an 800 Wp balcony solar kit yields in {city}, by direction and month.",
   h1: "Balcony solar yield in {city}",
   lead:
     "An 800 Wp balcony solar kit hanging vertically on a south-facing railing in {city} produces about {v} kWh a year. Tilted at 35° on a stand it makes about {t} kWh, and hanging vertically facing east or west about {ew} kWh. At {price} per kWh, the vertical south-facing kit saves about {save} a year in a household using {consumption} kWh.",
@@ -58,7 +59,7 @@ export type CityKey = keyof typeof en;
 const de: Record<CityKey, string> = {
   indexTitle: "Balkonkraftwerk-Ertrag in {count} Städten ({year})",
   indexDescription:
-    "Wie viele kWh ein Balkonkraftwerk mit 800 Wp im Jahr in {count} Städten in Deutschland, Österreich und Spanien erzeugt, senkrecht oder geneigt. Daten aus PVGIS der EU.",
+    "Wie viele kWh ein Balkonkraftwerk mit 800 Wp im Jahr in {count} Städten in Deutschland, Österreich und Spanien erzeugt, senkrecht oder geneigt (PVGIS).",
   indexH1: "Balkonkraftwerk-Ertrag nach Stadt",
   indexLead:
     "Wie viel ein Set mit 800 Wp im Jahr in jeder Stadt erzeugt, senkrecht am Südbalkon oder 35° geneigt auf einer Aufständerung. Zahlen aus dem Solarrechner PVGIS der EU für die jeweilige Innenstadt. Wähle deine Stadt für andere Richtungen und die Monate.",
@@ -66,8 +67,9 @@ const de: Record<CityKey, string> = {
   colVerticalSouth: "Senkrecht, Süd (kWh/Jahr)",
   colTiltedSouth: "35° geneigt, Süd (kWh/Jahr)",
   title: "Balkonkraftwerk Ertrag in {city}: kWh pro Monat und Jahr",
+  titleShort: "Balkonkraftwerk Ertrag in {city}",
   description:
-    "Wie viel ein Balkonkraftwerk mit 800 Wp in {city} erzeugt: etwa {v} kWh im Jahr senkrecht und {t} kWh mit 35° Neigung (Süd), nach Richtung und Monat. Daten aus PVGIS der EU.",
+    "Etwa {v} kWh im Jahr senkrecht, {t} kWh bei 35° Neigung: So viel bringt ein 800-Wp-Balkonkraftwerk in {city}, nach Richtung und Monat (PVGIS).",
   h1: "Balkonkraftwerk-Ertrag in {city}",
   lead:
     "Ein Balkonkraftwerk mit 800 Wp, das senkrecht an einem Südbalkon hängt, erzeugt in {city} etwa {v} kWh im Jahr. Mit 35° Neigung auf einer Aufständerung sind es etwa {t} kWh, senkrecht nach Osten oder Westen etwa {ew} kWh. Bei {price} pro kWh spart das senkrechte Südset in einem Haushalt mit {consumption} kWh Verbrauch etwa {save} im Jahr.",
@@ -116,8 +118,9 @@ const es: Record<CityKey, string> = {
   colVerticalSouth: "Vertical, sur (kWh/año)",
   colTiltedSouth: "Inclinado 35°, sur (kWh/año)",
   title: "Kit solar de balcón en {city}: producción por mes y año",
+  titleShort: "Kit solar de balcón en {city}",
   description:
-    "Cuánto produce un kit solar de balcón de 800 Wp en {city}: unos {v} kWh al año en vertical y {t} kWh inclinado a 35° (sur), por orientación y mes. Datos PVGIS de la UE.",
+    "Unos {v} kWh al año en vertical y {t} kWh a 35°: lo que produce un kit solar de balcón de 800 Wp en {city}, por orientación y mes (PVGIS).",
   h1: "Producción de un kit solar de balcón en {city}",
   lead:
     "Un kit solar de balcón de 800 Wp colgado en vertical en una barandilla orientada al sur produce en {city} unos {v} kWh al año. Inclinado a 35° en un soporte produce unos {t} kWh, y en vertical mirando al este o al oeste unos {ew} kWh. A {price} por kWh, el kit vertical orientado al sur ahorra unos {save} al año en un hogar que consume {consumption} kWh.",

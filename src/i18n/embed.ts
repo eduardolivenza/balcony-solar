@@ -50,7 +50,7 @@ const de: Record<EmbedKey, string> = {
   "w.credit": "Rechner von {site}",
   "p.title": "Kostenloser Balkonkraftwerk-Rechner für deine Website",
   "p.description":
-    "Bau unseren kostenlosen Balkonkraftwerk-Rechner in deinen Blog oder deine Website ein: Ertrag und Ersparnis für Deutschland, Österreich und Spanien, ohne Cookies, ohne Werbung.",
+    "Kostenloser Balkonkraftwerk-Rechner für deinen Blog oder deine Website: Ertrag und Ersparnis für DE, AT und ES, ohne Cookies, ohne Werbung.",
   "p.h1": "Balkonkraftwerk-Rechner auf deiner Website einbinden",
   "p.lead":
     "Du betreibst einen Blog, ein Forum oder eine lokale Energie-Initiative? Du kannst unseren Rechner kostenlos einbinden. Er schätzt Ertrag und Ersparnis eines üblichen Balkonkraftwerks für Deutschland, Österreich und Spanien, mit denselben Daten wie unser Quiz.",

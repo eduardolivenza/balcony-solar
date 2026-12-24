@@ -6,6 +6,7 @@
 # output limit settable in the app. Anti-export device not mentioned on either page.
 # Affiliate: EcoFlow ES program (es.ecoflow.com/pages/affiliate-program, live 2026-12-02), via Awin/CJ.
 name: EcoFlow STREAM 1000 Wp, 4 × 250 W + soporte de balcón
+shortName: "EcoFlow STREAM 1000 Wp balcón"
 modulesWp: 1000
 inverterW: 800 # STREAM microinverter, 800 VA
 batteryKwh: 0

@@ -68,6 +68,7 @@ async function checkInternal() {
     return cache.get(f);
   };
   let links = 0;
+  const noindexPages = new Set();
 
   for (const file of files) {
     const html = stripScripts(await read(file));
@@ -84,6 +85,15 @@ async function checkInternal() {
       // Share image (src/lib/og.ts): absolute URL on this site, built into dist/og/.
       const og = /<meta property="og:image" content="([^"]+)"/.exec(html)?.[1];
       const noindex = /<meta name="robots" content="[^"]*noindex/.test(html);
+      if (noindex) noindexPages.add(here);
+      else {
+        // Longer ones are cut in search results (src/lib/snippet.ts).
+        const text = (re) => re.exec(html)[1].replace(/&(#\d+|\w+);/g, "x");
+        const title = /<title>[^<]+/.test(html) ? text(/<title>([^<]+)/) : "";
+        const desc = /<meta name="description" content="[^"]+"/.test(html) ? text(/<meta name="description" content="([^"]+)"/) : "";
+        if (title.length > 60) errors.push(`${here}: title has ${title.length} characters (max 60)`);
+        if (desc.length > 160) errors.push(`${here}: description has ${desc.length} characters (max 160)`);
+      }
       if (!og && !noindex) errors.push(`${here}: missing og:image`);
       else if (og && !existsSync(join(DIST, new URL(og).pathname))) errors.push(`${here}: og:image ${og} is not in dist/`);
     }
@@ -118,6 +128,7 @@ async function checkInternal() {
     for (const loc of attr(await readFile(sm, "utf8"), /<loc>([^<]+)<\/loc>/g)) {
       sitemapUrls++;
       if (!(await resolveFile(new URL(loc).pathname))) errors.push(`sitemap: ${loc} has no page`);
+      if (noindexPages.has(new URL(loc).pathname)) errors.push(`sitemap: ${loc} is noindex`);
     }
   }
   console.log(`Checked ${files.length} pages, ${links} internal links, ${sitemapUrls} sitemap URLs.`);

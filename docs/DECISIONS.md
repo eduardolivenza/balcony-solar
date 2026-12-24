@@ -163,3 +163,9 @@ Format: date · decision · why · alternatives considered. Add new entries at t
 ### 2026-12-23 · Merge settings as in fest-page, `main` stays protected
 
 Merge commits, squash and rebase are all allowed and the "Update branch" button is off (owner's request). `main` stays protected: a pull request and a passing `build` check, admins included. Replaces the rebase-only rule of 2026-12-10.
+
+### 2026-12-24 · Kit and city pages indexed only in languages of their market
+
+- **Decision (user):** German pages are indexed for kits and cities in DE/AT, Spanish ones for ES, English ones for all (`src/lib/market.ts`). The others stay reachable but are `noindex`, without `hreflang`, and not in the sitemap.
+- **Why:** the site is new and three quarters of its pages are templates; pages such as A Coruña in German have hardly any audience and could look like mass-produced content to Google.
+- **Alternatives:** deleting them (breaks the language switcher and existing links).
