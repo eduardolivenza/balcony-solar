@@ -104,6 +104,8 @@ const en = {
     "We have not physically tested these products. Recommendations come from a calculation based on published specifications, your answers, and general assumptions about solar yield. Product summaries may be written with AI assistance and are reviewed by a human before publishing.",
   "disclosure.how2":
     "Yield and payback figures are estimates only. Check local rules with your grid operator before installing.",
+  "disclosure.otherHeading": "Our other website",
+  "disclosure.other": "From the same operator, on cot mattresses and safe sleep for babies (in Spanish):",
   "disclosure.amazonHeading": "Amazon",
   "disclosure.amazon":
     "As an Amazon Associate I earn from qualifying purchases. Prices on Amazon change frequently, so we link to the current price instead of showing it here.",
@@ -217,6 +219,8 @@ const de: Record<UiKey, string> = {
     "Wir haben diese Produkte nicht selbst getestet. Die Empfehlungen beruhen auf einer Berechnung aus veröffentlichten technischen Daten, deinen Antworten und allgemeinen Annahmen zum Solarertrag. Produkttexte können mit KI-Unterstützung erstellt und werden vor der Veröffentlichung von einem Menschen geprüft.",
   "disclosure.how2":
     "Ertrags- und Amortisationswerte sind nur Schätzungen. Kläre die Regeln vor der Installation mit deinem Netzbetreiber.",
+  "disclosure.otherHeading": "Unsere andere Website",
+  "disclosure.other": "Vom selben Betreiber, über Babymatratzen und sicheren Babyschlaf (auf Spanisch):",
   "disclosure.amazonHeading": "Amazon",
   "disclosure.amazon":
     "Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. Amazon-Preise ändern sich häufig, deshalb verlinken wir auf den aktuellen Preis, statt ihn hier anzuzeigen.",
@@ -329,6 +333,8 @@ const es: Record<UiKey, string> = {
     "No hemos probado estos productos físicamente. Las recomendaciones se basan en un cálculo a partir de las especificaciones publicadas, tus respuestas y supuestos generales sobre la producción solar. Los textos de producto pueden redactarse con ayuda de IA y una persona los revisa antes de publicarlos.",
   "disclosure.how2":
     "Las cifras de producción y amortización son solo estimaciones. Consulta la normativa con tu distribuidora antes de instalar.",
+  "disclosure.otherHeading": "Nuestra otra web",
+  "disclosure.other": "Del mismo responsable, sobre colchones de cuna y sueño seguro del bebé:",
   "disclosure.amazonHeading": "Amazon",
   "disclosure.amazon":
     "En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables. Los precios de Amazon cambian con frecuencia, por eso enlazamos al precio actual en lugar de mostrarlo aquí.",
